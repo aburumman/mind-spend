@@ -1,49 +1,78 @@
-# Personal Finance & Spending Habit App — Implementation Plan
+# MindSpend v2.0 — Technical Implementation Plan (Flutter)
 
-We will build a cross-platform **Flutter** mobile application in `/home/mustapha/Documents/Antigravity/finance_app` designed specifically to build **mindful spending habits** rather than just passively tracking past transactions.
-
-## Core Habit-Building Features (MVP)
-
-1. **Daily "Safe-to-Spend" Allowance & Monthly Budget**
-   - Dynamically calculates how much you can comfortably spend *today* based on your remaining monthly budget and days left in the month—turning an abstract monthly limit into a clear daily target.
-2. **Mindful Expense Logging ("Need vs. Want" + Mood Check)**
-   - Fast expense entry where each purchase is tagged as a **Need** (essential) or **Want** (discretionary), along with category and an optional trigger/feeling tag (e.g., *Planned*, *Impulse*, *Social*, *Stress*) so you spot emotional spending triggers.
-3. **24-Hour Impulse Cooling-Off Wishlist**
-   - Tempted by an unplanned purchase? Log it into the **Cooling-Off Vault** with a 24h/48h timer. Once the timer expires, decide to either **Skip & Save** (celebrating money saved!) or **Buy Mindfully**.
-4. **Habit Streaks & Spending Insights**
-   - Track **Under-Budget / Mindful Days Streaks**, Need-vs-Want ratio breakdowns, category spending bars, and total money saved from skipped impulse buys.
+We will build **MindSpend v2.0** as a cross-platform **Flutter** mobile application in `/home/mustapha/Documents/Antigravity/finance_app`, engineered from Day 1 for **high retention, sub-5-second capture friction, local-first privacy, and App Store subscription readiness**.
 
 ---
 
-## Architecture & Tech Stack
+## 1. Core Architectural Pillars (v2 Upgrades)
 
-Following Flutter layered architecture best practices (`UI` -> `Domain` -> `Data`):
+1. **Zero-Friction Capture First**
+   - 1-tap preset chips (`+$5 Coffee`, `+$15 Meal`, `+$25 Treat`) + custom keypad.
+   - Forgiving **8:30 PM Wind-Down Check-In** (`🎉 No-Spend Day!` 1-tap action).
+   - Ready hooks for **Home Screen Widgets** (`home_widget`) and **OS Share-to-Vault** (`receive_sharing_intent`) in Phase 2.
+2. **Forgiving Habit & Auto-Smoothing Engine**
+   - Pure Dart domain service (`BudgetEngine`) calculating dynamic Daily Safe-to-Spend, Auto-Smoothing overspend recovery, Smart Weekend Buffer weighting, Check-In Streaks, and Monthly Splurge Passes.
+3. **24h/48h Cooling-Off Vault + Dream Goal Funding**
+   - Local scheduled notifications (`flutter_local_notifications`) when a Vault timer expires and for the user-configured Evening Wind-Down Check-In.
+   - Every **"Skip & Save"** directly increments the user's personalized **Dream Goal Progress Bar** (e.g., *Kyoto Trip — $345 / $1,500*) and appends to the **Sunday Impulse Rescue Receipt**.
+4. **4 Switchable Design Systems**
+   - `AppThemeEngine` supporting **Emerald Mint**, **Warm Oatmeal**, **Nordic Frost**, and **Neon Cyber** with instant live switching persisted locally.
+5. **Monetization & Telemetry Readiness**
+   - Clean `SubscriptionService` interface (mocked locally for MVP testing; drop-in swap for `purchases_flutter` / RevenueCat in production).
+   - Zero-PII `AnalyticsService` interface logging funnel events (`onboarding_step`, `vault_item_resolved`, `paywall_viewed`, `receipt_shared`).
+
+---
+
+## 2. Layered Flutter Architecture (MVVM + Repository)
 
 ```mermaid
 flowchart TD
-    Views["UI Views (Screens & Widgets)"] --> VM["ViewModels (ChangeNotifier)"]
+    Views["UI Views & Interactive Sheets\n(Onboarding, Dashboard, Vault, Insights, Receipt, Paywall)"] --> VM["ViewModels (ChangeNotifier)"]
+    VM --> Domain["Domain Services\n(BudgetEngine, StreakEngine, ReceiptBuilder)"]
     VM --> Repo["FinanceRepository"]
     Repo --> Storage["LocalStorageService (SharedPreferences / JSON)"]
-    VM --> Models["Domain Models (Expense, ImpulseItem, BudgetConfig)"]
+    VM --> Notif["NotificationService (Vault Expiry & 8:30 PM Check-In)"]
+    VM --> Sub["SubscriptionService (RevenueCat-Ready Interface)"]
 ```
 
-- **Framework:** Flutter (Material 3, custom emerald/slate financial theme with dark & light mode support)
-- **Persistence:** Local-first offline storage on device (`shared_preferences` JSON store, zero-setup, private by default, works across Android, iOS, Linux desktop, and Web)
-- **Directory Structure:**
-  - `lib/domain/models/` — Immutable models (`TransactionItem`, `ImpulseItem`, `BudgetSettings`, enums for `SpendIntent`, `SpendTrigger`, `ExpenseCategory`)
-  - `lib/data/services/` — `LocalStorageService` for reading/writing JSON state locally
-  - `lib/data/repositories/` — `FinanceRepository` managing transactions, impulse vault items, budget config, and sample starter data
-  - `lib/ui/core/` — App theme, currency/date formatters, shared cards
-  - `lib/ui/features/dashboard/` — Home screen with Daily Safe-to-Spend ring, Habit Streak badge, Need/Want split, and recent activity
-  - `lib/ui/features/transactions/` — Mindful Add-Expense bottom sheet & full transaction history
-  - `lib/ui/features/impulse_vault/` — Cooling-off timer list + "Saved vs Bought" tracker
-  - `lib/ui/features/insights/` — Spending breakdown by category, Need vs. Want ratio, and emotional trigger analysis
+### Directory Layout
+```text
+lib/
+├── data/
+│   ├── repositories/
+│   │   └── finance_repository.dart
+│   └── services/
+│       ├── analytics_service.dart
+│       ├── local_storage_service.dart
+│       ├── notification_service.dart
+│       └── subscription_service.dart
+├── domain/
+│   ├── models/
+│   │   ├── budget_settings.dart       # Daily budget, weekend buffer, splurge passes, dream goal
+│   │   ├── impulse_item.dart          # Vault item, expiry, buddy vote status, resolution
+│   │   ├── transaction_item.dart      # Amount, Need/Want, EmotionalTrigger, timestamp
+│   │   └── user_habit_state.dart      # Check-in streak, no-spend days, total rescued
+│   └── services/
+│       ├── budget_engine.dart         # Safe-to-Spend + Auto-Smoothing + Weekend Buffer math
+│       └── streak_engine.dart         # Forgiving streak & Splurge Pass rules
+└── ui/
+    ├── core/
+    │   ├── theme/                     # Emerald Mint, Warm Oatmeal, Nordic Frost, Neon Cyber
+    │   └── widgets/                   # SafeToSpendCard, QuickChips, RescueReceiptModal
+    └── features/
+        ├── onboarding/                # 9-step quiz, Annual Leak calculator, Pledge, Trial Paywall
+        ├── dashboard/                 # Daily Safe-to-Spend, Wind-Down Banner, Quick-Log
+        ├── impulse_vault/             # Timers, Vault Buddy share prompt, Skip & Save celebration
+        ├── insights/                  # Trigger analytics, Need/Want pulse, Sunday Rescue Receipt
+        └── settings/                  # Theme switcher, Dream Goal editor, Budget & Paywall preview
+```
 
 ---
 
-## Execution Steps
+## 3. Execution Milestones
 
-1. **Initialize Flutter Project**: Scaffold the Flutter app in `/home/mustapha/Documents/Antigravity/finance_app` and add dependencies (`shared_preferences`, `intl`).
-2. **Build Domain & Data Layers**: Implement models, JSON serialization, `LocalStorageService`, and `FinanceRepository`.
-3. **Build UI Screens & Habit Workflows**: Implement bottom-navigation shell (`Home`, `Impulse Vault`, `Insights`, `Settings/Budget`) and the Mindful Expense entry sheet.
-4. **Verify & Test**: Add unit & widget tests (`flutter test`) and run `dart analyze` to ensure zero issues.
+- **Milestone 1 — Project Scaffold & Core Engines:** Run `flutter create`, implement `domain/models`, `BudgetEngine`, `StreakEngine`, and unit tests (`flutter test`) validating auto-smoothing, weekend buffers, and forgiving streaks.
+- **Milestone 2 — Local Persistence & Theme Studio:** Implement `LocalStorageService`, `FinanceRepository`, and all 4 switchable themes.
+- **Milestone 3 — 9-Step Onboarding & Transparent Paywall:** Build the interactive quiz, Annual Impulse Leak reveal, Dream Goal picker, Press-and-Hold Commitment Pledge, and 7-Day Trial Paywall + Downsell.
+- **Milestone 4 — Core Habit Loop & Viral Receipt:** Build Dashboard, 1-Tap Quick-Log, 24h Cooling-Off Vault, Vault Buddy vote prompt, and the Shareable Sunday Impulse Rescue Receipt.
+- **Milestone 5 — QA & Static Verification:** Run `dart analyze`, full unit + widget tests, and live device/emulator verification.

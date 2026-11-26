@@ -3,653 +3,557 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MindSpend — Interactive Clickable Prototype</title>
+  <title>MindSpend v2.0 — Unified Flagship Prototype</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #090d16;
+      background: #070b12;
     }
-    /* Hide scrollbars but allow scrolling inside device */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-    .glow-emerald {
-      box-shadow: 0 0 35px -5px rgba(16, 185, 129, 0.25);
-    }
-    .glow-card {
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-    }
-    @keyframes pulse-subtle {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.92; transform: scale(0.99); }
-    }
-    .pulse-subtle {
-      animation: pulse-subtle 4s ease-in-out infinite;
+    .font-receipt { font-family: 'JetBrains Mono', monospace; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .glow-emerald { box-shadow: 0 0 40px -6px rgba(16, 185, 129, 0.3); }
+    .receipt-edge {
+      background-image: radial-gradient(circle at 8px 0, transparent 6px, #f8fafc 6.5px);
+      background-size: 16px 10px;
+      background-repeat: repeat-x;
     }
   </style>
 </head>
 <body class="min-h-screen text-slate-100 flex flex-col items-center justify-center p-4 select-none">
 
-  <!-- Desktop Top Header & Instructions -->
-  <header class="max-w-md w-full mb-4 text-center">
-    <div class="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-2">
+  <!-- Desktop Banner -->
+  <header class="max-w-lg w-full mb-4 text-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-emerald-400 text-[11px] font-bold uppercase tracking-wider mb-2">
       <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-      Interactive Clickable Prototype
+      v2.0 Unified Flagship App Prototype
     </div>
-    <h1 class="text-xl font-bold tracking-tight text-white flex items-center justify-center gap-2">
-      <span>🌿</span> MindSpend (HabitLedger)
-    </h1>
+    <h1 class="text-xl font-black tracking-tight text-white">🌿 MindSpend v2.0</h1>
     <p class="text-xs text-slate-400 mt-1">
-      Tap on buttons, bottom navigation, and action sheets to experience the user flow!
+      Try the <strong>1-Tap Quick-Log Chips</strong>, <strong>No-Spend Check-In</strong>, <strong>Vault Buddy Vote</strong>, <strong>Auto-Smoothing</strong>, and the viral <strong>Sunday Rescue Receipt</strong>!
     </p>
   </header>
 
-  <!-- Mobile Phone Mockup Frame -->
-  <div class="relative w-[390px] h-[780px] bg-slate-950 border-[6px] border-slate-800 rounded-[50px] shadow-2xl overflow-hidden glow-emerald flex flex-col">
-    
-    <!-- Phone Dynamic Island / Camera Notch -->
+  <!-- Mobile Frame -->
+  <div class="relative w-[390px] h-[790px] bg-slate-950 border-[6px] border-slate-800 rounded-[50px] shadow-2xl overflow-hidden glow-emerald flex flex-col">
+
+    <!-- Status Bar -->
     <div class="absolute top-0 left-0 right-0 h-10 flex items-center justify-between px-7 z-50 pointer-events-none text-xs text-slate-300 font-medium">
       <span>9:41</span>
       <div class="w-24 h-4 bg-slate-900 border border-slate-800 rounded-full mx-auto"></div>
       <div class="flex items-center gap-1.5">
-        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.28 19.58 10.59 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/></svg>
+        <span>5G</span>
         <span>100%</span>
       </div>
     </div>
 
-    <!-- Active Screens Container (Scrollable internally) -->
-    <main id="screen-container" class="flex-1 overflow-y-auto no-scrollbar pt-12 pb-24 px-5">
+    <!-- Scrollable Screens -->
+    <main class="flex-1 overflow-y-auto no-scrollbar pt-12 pb-24 px-5">
 
-      <!-- ================= SCREEN 1: DASHBOARD (HOME) ================= -->
-      <section id="screen-home" class="screen block space-y-5">
-        
-        <!-- Header -->
+      <!-- ================= SCREEN 1: HOME DASHBOARD ================= -->
+      <section id="screen-home" class="screen block space-y-4">
+
+        <!-- Header + Forgiving Streak + Splurge Pass -->
         <div class="flex items-center justify-between pt-1">
           <div>
-            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Welcome Back</p>
-            <h2 class="text-lg font-bold text-white">Mustapha 👋</h2>
+            <p class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Evening Wind-Down Ready</p>
+            <h2 class="text-base font-black text-white">Hey Mustapha 👋</h2>
           </div>
-          <!-- Habit Streak Badge -->
-          <div class="flex items-center gap-1.5 px-3 py-1.5 bg-amber-500/10 border border-amber-500/30 rounded-2xl">
-            <span class="text-sm">🔥</span>
-            <span class="text-xs font-bold text-amber-400">5 Day Streak</span>
-          </div>
-        </div>
-
-        <!-- Hero Card: Today's Safe-to-Spend -->
-        <div class="p-5 bg-gradient-to-br from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/30 rounded-3xl glow-card relative overflow-hidden">
-          <div class="absolute -top-12 -right-12 w-36 h-36 bg-emerald-500/10 rounded-full blur-2xl"></div>
-          
-          <div class="flex items-center justify-between mb-1">
-            <span class="text-xs font-semibold tracking-wider text-emerald-400 uppercase">Today's Safe-to-Spend</span>
-            <span class="text-[10px] text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded-full">5 days left</span>
-          </div>
-
-          <div class="flex items-baseline gap-1 my-2">
-            <span class="text-3xl font-extrabold text-white tracking-tight" id="safe-to-spend-amount">$42.50</span>
-            <span class="text-xs text-slate-400 font-medium">available today</span>
-          </div>
-
-          <!-- Progress Bar of Daily Allowance -->
-          <div class="mt-3">
-            <div class="flex justify-between text-[11px] text-slate-400 mb-1.5 font-medium">
-              <span>Spent Today: <strong class="text-slate-200" id="spent-today-amount">$17.50</strong></span>
-              <span>Daily Target: $60.00</span>
-            </div>
-            <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-              <div id="safe-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full" style="width: 29%;"></div>
+          <div class="flex items-center gap-1.5">
+            <button onclick="showToast('🛡️ 2 Monthly Splurge Passes protect your badge on birthdays & travel!')" class="px-2 py-1 bg-indigo-500/10 border border-indigo-500/30 rounded-xl text-[10px] font-bold text-indigo-300">
+              🎟️ 2 Passes
+            </button>
+            <div class="px-2.5 py-1 bg-amber-500/10 border border-amber-500/30 rounded-xl text-[11px] font-black text-amber-400" id="streak-pill">
+              🔥 6d
             </div>
           </div>
         </div>
 
-        <!-- Habit Pulse: Needs vs Wants -->
+        <!-- Hero Card: Daily Safe-to-Spend + Auto-Smoothing Notice -->
+        <div class="p-5 bg-gradient-to-br from-emerald-950/75 via-slate-900 to-slate-900 border border-emerald-500/35 rounded-3xl relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-400">Today's Safe-to-Spend</span>
+            <span class="text-[10px] bg-slate-800/90 text-slate-300 px-2 py-0.5 rounded-full font-semibold">Weekend Buffer ON</span>
+          </div>
+
+          <div class="flex items-baseline gap-1.5 my-2">
+            <span class="text-4xl font-black text-white tracking-tight" id="safe-amount">$42.50</span>
+            <span class="text-xs text-slate-400 font-medium">left today</span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mt-2">
+            <div id="safe-bar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300" style="width: 29%;"></div>
+          </div>
+          <div class="flex justify-between text-[10px] text-slate-400 mt-1.5 font-medium">
+            <span>Spent today: <strong class="text-slate-200" id="spent-amount">$17.50</strong></span>
+            <span>Daily cap: $60.00</span>
+          </div>
+
+          <!-- Forgiving Auto-Smoothing Callout (appears if overspent) -->
+          <div id="smoothing-banner" class="hidden mt-3 p-2.5 bg-indigo-950/60 border border-indigo-400/30 rounded-xl text-[10px] text-indigo-200 leading-snug">
+            ✨ <strong>Zero-Shame Auto-Smooth:</strong> You went slightly over today. We gently trimmed tomorrow's cap by just <strong>$2.10/day</strong> across the week. Streak still safe!
+          </div>
+        </div>
+
+        <!-- Zero-Friction 1-Tap Quick-Log Chips (Fixes Day-4 Manual Logging Cliff) -->
         <div class="space-y-2">
-          <div class="flex justify-between items-center text-xs">
-            <span class="font-bold text-slate-300">Habit Ratio (This Month)</span>
-            <span class="text-emerald-400 font-semibold text-[11px]">Target: 70 / 30</span>
+          <div class="flex justify-between items-center text-[11px]">
+            <span class="font-bold text-slate-300">⚡ 1-Tap Quick Log (Zero Typing)</span>
+            <button onclick="openLogModal()" class="text-emerald-400 font-bold">Custom +</button>
           </div>
-          <div class="grid grid-cols-2 gap-3">
-            <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 text-lg">🥖</div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button onclick="quickLog(5, 'Coffee Run', 'WANT', 'Routine')" class="py-2 px-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl text-center active:scale-95 transition">
+              <div class="text-sm">☕</div>
+              <div class="text-[10px] font-black text-white">-$5</div>
+            </button>
+            <button onclick="quickLog(15, 'Quick Lunch', 'NEED', 'Routine')" class="py-2 px-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl text-center active:scale-95 transition">
+              <div class="text-sm">🥗</div>
+              <div class="text-[10px] font-black text-white">-$15</div>
+            </button>
+            <button onclick="quickLog(25, 'Takeout / Treat', 'WANT', 'Tired')" class="py-2 px-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 rounded-xl text-center active:scale-95 transition">
+              <div class="text-sm">🍔</div>
+              <div class="text-[10px] font-black text-white">-$25</div>
+            </button>
+            <button onclick="markNoSpendDay()" class="py-2 px-1 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 rounded-xl text-center active:scale-95 transition">
+              <div class="text-sm">🎉</div>
+              <div class="text-[9px] font-black text-emerald-300">No-Spend</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Dream Goal Progress Card (Opportunity Cost Reframing) -->
+        <div onclick="switchScreen('screen-vault')" class="p-3.5 bg-gradient-to-r from-purple-950/50 via-slate-900 to-slate-900 border border-purple-500/35 rounded-2xl space-y-2 cursor-pointer hover:border-purple-400/60 transition">
+          <div class="flex justify-between items-center">
+            <div class="flex items-center gap-2">
+              <span class="text-base">✈️</span>
               <div>
-                <p class="text-[10px] text-slate-400 font-semibold uppercase">Needs</p>
-                <p class="text-base font-bold text-white">68% <span class="text-[10px] text-slate-400 font-normal">($680)</span></p>
+                <p class="text-xs font-bold text-white">Dream Goal: Kyoto Trip</p>
+                <p class="text-[10px] text-purple-300" id="goal-subtitle">$245 / $1,500 funded by skipped impulses</p>
               </div>
             </div>
-            <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-2xl flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-amber-500/10 flex items-center justify-center text-amber-400 text-lg">⭐</div>
-              <div>
-                <p class="text-[10px] text-slate-400 font-semibold uppercase">Wants</p>
-                <p class="text-base font-bold text-white">32% <span class="text-[10px] text-slate-400 font-normal">($320)</span></p>
-              </div>
-            </div>
+            <span class="text-xs font-black text-purple-300" id="goal-pct">16%</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div id="goal-bar" class="h-full bg-gradient-to-r from-purple-500 to-fuchsia-400 rounded-full transition-all duration-500" style="width: 16%;"></div>
           </div>
         </div>
 
-        <!-- Impulse Vault Mini-Banner -->
-        <div onclick="switchScreen('screen-vault')" class="p-3.5 bg-gradient-to-r from-purple-950/40 via-slate-900 to-slate-900 border border-purple-500/30 rounded-2xl flex items-center justify-between cursor-pointer hover:border-purple-400/50 transition">
-          <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-purple-500/20 text-purple-300 flex items-center justify-center text-base">⏳</div>
-            <div>
-              <p class="text-xs font-bold text-white">Cooling-Off Vault (2 Active)</p>
-              <p class="text-[11px] text-purple-300">🎉 $180 avoided & saved this month</p>
-            </div>
-          </div>
-          <span class="text-slate-400 text-xs font-bold">›</span>
-        </div>
-
-        <!-- Recent Transactions -->
+        <!-- Recent Activity -->
         <div class="space-y-2">
           <div class="flex justify-between items-center text-xs">
-            <span class="font-bold text-slate-300">Today's Activity</span>
-            <span class="text-slate-400 text-[11px]">2 logged</span>
+            <span class="font-bold text-slate-300">Today's Log</span>
+            <button onclick="openReceiptModal()" class="text-[11px] font-bold text-emerald-400 hover:underline">🧾 Sunday Receipt</button>
           </div>
 
           <div id="tx-list" class="space-y-2">
-            <!-- Transaction Item -->
-            <div class="bg-slate-900/70 border border-slate-800/80 p-3 rounded-2xl flex items-center justify-between">
+            <div class="bg-slate-900/80 border border-slate-800 p-3 rounded-2xl flex items-center justify-between">
               <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-slate-800 flex items-center justify-center text-sm">🛒</div>
+                <div class="w-8 h-8 rounded-xl bg-slate-800 flex items-center justify-center text-sm">🛒</div>
                 <div>
-                  <p class="text-xs font-bold text-white">Fresh Supermarket</p>
-                  <p class="text-[10px] text-slate-400">Essential Groceries • 10:15 AM</p>
+                  <p class="text-xs font-bold text-white">Fresh Market</p>
+                  <p class="text-[10px] text-slate-400">Groceries • Planned</p>
                 </div>
               </div>
               <div class="text-right">
                 <p class="text-xs font-bold text-slate-100">-$14.20</p>
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-bold uppercase">NEED</span>
+                <span class="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-bold">NEED</span>
               </div>
             </div>
-
-            <!-- Transaction Item -->
-            <div class="bg-slate-900/70 border border-slate-800/80 p-3 rounded-2xl flex items-center justify-between">
+            <div class="bg-slate-900/80 border border-slate-800 p-3 rounded-2xl flex items-center justify-between">
               <div class="flex items-center gap-3">
-                <div class="w-9 h-9 rounded-xl bg-slate-800 flex items-center justify-center text-sm">☕</div>
+                <div class="w-8 h-8 rounded-xl bg-slate-800 flex items-center justify-center text-sm">☕</div>
                 <div>
-                  <p class="text-xs font-bold text-white">Morning Espresso & Pastry</p>
-                  <p class="text-[10px] text-slate-400">Coffee Bar • 😊 Social</p>
+                  <p class="text-xs font-bold text-white">Morning Espresso</p>
+                  <p class="text-[10px] text-slate-400">Apple Pay Auto-Capture • Social</p>
                 </div>
               </div>
               <div class="text-right">
                 <p class="text-xs font-bold text-slate-100">-$3.30</p>
-                <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-400 font-bold uppercase">WANT</span>
+                <span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 font-bold">WANT</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Primary Action Triggers -->
-        <div class="grid grid-cols-2 gap-3 pt-2">
-          <button onclick="openLogModal()" class="py-3 px-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold rounded-2xl text-xs flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 active:scale-95 transition">
-            <span class="text-base font-extrabold">+</span> Quick Log
-          </button>
-          <button onclick="openVaultModal()" class="py-3 px-4 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold rounded-2xl text-xs flex items-center justify-center gap-2 active:scale-95 transition">
-            <span>⏳</span> Add to Vault
-          </button>
-        </div>
-
       </section>
 
-      <!-- ================= SCREEN 2: COOLING-OFF VAULT ================= -->
+      <!-- ================= SCREEN 2: 24H VAULT + VAULT BUDDY ================= -->
       <section id="screen-vault" class="screen hidden space-y-4">
-        
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-lg font-bold text-white flex items-center gap-2">
-              <span>⏳</span> Impulse Vault
-            </h2>
-            <p class="text-xs text-slate-400">Pause for 24h. Kill the impulse, keep the cash.</p>
+            <h2 class="text-lg font-black text-white">⏳ 24h Cooling-Off Vault</h2>
+            <p class="text-[11px] text-slate-400">Share links from Amazon/TikTok straight here.</p>
           </div>
-          <button onclick="openVaultModal()" class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-sm">+</button>
+          <button onclick="openVaultModal()" class="px-3 py-1.5 rounded-xl bg-purple-500 text-white font-black text-xs active:scale-95 transition">+ Park</button>
         </div>
 
-        <!-- Trophy Card: Total Saved -->
-        <div class="p-4 bg-gradient-to-br from-purple-950/60 to-slate-900 border border-purple-500/30 rounded-3xl glow-card text-center relative overflow-hidden">
-          <div class="text-2xl mb-1">🛡️ 🏆</div>
-          <p class="text-[10px] uppercase font-bold tracking-wider text-purple-300">Impulse Money Rescued</p>
-          <p class="text-3xl font-black text-white mt-0.5" id="total-saved-vault">$245.00</p>
-          <p class="text-[11px] text-slate-400 mt-1">78% of parked items were never bought!</p>
+        <!-- Rescued Counter -->
+        <div class="p-4 bg-gradient-to-br from-purple-950/60 to-slate-900 border border-purple-500/35 rounded-3xl text-center">
+          <p class="text-[10px] font-extrabold uppercase tracking-wider text-purple-300">Rescued for Kyoto Trip ✈️</p>
+          <p class="text-3xl font-black text-white mt-1" id="vault-saved-total">$245.00</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">78% Impulse Resistance Rate 🏆</p>
         </div>
 
-        <!-- Ready for Decision (Timer Expired) -->
-        <div class="space-y-2">
-          <span class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-            Ready for Decision (Timer Expired!)
-          </span>
-
-          <div id="decision-card" class="p-4 bg-slate-900 border border-emerald-500/40 rounded-2xl space-y-3">
-            <div class="flex justify-between items-start">
-              <div>
-                <span class="text-xs font-bold text-white">🎮 Wireless Game Controller</span>
-                <p class="text-[10px] text-slate-400">Paused 24h ago • Online Sale</p>
-              </div>
-              <span class="text-sm font-extrabold text-white">$49.99</span>
+        <!-- Expired Decision Card WITH VAULT BUDDY VOTE -->
+        <div id="decision-card" class="p-4 bg-slate-900 border border-emerald-500/45 rounded-2xl space-y-3">
+          <div class="flex justify-between items-start">
+            <div>
+              <span class="text-[10px] font-black uppercase text-emerald-400">⏱️ 24h Timer Done!</span>
+              <p class="text-sm font-bold text-white mt-0.5">🎧 Studio Headphones</p>
+              <p class="text-[10px] text-slate-400">Parked 11:20 PM via Safari Share Sheet</p>
             </div>
-            
-            <p class="text-[11px] text-slate-300 italic bg-slate-950 p-2 rounded-lg border border-slate-800">
-              "Felt bored on Sunday night, thought I needed a backup controller."
+            <span class="text-base font-black text-white">$89.00</span>
+          </div>
+
+          <!-- Social Vault Buddy Vote Pill (Viral K-Factor Feature) -->
+          <div class="p-2.5 bg-purple-950/50 border border-purple-500/30 rounded-xl flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-full bg-purple-500/30 flex items-center justify-center text-xs font-bold">SM</div>
+            <p class="text-[10px] text-purple-200 leading-snug">
+              <strong>Buddy Sarah voted 🔥 Skip It:</strong> "You literally already have AirPods—save that $89 for Kyoto!"
             </p>
+          </div>
 
-            <div class="grid grid-cols-2 gap-2 pt-1">
-              <button onclick="skipAndSave(49.99)" class="py-2.5 px-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold rounded-xl active:scale-95 transition">
-                🎉 Skip & Save $50
-              </button>
-              <button onclick="buyNow(49.99, 'Wireless Game Controller')" class="py-2.5 px-3 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl active:scale-95 transition">
-                🛒 Still Want It
-              </button>
-            </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="skipAndSave(89)" class="py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs rounded-xl active:scale-95 transition">
+              🎉 Skip & Fund Kyoto
+            </button>
+            <button onclick="buyVaultItem(89, 'Studio Headphones')" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs rounded-xl active:scale-95 transition">
+              🛒 Buy Mindfully
+            </button>
           </div>
         </div>
 
-        <!-- Active Timers -->
-        <div class="space-y-2">
-          <span class="text-xs font-bold text-slate-300">Currently Cooling Off</span>
-          
-          <!-- Timer Item 1 -->
-          <div class="p-3 bg-slate-900/80 border border-slate-800 rounded-2xl flex items-center justify-between">
-            <div class="space-y-1">
-              <p class="text-xs font-bold text-white">🎧 Studio Headphones</p>
-              <p class="text-[10px] text-purple-400 font-medium">⏳ 18h 42m remaining</p>
+        <!-- Active Cooling Item + Ask Buddy Trigger -->
+        <div class="p-3.5 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-2.5">
+          <div class="flex justify-between items-center">
+            <div>
+              <p class="text-xs font-bold text-white">👟 Retro Running Shoes</p>
+              <p class="text-[10px] text-purple-400 font-semibold">⏳ 16h 18m remaining</p>
             </div>
-            <span class="text-xs font-bold text-slate-200">$89.00</span>
+            <span class="text-xs font-black text-slate-200">$120.00</span>
           </div>
-
-          <!-- Timer Item 2 -->
-          <div class="p-3 bg-slate-900/80 border border-slate-800 rounded-2xl flex items-center justify-between">
-            <div class="space-y-1">
-              <p class="text-xs font-bold text-white">👟 Retro Sneakers</p>
-              <p class="text-[10px] text-purple-400 font-medium">⏳ 04h 15m remaining</p>
-            </div>
-            <span class="text-xs font-bold text-slate-200">$110.00</span>
-          </div>
+          <button onclick="showToast('📤 Deep link copied! Send to a friend so they can vote 🔥 Skip or ✅ Worth It.')" class="w-full py-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-xl text-[11px] font-bold text-purple-300 active:scale-95 transition">
+            👯 Ask a Vault Buddy to Vote
+          </button>
         </div>
-
       </section>
 
-      <!-- ================= SCREEN 3: INSIGHTS & HABITS ================= -->
+      <!-- ================= SCREEN 3: INSIGHTS & SUNDAY RECEIPT ================= -->
       <section id="screen-insights" class="screen hidden space-y-4">
-        
-        <div>
-          <h2 class="text-lg font-bold text-white flex items-center gap-2">
-            <span>📊</span> Habit & Mood Insights
-          </h2>
-          <p class="text-xs text-slate-400">Discover your psychological triggers.</p>
-        </div>
-
-        <!-- Trigger Breakdown Card -->
-        <div class="p-4 bg-slate-900 border border-slate-800 rounded-3xl space-y-3">
-          <div class="flex justify-between items-center">
-            <span class="text-xs font-bold text-white">Top Triggers for 'Wants'</span>
-            <span class="text-[10px] text-slate-400">Nov 2026</span>
-          </div>
-
-          <div class="space-y-2 text-xs">
-            <div>
-              <div class="flex justify-between text-[11px] mb-1">
-                <span class="text-slate-300">⚡ Impulse / Boredom</span>
-                <span class="font-bold text-amber-400">42% ($134)</span>
-              </div>
-              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                <div class="h-full bg-amber-400 rounded-full" style="width: 42%;"></div>
-              </div>
-            </div>
-
-            <div>
-              <div class="flex justify-between text-[11px] mb-1">
-                <span class="text-slate-300">😊 Social Gathering</span>
-                <span class="font-bold text-emerald-400">35% ($112)</span>
-              </div>
-              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                <div class="h-full bg-emerald-400 rounded-full" style="width: 35%;"></div>
-              </div>
-            </div>
-
-            <div>
-              <div class="flex justify-between text-[11px] mb-1">
-                <span class="text-slate-300">😴 Tired / Late Night</span>
-                <span class="font-bold text-purple-400">23% ($74)</span>
-              </div>
-              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
-                <div class="h-full bg-purple-400 rounded-full" style="width: 23%;"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Habit Coaching Tip -->
-        <div class="p-4 bg-emerald-950/40 border border-emerald-500/20 rounded-2xl flex items-start gap-3">
-          <span class="text-xl">💡</span>
+        <div class="flex justify-between items-center">
           <div>
-            <p class="text-xs font-bold text-emerald-300">Coach Insight</p>
-            <p class="text-[11px] text-slate-300 mt-0.5 leading-relaxed">
-              You tend to spend most discretionary money on Thursday nights after 9 PM. Consider turning on the <strong>Nighttime Vault Lock</strong> to pause checkout sessions!
-            </p>
+            <h2 class="text-lg font-black text-white">📊 Habit Intelligence</h2>
+            <p class="text-[11px] text-slate-400">Your emotional triggers & weekly wins.</p>
           </div>
-        </div>
-
-        <!-- Pro Feature Teaser (Monetization Preview) -->
-        <div class="p-4 bg-gradient-to-br from-indigo-950/60 to-slate-900 border border-indigo-500/30 rounded-2xl text-center space-y-2">
-          <span class="text-[10px] uppercase font-bold tracking-wider text-indigo-400 bg-indigo-500/10 px-2 py-0.5 rounded-full">Pro Feature</span>
-          <h3 class="text-xs font-bold text-white">Unlock Year-to-Date Predictive Trends</h3>
-          <p class="text-[11px] text-slate-400">See your projected savings at current habit streak pace.</p>
-          <button onclick="alert('In the live Flutter app, this triggers the MindSpend Pro upgrade modal ($4.99/mo with 7-day free trial)!')" class="mt-2 py-2 px-4 bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-xs rounded-xl active:scale-95 transition">
-            Preview Pro Plan ✨
+          <button onclick="openReceiptModal()" class="px-3 py-1.5 bg-emerald-500/15 border border-emerald-500/40 rounded-xl text-[11px] font-black text-emerald-400 active:scale-95 transition">
+            🧾 Share Receipt
           </button>
         </div>
 
+        <!-- AI Trigger Coach Insight -->
+        <div class="p-4 bg-gradient-to-br from-emerald-950/60 to-slate-900 border border-emerald-500/30 rounded-2xl flex items-start gap-3">
+          <span class="text-xl">🧠</span>
+          <div>
+            <p class="text-xs font-black text-emerald-300">Pattern Detected</p>
+            <p class="text-[11px] text-slate-300 leading-relaxed mt-0.5">
+              <strong>64% of your 'Want' spending</strong> happens between 9 PM–12 AM on Thursdays & Fridays. Your Night Shield notification is actively protecting this window!
+            </p>
+          </div>
+        </div>
+
+        <!-- Subscription Vampire Radar (Pro Retention Hook) -->
+        <div class="p-4 bg-slate-900 border border-slate-800 rounded-2xl space-y-2.5">
+          <div class="flex justify-between items-center">
+            <span class="text-xs font-bold text-white">🧛 Subscription Vampire Radar</span>
+            <span class="text-[10px] text-amber-400 font-bold">$1,188 / yr</span>
+          </div>
+          <div class="flex justify-between items-center p-2.5 bg-slate-950 border border-slate-800 rounded-xl text-[11px]">
+            <div>
+              <p class="font-bold text-white">Unused Cloud Storage + Gym</p>
+              <p class="text-[10px] text-slate-400">Costs $54/mo → $648/year</p>
+            </div>
+            <button onclick="showToast('🎯 Flagged! Canceling saves $648/yr toward your Kyoto Trip.')" class="px-2 py-1 bg-amber-500/15 text-amber-400 font-bold rounded-lg text-[10px]">Review</button>
+          </div>
+        </div>
+
+        <!-- Emotional Trigger Bars -->
+        <div class="p-4 bg-slate-900 border border-slate-800 rounded-2xl space-y-2.5 text-xs">
+          <p class="font-bold text-white">Top Emotional Triggers</p>
+          <div>
+            <div class="flex justify-between text-[11px] mb-1"><span>⚡ Late-Night Boredom</span><span class="text-amber-400 font-bold">44%</span></div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-amber-400" style="width: 44%;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] mb-1"><span>😊 Social Gatherings</span><span class="text-emerald-400 font-bold">34%</span></div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-emerald-400" style="width: 34%;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] mb-1"><span>😴 Post-Work Stress</span><span class="text-purple-400 font-bold">22%</span></div>
+            <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-purple-400" style="width: 22%;"></div></div>
+          </div>
+        </div>
       </section>
 
-      <!-- ================= SCREEN 4: SETTINGS & BUDGET ================= -->
+      <!-- ================= SCREEN 4: SETTINGS ================= -->
       <section id="screen-settings" class="screen hidden space-y-4">
-        <div>
-          <h2 class="text-lg font-bold text-white flex items-center gap-2">
-            <span>⚙️</span> Budget & Habits
-          </h2>
-          <p class="text-xs text-slate-400">Configure your daily limits & rules.</p>
-        </div>
+        <h2 class="text-lg font-black text-white">⚙️ Settings & Automation</h2>
 
         <div class="bg-slate-900 border border-slate-800 rounded-2xl divide-y divide-slate-800 text-xs">
           <div class="p-3.5 flex justify-between items-center">
             <div>
-              <p class="font-bold text-white">Monthly Discretionary Target</p>
-              <p class="text-[10px] text-slate-400">Wants budget for the month</p>
+              <p class="font-bold text-white">Apple Pay / Wallet Auto-Capture</p>
+              <p class="text-[10px] text-emerald-400">100% On-Device Shortcut • No bank login</p>
             </div>
-            <span class="font-bold text-emerald-400 bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800">$1,200</span>
+            <span class="px-2 py-0.5 bg-emerald-500/15 text-emerald-400 rounded-md font-bold text-[10px]">ON</span>
           </div>
-
           <div class="p-3.5 flex justify-between items-center">
             <div>
-              <p class="font-bold text-white">Cooling-Off Period Duration</p>
-              <p class="text-[10px] text-slate-400">Default pause duration</p>
+              <p class="font-bold text-white">Smart Weekend Buffer</p>
+              <p class="text-[10px] text-slate-400">Mon–Thu $45/d → Sat–Sun $85/d</p>
             </div>
-            <span class="font-bold text-slate-200 bg-slate-950 px-2.5 py-1 rounded-lg border border-slate-800">24 Hours</span>
+            <span class="px-2 py-0.5 bg-emerald-500/15 text-emerald-400 rounded-md font-bold text-[10px]">ON</span>
           </div>
-
           <div class="p-3.5 flex justify-between items-center">
             <div>
-              <p class="font-bold text-white">Local-First Encryption</p>
-              <p class="text-[10px] text-emerald-400">Active • 100% on-device</p>
+              <p class="font-bold text-white">Evening Wind-Down Reminder</p>
+              <p class="text-[10px] text-slate-400">Daily 15-sec forgiving check-in</p>
             </div>
-            <span class="text-emerald-400 text-sm">🔒</span>
+            <span class="font-bold text-slate-200">8:30 PM</span>
+          </div>
+          <div class="p-3.5 flex justify-between items-center cursor-pointer" onclick="window.location.href='theme_studio.html'">
+            <div>
+              <p class="font-bold text-white">Visual Theme Studio</p>
+              <p class="text-[10px] text-slate-400">Emerald, Warm Oatmeal, Nordic, Cyber</p>
+            </div>
+            <span class="text-emerald-400 font-bold">Open ›</span>
+          </div>
+          <div class="p-3.5 flex justify-between items-center cursor-pointer" onclick="window.location.href='onboarding_prototype.html'">
+            <div>
+              <p class="font-bold text-white">Replay v2.0 Onboarding & Paywall</p>
+              <p class="text-[10px] text-slate-400">Test quiz, pledge & 7-day trial flow</p>
+            </div>
+            <span class="text-emerald-400 font-bold">Open ›</span>
           </div>
         </div>
       </section>
 
     </main>
 
-    <!-- Bottom Navigation Bar (Persistent across screens) -->
+    <!-- Bottom Navigation -->
     <nav class="absolute bottom-0 left-0 right-0 h-20 bg-slate-950/95 backdrop-blur-md border-t border-slate-800/80 px-6 flex items-center justify-between z-40">
-      <button onclick="switchScreen('screen-home')" class="nav-btn flex flex-col items-center gap-1 text-emerald-400 transition" data-screen="screen-home">
-        <span class="text-lg">🏠</span>
-        <span class="text-[10px] font-bold">Home</span>
+      <button onclick="switchScreen('screen-home')" class="nav-btn flex flex-col items-center gap-1 text-emerald-400" data-screen="screen-home">
+        <span class="text-lg">🏠</span><span class="text-[10px] font-bold">Home</span>
       </button>
-
-      <button onclick="switchScreen('screen-vault')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-white transition" data-screen="screen-vault">
-        <div class="relative">
-          <span class="text-lg">⏳</span>
-          <span class="absolute -top-1 -right-2 w-2 h-2 rounded-full bg-emerald-400"></span>
-        </div>
+      <button onclick="switchScreen('screen-vault')" class="nav-btn flex flex-col items-center gap-1 text-slate-400" data-screen="screen-vault">
+        <div class="relative"><span class="text-lg">⏳</span><span class="absolute -top-1 -right-2 w-2 h-2 rounded-full bg-emerald-400"></span></div>
         <span class="text-[10px] font-bold">Vault</span>
       </button>
-
-      <button onclick="switchScreen('screen-insights')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-white transition" data-screen="screen-insights">
-        <span class="text-lg">📊</span>
-        <span class="text-[10px] font-bold">Insights</span>
+      <button onclick="switchScreen('screen-insights')" class="nav-btn flex flex-col items-center gap-1 text-slate-400" data-screen="screen-insights">
+        <span class="text-lg">📊</span><span class="text-[10px] font-bold">Insights</span>
       </button>
-
-      <button onclick="switchScreen('screen-settings')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-white transition" data-screen="screen-settings">
-        <span class="text-lg">⚙️</span>
-        <span class="text-[10px] font-bold">Settings</span>
+      <button onclick="switchScreen('screen-settings')" class="nav-btn flex flex-col items-center gap-1 text-slate-400" data-screen="screen-settings">
+        <span class="text-lg">⚙️</span><span class="text-[10px] font-bold">Settings</span>
       </button>
     </nav>
 
-    <!-- ================= MODAL: MINDFUL LOG EXPENSE ================= -->
-    <div id="modal-log" class="absolute inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex-col justify-end p-0 transition-opacity">
-      <div class="bg-slate-900 border-t border-slate-800 rounded-t-[36px] p-5 space-y-4 max-h-[85%] overflow-y-auto no-scrollbar">
-        
-        <div class="flex justify-between items-center">
-          <h3 class="text-sm font-bold text-white">Log Expense Mindfully</h3>
-          <button onclick="closeLogModal()" class="w-7 h-7 rounded-full bg-slate-800 text-slate-300 text-xs font-bold">✕</button>
+    <!-- ============ VIRAL SUNDAY IMPULSE RESCUE RECEIPT MODAL ============ -->
+    <div id="modal-receipt" class="absolute inset-0 bg-black/85 backdrop-blur-sm z-50 hidden flex-col items-center justify-center p-6">
+      <div class="w-full max-w-[310px] bg-slate-100 text-slate-900 rounded-2xl p-5 font-receipt shadow-2xl space-y-3 relative">
+        <div class="text-center border-b border-dashed border-slate-400 pb-3">
+          <p class="text-[10px] tracking-widest uppercase text-slate-500">MINDSPEND WEEKLY AUDIT</p>
+          <h3 class="text-base font-extrabold tracking-tight mt-0.5">IMPULSE RESCUE RECEIPT</h3>
+          <p class="text-[10px] text-slate-500">NOV 20 – NOV 26, 2026</p>
         </div>
 
-        <!-- Amount Input -->
-        <div class="text-center py-2">
-          <label class="text-[10px] text-slate-400 uppercase font-semibold">How much did you spend?</label>
-          <div class="flex items-center justify-center gap-1 text-3xl font-extrabold text-white mt-1">
-            <span class="text-emerald-400">$</span>
-            <input id="input-amount" type="number" step="0.01" value="24.50" class="w-36 bg-transparent text-center focus:outline-none border-b border-emerald-500/50">
-          </div>
+        <div class="space-y-1.5 text-[11px] border-b border-dashed border-slate-400 pb-3">
+          <div class="flex justify-between"><span>1x TIKTOK LED LAMP</span><span class="font-bold">+$85.00</span></div>
+          <div class="flex justify-between"><span>1x LATE-NIGHT DOORDASH</span><span class="font-bold">+$34.50</span></div>
+          <div class="flex justify-between"><span>1x STUDIO HEADPHONES</span><span class="font-bold" id="receipt-hp">+$89.00</span></div>
         </div>
 
-        <!-- Description -->
-        <div>
-          <label class="text-[10px] text-slate-400 uppercase font-semibold">Description</label>
-          <input id="input-desc" type="text" value="Dinner with friends" class="w-full mt-1 px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-emerald-500">
+        <div class="flex justify-between items-baseline text-sm font-extrabold">
+          <span>TOTAL KEPT:</span>
+          <span class="text-emerald-700 text-lg" id="receipt-total">+$208.50</span>
         </div>
 
-        <!-- Step 1: Need vs Want -->
-        <div>
-          <label class="text-[10px] text-slate-400 uppercase font-semibold block mb-1.5">1. Intent Check: Need or Want?</label>
-          <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="setIntent('NEED')" id="btn-intent-need" class="py-2.5 px-3 rounded-xl border border-slate-800 text-slate-400 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-              <span>🥖</span> Need (Essential)
-            </button>
-            <button type="button" onclick="setIntent('WANT')" id="btn-intent-want" class="py-2.5 px-3 rounded-xl border border-amber-500/50 bg-amber-500/10 text-amber-300 text-xs font-bold flex items-center justify-center gap-1.5 transition">
-              <span>⭐</span> Want (Discretionary)
-            </button>
-          </div>
+        <div class="bg-slate-200/80 rounded-lg p-2.5 text-[10px] space-y-1">
+          <div class="flex justify-between"><span>TOP WEAKNESS:</span><strong>11:20 PM SCROLL</strong></div>
+          <div class="flex justify-between"><span>STREAK:</span><strong>🔥 6 DAYS ALIVE</strong></div>
+          <div class="flex justify-between"><span>DREAM GOAL:</span><strong>KYOTO TRIP ✈️</strong></div>
         </div>
 
-        <!-- Step 2: Trigger / Mood -->
-        <div>
-          <label class="text-[10px] text-slate-400 uppercase font-semibold block mb-1.5">2. Emotional Trigger?</label>
-          <div class="flex flex-wrap gap-1.5">
-            <button onclick="setTrigger(this, 'Social')" class="trigger-chip px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-medium">😊 Social</button>
-            <button onclick="setTrigger(this, 'Impulse')" class="trigger-chip px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 border border-slate-700 text-[11px] font-medium">⚡ Impulse</button>
-            <button onclick="setTrigger(this, 'Tired')" class="trigger-chip px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 border border-slate-700 text-[11px] font-medium">😴 Tired/Stress</button>
-            <button onclick="setTrigger(this, 'Planned')" class="trigger-chip px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 border border-slate-700 text-[11px] font-medium">🎯 Planned</button>
-          </div>
-        </div>
+        <p class="text-center text-[9px] text-slate-500 tracking-widest pt-1">MINDSPEND.APP • ZERO GUILT FINANCE</p>
+      </div>
 
-        <button onclick="submitExpense()" class="w-full py-3 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs rounded-xl active:scale-95 transition shadow-lg shadow-emerald-500/20">
-          Save & Update Safe-to-Spend
+      <div class="w-full max-w-[310px] grid grid-cols-2 gap-2 mt-4">
+        <button onclick="showToast('📸 Saved 9:16 Story Card! Ready to post to IG / TikTok.')" class="py-2.5 bg-emerald-500 text-slate-950 font-black text-xs rounded-xl active:scale-95 transition">
+          Share to Story 📲
         </button>
-
+        <button onclick="closeReceiptModal()" class="py-2.5 bg-slate-800 text-slate-200 font-bold text-xs rounded-xl">
+          Close
+        </button>
       </div>
     </div>
 
-    <!-- ================= MODAL: ADD TO VAULT ================= -->
-    <div id="modal-vault" class="absolute inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex-col justify-end p-0">
+    <!-- ============ CUSTOM LOG MODAL ============ -->
+    <div id="modal-log" class="absolute inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex-col justify-end">
       <div class="bg-slate-900 border-t border-slate-800 rounded-t-[36px] p-5 space-y-4">
-        
         <div class="flex justify-between items-center">
-          <h3 class="text-sm font-bold text-white flex items-center gap-1.5">
-            <span>⏳</span> Add to Cooling-Off Vault
-          </h3>
-          <button onclick="closeVaultModal()" class="w-7 h-7 rounded-full bg-slate-800 text-slate-300 text-xs font-bold">✕</button>
+          <h3 class="text-sm font-black text-white">Log Expense Mindfully</h3>
+          <button onclick="closeLogModal()" class="w-7 h-7 rounded-full bg-slate-800 text-slate-300 text-xs font-bold">✕</button>
         </div>
-
-        <p class="text-[11px] text-slate-400 leading-relaxed">
-          Tempted to buy? Park it here for <strong>24 hours</strong>. If you still want it tomorrow, buy it with zero guilt. If not, celebrate the savings!
-        </p>
-
-        <div>
-          <label class="text-[10px] text-slate-400 uppercase font-semibold">Item Title</label>
-          <input id="input-vault-name" type="text" placeholder="e.g. Mechanical Keyboard" class="w-full mt-1 px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none focus:border-purple-500">
-        </div>
-
-        <div>
-          <label class="text-[10px] text-slate-400 uppercase font-semibold">Price</label>
-          <div class="flex items-center gap-1 text-2xl font-bold text-white mt-1">
-            <span class="text-purple-400">$</span>
-            <input id="input-vault-price" type="number" step="0.01" value="79.00" class="w-32 bg-transparent focus:outline-none border-b border-purple-500/50">
+        <div class="text-center">
+          <label class="text-[10px] text-slate-400 uppercase font-bold">Amount</label>
+          <div class="flex items-center justify-center gap-1 text-3xl font-black text-white mt-1">
+            <span class="text-emerald-400">$</span>
+            <input id="input-amount" type="number" step="0.01" value="28.00" class="w-32 bg-transparent text-center focus:outline-none border-b border-emerald-500/50">
           </div>
         </div>
+        <input id="input-desc" type="text" value="Dinner with friends" class="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white focus:outline-none">
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="submitCustomLog('NEED')" class="py-2.5 bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-xs rounded-xl">🥖 Save as Need</button>
+          <button onclick="submitCustomLog('WANT')" class="py-2.5 bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs rounded-xl">⭐ Save as Want</button>
+        </div>
+      </div>
+    </div>
 
-        <button onclick="submitToVault()" class="w-full py-3 bg-purple-500 hover:bg-purple-400 text-white font-bold text-xs rounded-xl active:scale-95 transition shadow-lg shadow-purple-500/20">
-          Start 24-Hour Timer ⏱️
-        </button>
-
+    <!-- ============ PARK IN VAULT MODAL ============ -->
+    <div id="modal-vault" class="absolute inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex-col justify-end">
+      <div class="bg-slate-900 border-t border-slate-800 rounded-t-[36px] p-5 space-y-4">
+        <div class="flex justify-between items-center">
+          <h3 class="text-sm font-black text-white">⏳ Park in 24h Vault</h3>
+          <button onclick="closeVaultModal()" class="w-7 h-7 rounded-full bg-slate-800 text-slate-300 text-xs font-bold">✕</button>
+        </div>
+        <input id="vault-name" type="text" placeholder="What are you tempted to buy?" class="w-full px-3 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white">
+        <input id="vault-price" type="number" value="65" class="w-full px-3 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-white">
+        <button onclick="submitVault()" class="w-full py-3 bg-purple-500 text-white font-black text-xs rounded-xl">Start 24h Timer + Ask Buddy ⏱️</button>
       </div>
     </div>
 
   </div>
 
-  <!-- Toast Notification / Confetti Banner -->
-  <div id="toast" class="fixed bottom-6 px-4 py-2.5 bg-emerald-500 text-slate-950 font-bold text-xs rounded-full shadow-2xl opacity-0 pointer-events-none transition-all transform translate-y-3 flex items-center gap-2">
-    <span>🎉</span>
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 px-4 py-2.5 bg-emerald-500 text-slate-950 font-black text-xs rounded-full shadow-2xl opacity-0 pointer-events-none transition-all transform translate-y-3 max-w-sm text-center">
     <span id="toast-text">Success</span>
   </div>
 
-  <!-- Interactive JavaScript Logic -->
   <script>
     let safeToSpend = 42.50;
     let spentToday = 17.50;
-    let totalSaved = 245.00;
-    let currentIntent = 'WANT';
-    let currentTrigger = 'Social';
+    let rescuedTotal = 245.00;
+    let streak = 6;
+    const goalTarget = 1500;
 
-    function switchScreen(screenId) {
+    function switchScreen(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.add('hidden'));
-      document.getElementById(screenId).classList.remove('hidden');
-
-      // Update Nav active states
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        if (btn.getAttribute('data-screen') === screenId) {
-          btn.classList.add('text-emerald-400');
-          btn.classList.remove('text-slate-400');
-        } else {
-          btn.classList.remove('text-emerald-400');
-          btn.classList.add('text-slate-400');
-        }
+      document.getElementById(id).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('text-emerald-400', b.dataset.screen === id);
+        b.classList.toggle('text-slate-400', b.dataset.screen !== id);
       });
-    }
-
-    function openLogModal() {
-      document.getElementById('modal-log').classList.remove('hidden');
-      document.getElementById('modal-log').classList.add('flex');
-    }
-
-    function closeLogModal() {
-      document.getElementById('modal-log').classList.add('hidden');
-      document.getElementById('modal-log').classList.remove('flex');
-    }
-
-    function openVaultModal() {
-      document.getElementById('modal-vault').classList.remove('hidden');
-      document.getElementById('modal-vault').classList.add('flex');
-    }
-
-    function closeVaultModal() {
-      document.getElementById('modal-vault').classList.add('hidden');
-      document.getElementById('modal-vault').classList.remove('flex');
-    }
-
-    function setIntent(intent) {
-      currentIntent = intent;
-      const needBtn = document.getElementById('btn-intent-need');
-      const wantBtn = document.getElementById('btn-intent-want');
-
-      if (intent === 'NEED') {
-        needBtn.className = "py-2.5 px-3 rounded-xl border border-emerald-500/50 bg-emerald-500/10 text-emerald-300 text-xs font-bold flex items-center justify-center gap-1.5 transition";
-        wantBtn.className = "py-2.5 px-3 rounded-xl border border-slate-800 text-slate-400 text-xs font-bold flex items-center justify-center gap-1.5 transition";
-      } else {
-        wantBtn.className = "py-2.5 px-3 rounded-xl border border-amber-500/50 bg-amber-500/10 text-amber-300 text-xs font-bold flex items-center justify-center gap-1.5 transition";
-        needBtn.className = "py-2.5 px-3 rounded-xl border border-slate-800 text-slate-400 text-xs font-bold flex items-center justify-center gap-1.5 transition";
-      }
-    }
-
-    function setTrigger(btn, triggerName) {
-      currentTrigger = triggerName;
-      document.querySelectorAll('.trigger-chip').forEach(b => {
-        b.className = "trigger-chip px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400 border border-slate-700 text-[11px] font-medium";
-      });
-      btn.className = "trigger-chip px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[11px] font-medium";
     }
 
     function showToast(msg) {
-      const toast = document.getElementById('toast');
+      const t = document.getElementById('toast');
       document.getElementById('toast-text').innerText = msg;
-      toast.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
-      }, 2500);
+      t.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+      setTimeout(() => t.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none'), 2800);
     }
 
-    function submitExpense() {
-      const amt = parseFloat(document.getElementById('input-amount').value) || 0;
-      const desc = document.getElementById('input-desc').value || "Quick Expense";
-
-      if (amt <= 0) return;
-
+    function quickLog(amt, title, intent, trigger) {
       spentToday += amt;
-      safeToSpend = Math.max(0, safeToSpend - amt);
+      safeToSpend -= amt;
+      const displaySafe = Math.max(0, safeToSpend);
+      document.getElementById('safe-amount').innerText = `$${displaySafe.toFixed(2)}`;
+      document.getElementById('spent-amount').innerText = `$${spentToday.toFixed(2)}`;
+      document.getElementById('safe-bar').style.width = `${Math.min(100, Math.round((spentToday / 60) * 100))}%`;
 
-      document.getElementById('safe-to-spend-amount').innerText = `$${safeToSpend.toFixed(2)}`;
-      document.getElementById('spent-today-amount').innerText = `$${spentToday.toFixed(2)}`;
-      
-      const pct = Math.min(100, Math.round((spentToday / 60) * 100));
-      document.getElementById('safe-progress-bar').style.width = `${pct}%`;
+      if (safeToSpend < 0) {
+        document.getElementById('smoothing-banner').classList.remove('hidden');
+      }
 
-      // Prepend to transaction list
-      const txList = document.getElementById('tx-list');
-      const badgeClass = currentIntent === 'NEED' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-amber-500/10 text-amber-400';
-      const icon = currentIntent === 'NEED' ? '🥖' : '⭐';
-
-      const itemHtml = `
-        <div class="bg-slate-900/70 border border-slate-800/80 p-3 rounded-2xl flex items-center justify-between animate-fadeIn">
+      const badge = intent === 'NEED' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-amber-500/15 text-amber-400';
+      const html = `
+        <div class="bg-slate-900/80 border border-slate-800 p-3 rounded-2xl flex items-center justify-between">
           <div class="flex items-center gap-3">
-            <div class="w-9 h-9 rounded-xl bg-slate-800 flex items-center justify-center text-sm">${icon}</div>
+            <div class="w-8 h-8 rounded-xl bg-slate-800 flex items-center justify-center text-sm">⚡</div>
             <div>
-              <p class="text-xs font-bold text-white">${desc}</p>
-              <p class="text-[10px] text-slate-400">Just now • ${currentTrigger}</p>
+              <p class="text-xs font-bold text-white">${title}</p>
+              <p class="text-[10px] text-slate-400">1-Tap Log • ${trigger}</p>
             </div>
           </div>
           <div class="text-right">
             <p class="text-xs font-bold text-slate-100">-$${amt.toFixed(2)}</p>
-            <span class="text-[9px] px-1.5 py-0.5 rounded ${badgeClass} font-bold uppercase">${currentIntent}</span>
+            <span class="text-[9px] px-1.5 py-0.5 rounded ${badge} font-bold">${intent}</span>
           </div>
-        </div>
-      `;
-      txList.insertAdjacentHTML('afterbegin', itemHtml);
-
-      closeLogModal();
-      showToast(`Logged $${amt.toFixed(2)} mindfully!`);
+        </div>`;
+      document.getElementById('tx-list').insertAdjacentHTML('afterbegin', html);
+      showToast(`Logged $${amt.toFixed(2)} in 1 tap! Check-in streak protected 🔥`);
     }
 
-    function submitToVault() {
-      const name = document.getElementById('input-vault-name').value || "Impulse Item";
-      const price = parseFloat(document.getElementById('input-vault-price').value) || 0;
-
-      closeVaultModal();
-      showToast(`Timer started for "${name}" ($${price.toFixed(2)}) ⏳`);
-      switchScreen('screen-vault');
+    function markNoSpendDay() {
+      streak += 1;
+      document.getElementById('streak-pill').innerText = `🔥 ${streak}d`;
+      showToast(`🎉 No-Spend Day logged! Streak is now ${streak} days & tomorrow's budget grew!`);
     }
 
-    function skipAndSave(amount) {
-      totalSaved += amount;
-      document.getElementById('total-saved-vault').innerText = `$${totalSaved.toFixed(2)}`;
+    function skipAndSave(amt) {
+      rescuedTotal += amt;
+      const pct = Math.min(100, Math.round((rescuedTotal / goalTarget) * 100));
+      document.getElementById('vault-saved-total').innerText = `$${rescuedTotal.toFixed(2)}`;
+      document.getElementById('goal-subtitle').innerText = `$${rescuedTotal.toFixed(0)} / $${goalTarget.toLocaleString()} funded by skipped impulses`;
+      document.getElementById('goal-pct').innerText = `${pct}%`;
+      document.getElementById('goal-bar').style.width = `${pct}%`;
       document.getElementById('decision-card').style.display = 'none';
-      showToast(`Saved $${amount.toFixed(2)}! Habit score +10 🏆`);
+      showToast(`🎉 Rescued $${amt}! Your Kyoto Trip is now ${pct}% funded!`);
     }
 
-    function buyNow(amount, name) {
+    function buyVaultItem(amt, name) {
       document.getElementById('decision-card').style.display = 'none';
-      spentToday += amount;
-      safeToSpend = Math.max(0, safeToSpend - amount);
-      document.getElementById('safe-to-spend-amount').innerText = `$${safeToSpend.toFixed(2)}`;
-      document.getElementById('spent-today-amount').innerText = `$${spentToday.toFixed(2)}`;
-      showToast(`Logged "${name}" as a deliberate Want purchase.`);
+      quickLog(amt, name, 'WANT', '24h Mindful Buy');
       switchScreen('screen-home');
+    }
+
+    function openReceiptModal() {
+      document.getElementById('modal-receipt').classList.remove('hidden');
+      document.getElementById('modal-receipt').classList.add('flex');
+    }
+    function closeReceiptModal() {
+      document.getElementById('modal-receipt').classList.add('hidden');
+      document.getElementById('modal-receipt').classList.remove('flex');
+    }
+    function openLogModal() {
+      document.getElementById('modal-log').classList.remove('hidden');
+      document.getElementById('modal-log').classList.add('flex');
+    }
+    function closeLogModal() {
+      document.getElementById('modal-log').classList.add('hidden');
+      document.getElementById('modal-log').classList.remove('flex');
+    }
+    function submitCustomLog(intent) {
+      const amt = parseFloat(document.getElementById('input-amount').value) || 0;
+      const desc = document.getElementById('input-desc').value || 'Expense';
+      closeLogModal();
+      if (amt > 0) quickLog(amt, desc, intent, 'Custom');
+    }
+    function openVaultModal() {
+      document.getElementById('modal-vault').classList.remove('hidden');
+      document.getElementById('modal-vault').classList.add('flex');
+    }
+    function closeVaultModal() {
+      document.getElementById('modal-vault').classList.add('hidden');
+      document.getElementById('modal-vault').classList.remove('flex');
+    }
+    function submitVault() {
+      const name = document.getElementById('vault-name').value || 'Online Temptation';
+      const price = parseFloat(document.getElementById('vault-price').value) || 50;
+      closeVaultModal();
+      showToast(`⏳ Parked "${name}" ($${price}) for 24h!`);
     }
   </script>
 </body>
