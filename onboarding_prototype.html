@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindSpend — Interactive Onboarding Experience</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #090d16;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .glow-emerald { box-shadow: 0 0 35px -5px rgba(16, 185, 129, 0.3); }
+    @keyframes bounce-gentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .bounce-gentle { animation: bounce-gentle 3s ease-in-out infinite; }
+    @keyframes confetti-pop {
+      0% { transform: scale(0.8); opacity: 0; }
+      50% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .confetti-pop { animation: confetti-pop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+  </style>
+</head>
+<body class="min-h-screen text-slate-100 flex flex-col items-center justify-center p-4 select-none">
+
+  <!-- Desktop Header -->
+  <header class="max-w-md w-full mb-4 text-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-full text-emerald-400 text-xs font-semibold uppercase tracking-wider mb-2">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+      Interactive Visual Onboarding
+    </div>
+    <h1 class="text-xl font-black tracking-tight text-white flex items-center justify-center gap-2">
+      <span>🌿</span> MindSpend First-Time Experience
+    </h1>
+    <p class="text-xs text-slate-400 mt-1">
+      Walk through the 5-step interactive onboarding flow that turns new users into loyal daily habit keepers.
+    </p>
+  </header>
+
+  <!-- Mobile Frame -->
+  <div class="relative w-[390px] h-[780px] bg-slate-950 border-[6px] border-slate-800 rounded-[50px] shadow-2xl overflow-hidden glow-emerald flex flex-col">
+    
+    <!-- Phone Dynamic Island -->
+    <div class="absolute top-0 left-0 right-0 h-10 flex items-center justify-between px-7 z-50 pointer-events-none text-xs text-slate-300 font-medium">
+      <span>9:41</span>
+      <div class="w-24 h-4 bg-slate-900 border border-slate-800 rounded-full mx-auto"></div>
+      <div class="flex items-center gap-1.5">
+        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.28 19.58 10.59 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9z"/></svg>
+        <span>100%</span>
+      </div>
+    </div>
+
+    <!-- Onboarding Step Progress Bar (Hidden on Welcome Screen) -->
+    <div id="progress-wrapper" class="absolute top-11 left-6 right-6 z-40 hidden">
+      <div class="flex items-center justify-between text-[10px] font-bold text-slate-400 mb-1.5">
+        <button onclick="prevStep()" id="btn-back" class="text-slate-400 hover:text-white flex items-center gap-1">
+          <span>‹</span> Back
+        </button>
+        <span id="step-indicator" class="text-emerald-400">Step 1 of 4</span>
+      </div>
+      <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+        <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300" style="width: 25%;"></div>
+      </div>
+    </div>
+
+    <!-- Scrollable Screen Content -->
+    <main id="onboarding-container" class="flex-1 overflow-y-auto no-scrollbar pt-12 pb-8 px-6 flex flex-col justify-between">
+
+      <!-- ================= STEP 0: WELCOME & EMOTIONAL REFRAME ================= -->
+      <section id="step-0" class="step-view flex-1 flex flex-col justify-between pt-6">
+        <div class="text-center space-y-4 pt-4">
+          <div class="inline-flex p-4 rounded-3xl bg-emerald-500/10 border border-emerald-500/20 bounce-gentle text-4xl">
+            🌿 🛡️
+          </div>
+
+          <div class="space-y-2">
+            <h2 class="text-2xl font-black text-white tracking-tight">
+              Budgeting without the guilt.
+            </h2>
+            <p class="text-xs text-slate-400 leading-relaxed max-w-[280px] mx-auto">
+              Most apps shame you for money you've already spent. We help you pause <span class="text-emerald-400 font-bold">before you swipe</span> so you can enjoy your life guilt-free.
+            </p>
+          </div>
+
+          <!-- Emotional Benefit Bullets -->
+          <div class="space-y-2 pt-4 text-left">
+            <div class="p-3 bg-slate-900 border border-slate-800 rounded-2xl flex items-center gap-3">
+              <span class="text-lg">🎯</span>
+              <div>
+                <p class="text-xs font-bold text-white">One Daily Number</p>
+                <p class="text-[10px] text-slate-400">Know exactly what's safe to spend today.</p>
+              </div>
+            </div>
+            <div class="p-3 bg-slate-900 border border-slate-800 rounded-2xl flex items-center gap-3">
+              <span class="text-lg">⏳</span>
+              <div>
+                <p class="text-xs font-bold text-white">24-Hour Cooling-Off Vault</p>
+                <p class="text-[10px] text-slate-400">Pause impulse buys. Keep your money.</p>
+              </div>
+            </div>
+            <div class="p-3 bg-slate-900 border border-slate-800 rounded-2xl flex items-center gap-3">
+              <span class="text-lg">🔒</span>
+              <div>
+                <p class="text-xs font-bold text-white">100% Private on Device</p>
+                <p class="text-[10px] text-slate-400">No bank login or passwords required.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6 space-y-2">
+          <button onclick="goToStep(1)" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs rounded-2xl shadow-lg shadow-emerald-500/20 active:scale-95 transition">
+            Let's Begin ✨
+          </button>
+          <p class="text-center text-[10px] text-slate-500">Takes less than 60 seconds</p>
+        </div>
+      </section>
+
+      <!-- ================= STEP 1: PAIN POINT DISCOVERY ================= -->
+      <section id="step-1" class="step-view hidden flex-1 flex flex-col justify-between pt-6">
+        <div class="space-y-4">
+          <div>
+            <h2 class="text-lg font-black text-white">What's your biggest spending temptation?</h2>
+            <p class="text-xs text-slate-400 mt-1">Pick the one that hits closest to home:</p>
+          </div>
+
+          <div class="space-y-2.5">
+            <!-- Option 1 -->
+            <button onclick="selectPainPoint(this, 'Impulse Buying')" class="pain-point-card w-full p-3.5 bg-slate-900 border border-slate-800 rounded-2xl flex items-center justify-between text-left active:scale-[0.98] transition">
+              <div class="flex items-center gap-3">
+                <span class="text-xl">🛒</span>
+                <div>
+                  <p class="text-xs font-bold text-white">Late-night online shopping</p>
+                  <p class="text-[10px] text-slate-400">TikTok, Amazon, gadgets I forget in a week</p>
+                </div>
+              </div>
+              <div class="check-circle w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-xs"></div>
+            </button>
+
+            <!-- Option 2 -->
+            <button onclick="selectPainPoint(this, 'Food Delivery')" class="pain-point-card w-full p-3.5 bg-slate-900 border border-slate-800 rounded-2xl flex items-center justify-between text-left active:scale-[0.98] transition">
+              <div class="flex items-center gap-3">
+                <span class="text-xl">🍔</span>
+                <div>
+                  <p class="text-xs font-bold text-white">Takeout & food delivery fees</p>
+                  <p class="text-[10px] text-slate-400">Too tired to cook, UberEats adds up quickly</p>
+                </div>
+              </div>
+              <div class="check-circle w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-xs"></div>
+            </button>
+
+            <!-- Option 3 -->
+            <button onclick="selectPainPoint(this, 'Budget Fatigue')" class="pain-point-card w-full p-3.5 bg-slate-900 border border-slate-800 rounded-2xl flex items-center justify-between text-left active:scale-[0.98] transition">
+              <div class="flex items-center gap-3">
+                <span class="text-xl">😵</span>
+                <div>
+                  <p class="text-xs font-bold text-white">Hate complex budgeting apps</p>
+                  <p class="text-[10px] text-slate-400">Spreadsheets and 50 categories exhaust me</p>
+                </div>
+              </div>
+              <div class="check-circle w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-xs"></div>
+            </button>
+
+            <!-- Option 4 -->
+            <button onclick="selectPainPoint(this, 'Savings Goals')" class="pain-point-card w-full p-3.5 bg-slate-900 border border-slate-800 rounded-2xl flex items-center justify-between text-left active:scale-[0.98] transition">
+              <div class="flex items-center gap-3">
+                <span class="text-xl">🏖️</span>
+                <div>
+                  <p class="text-xs font-bold text-white">Saving for a major goal</p>
+                  <p class="text-[10px] text-slate-400">Trip, emergency fund, or guilt-free cushion</p>
+                </div>
+              </div>
+              <div class="check-circle w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-xs"></div>
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <button onclick="goToStep(2)" id="btn-step1-next" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs rounded-2xl active:scale-95 transition shadow-lg shadow-emerald-500/20">
+            Continue ›
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= STEP 2: SAFE-TO-SPEND CALCULATOR ================= -->
+      <section id="step-2" class="step-view hidden flex-1 flex flex-col justify-between pt-6">
+        <div class="space-y-4">
+          <div>
+            <h2 class="text-lg font-black text-white">Calculate your Safe-to-Spend</h2>
+            <p class="text-xs text-slate-400 mt-1">Rough estimates are fine—you can tweak this anytime.</p>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Monthly Take-Home -->
+            <div class="p-3.5 bg-slate-900 border border-slate-800 rounded-2xl space-y-1">
+              <label class="text-[10px] uppercase font-bold text-slate-400">1. Monthly Take-Home Pay</label>
+              <div class="flex items-center gap-1 text-lg font-bold text-white">
+                <span class="text-emerald-400">$</span>
+                <input id="onboard-income" type="number" value="3800" oninput="recalcSafeToSpend()" class="w-full bg-transparent focus:outline-none border-b border-slate-700 focus:border-emerald-500 text-white font-extrabold text-base">
+              </div>
+            </div>
+
+            <!-- Fixed Bills -->
+            <div class="p-3.5 bg-slate-900 border border-slate-800 rounded-2xl space-y-1">
+              <label class="text-[10px] uppercase font-bold text-slate-400">2. Fixed Bills (Rent, debts, utilities)</label>
+              <div class="flex items-center gap-1 text-lg font-bold text-white">
+                <span class="text-emerald-400">$</span>
+                <input id="onboard-bills" type="number" value="2200" oninput="recalcSafeToSpend()" class="w-full bg-transparent focus:outline-none border-b border-slate-700 focus:border-emerald-500 text-white font-extrabold text-base">
+              </div>
+            </div>
+
+            <!-- Monthly Savings Goal -->
+            <div class="p-3.5 bg-slate-900 border border-slate-800 rounded-2xl space-y-1">
+              <label class="text-[10px] uppercase font-bold text-slate-400">3. Monthly Savings Goal</label>
+              <div class="flex items-center gap-1 text-lg font-bold text-white">
+                <span class="text-emerald-400">$</span>
+                <input id="onboard-savings" type="number" value="400" oninput="recalcSafeToSpend()" class="w-full bg-transparent focus:outline-none border-b border-slate-700 focus:border-emerald-500 text-white font-extrabold text-base">
+              </div>
+            </div>
+
+            <!-- Calculated Daily Allowance Result Box -->
+            <div class="p-4 bg-gradient-to-br from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/40 rounded-2xl text-center glow-emerald">
+              <span class="text-[10px] uppercase font-black text-emerald-400 tracking-wider">Your Daily Safe-to-Spend</span>
+              <p class="text-3xl font-black text-white mt-1" id="onboard-result-safe">$40.00 / day</p>
+              <p class="text-[10px] text-slate-400 mt-1">for guilt-free 'Wants' & flexible spending</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <button onclick="goToStep(3)" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs rounded-2xl active:scale-95 transition shadow-lg shadow-emerald-500/20">
+            Looks Great! Next ›
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= STEP 3: INTERACTIVE 24H VAULT SIMULATION ================= -->
+      <section id="step-3" class="step-view hidden flex-1 flex flex-col justify-between pt-6">
+        <div class="space-y-4">
+          <div>
+            <h2 class="text-lg font-black text-white">Experience the 24h Vault</h2>
+            <p class="text-xs text-slate-400 mt-1">Try pausing an impulse item right now in 5 seconds:</p>
+          </div>
+
+          <!-- Scenario Simulation Card -->
+          <div class="p-4 bg-slate-900 border border-purple-500/30 rounded-3xl space-y-3">
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-[10px] uppercase font-bold text-purple-400">Hypothetical Temptation</span>
+                <h3 class="text-sm font-bold text-white mt-0.5">👟 Limited Edition Sneakers</h3>
+                <p class="text-[10px] text-slate-400">Saw them in an Instagram ad late at night...</p>
+              </div>
+              <span class="text-base font-extrabold text-white">$120.00</span>
+            </div>
+
+            <!-- Before Action State -->
+            <div id="sim-before" class="p-3 bg-slate-950 border border-slate-800 rounded-2xl text-center space-y-2">
+              <p class="text-xs text-slate-300">
+                Instead of tapping <em>Buy Now</em>, tap <strong>Park in Vault</strong>:
+              </p>
+              <button onclick="runSimulation()" class="w-full py-2.5 bg-purple-500 hover:bg-purple-400 text-white font-black text-xs rounded-xl active:scale-95 transition shadow-lg shadow-purple-500/20 flex items-center justify-center gap-1.5">
+                <span>⏳</span> Park in Vault for 24h
+              </button>
+            </div>
+
+            <!-- After Action State (Simulated 24h Passing) -->
+            <div id="sim-after" class="hidden p-3 bg-emerald-950/40 border border-emerald-500/40 rounded-2xl text-center space-y-2 confetti-pop">
+              <span class="text-xs font-bold text-emerald-400">⏱️ Fast-Forward: 24h Passed!</span>
+              <p class="text-[11px] text-slate-300">
+                The dopamine faded. You realized your current sneakers are totally fine.
+              </p>
+              <button onclick="simSkip()" class="w-full py-2 bg-emerald-500 text-slate-950 font-black text-xs rounded-xl active:scale-95 transition">
+                🎉 Tap: Skip & Save $120
+              </button>
+            </div>
+          </div>
+
+          <div class="p-3 bg-slate-900/60 border border-slate-800 rounded-2xl flex items-center gap-3">
+            <span class="text-lg">💡</span>
+            <p class="text-[10px] text-slate-400 leading-relaxed">
+              <strong>The Science:</strong> Taking 24 hours lets your rational prefrontal cortex override the emotional impulse surge.
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          <button onclick="goToStep(4)" id="btn-step3-next" class="w-full py-3.5 bg-slate-800 text-slate-400 font-black text-xs rounded-2xl transition cursor-not-allowed" disabled>
+            Complete Simulation Above First
+          </button>
+        </div>
+      </section>
+
+      <!-- ================= STEP 4: VICTORY & READY TO LAUNCH ================= -->
+      <section id="step-4" class="step-view hidden flex-1 flex flex-col justify-between pt-6 text-center">
+        <div class="space-y-4 pt-6">
+          <div class="inline-flex p-5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-5xl confetti-pop">
+            🏆 🥳
+          </div>
+
+          <div class="space-y-2">
+            <h2 class="text-2xl font-black text-white">You're Ready to Win!</h2>
+            <p class="text-xs text-slate-400 max-w-[280px] mx-auto leading-relaxed">
+              Your Daily Safe-to-Spend is primed and your 24h Impulse Shield is active.
+            </p>
+          </div>
+
+          <!-- Summary Badge -->
+          <div class="p-4 bg-slate-900 border border-slate-800 rounded-2xl text-left space-y-2 max-w-[300px] mx-auto">
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-slate-400">Safe-to-Spend Today:</span>
+              <span class="font-bold text-emerald-400 text-sm">$40.00</span>
+            </div>
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-slate-400">Simulated Money Saved:</span>
+              <span class="font-bold text-purple-400 text-sm">+$120.00</span>
+            </div>
+            <div class="flex justify-between items-center text-xs">
+              <span class="text-slate-400">Day 1 Mindful Streak:</span>
+              <span class="font-bold text-amber-400 text-sm">🔥 Active</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-6">
+          <button onclick="launchApp()" class="w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs rounded-2xl active:scale-95 transition shadow-lg shadow-emerald-500/20">
+            Open My Dashboard 🚀
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Simulated Phone Home Indicator -->
+    <div class="absolute bottom-2 left-0 right-0 flex justify-center pointer-events-none">
+      <div class="w-32 h-1 bg-slate-700 rounded-full"></div>
+    </div>
+
+  </div>
+
+  <!-- Interactive Logic -->
+  <script>
+    let currentStep = 0;
+
+    function goToStep(step) {
+      currentStep = step;
+      document.querySelectorAll('.step-view').forEach(s => s.classList.add('hidden'));
+      document.getElementById('step-' + step).classList.remove('hidden');
+
+      const progressWrapper = document.getElementById('progress-wrapper');
+      if (step === 0) {
+        progressWrapper.classList.add('hidden');
+      } else {
+        progressWrapper.classList.remove('hidden');
+        document.getElementById('step-indicator').innerText = `Step ${step} of 4`;
+        document.getElementById('progress-bar-fill').style.width = `${(step / 4) * 100}%`;
+      }
+    }
+
+    function prevStep() {
+      if (currentStep > 0) {
+        goToStep(currentStep - 1);
+      }
+    }
+
+    function selectPainPoint(btn, name) {
+      document.querySelectorAll('.pain-point-card').forEach(c => {
+        c.className = "pain-point-card w-full p-3.5 bg-slate-900 border border-slate-800 rounded-2xl flex items-center justify-between text-left active:scale-[0.98] transition";
+        c.querySelector('.check-circle').innerHTML = "";
+      });
+      btn.className = "pain-point-card w-full p-3.5 bg-emerald-500/10 border border-emerald-500/50 rounded-2xl flex items-center justify-between text-left active:scale-[0.98] transition";
+      btn.querySelector('.check-circle').innerHTML = `<span class="text-emerald-400 font-bold">✓</span>`;
+    }
+
+    function recalcSafeToSpend() {
+      const income = parseFloat(document.getElementById('onboard-income').value) || 0;
+      const bills = parseFloat(document.getElementById('onboard-bills').value) || 0;
+      const savings = parseFloat(document.getElementById('onboard-savings').value) || 0;
+
+      const discretionary = Math.max(0, income - bills - savings);
+      const daily = (discretionary / 30).toFixed(2);
+      document.getElementById('onboard-result-safe').innerText = `$${daily} / day`;
+    }
+
+    function runSimulation() {
+      document.getElementById('sim-before').classList.add('hidden');
+      document.getElementById('sim-after').classList.remove('hidden');
+    }
+
+    function simSkip() {
+      const nextBtn = document.getElementById('btn-step3-next');
+      nextBtn.disabled = false;
+      nextBtn.className = "w-full py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs rounded-2xl active:scale-95 transition shadow-lg shadow-emerald-500/20";
+      nextBtn.innerText = "Continue to Dashboard ›";
+      alert("🎉 Confetti! You just saved $120. In the real app, this amount builds your Habit Victory Score.");
+    }
+
+    function launchApp() {
+      alert("✨ Onboarding Complete! In the production app, this transitions smoothly right into the main Daily Safe-to-Spend Dashboard.");
+      window.location.href = "prototype.html";
+    }
+  </script>
+</body>
+</html>
