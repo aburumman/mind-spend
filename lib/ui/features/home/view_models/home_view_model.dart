@@ -4,12 +4,16 @@ import '../../../../data/repositories/finance_repository.dart';
 import '../../../../data/services/billing_bridge_service.dart';
 import '../../../../data/services/subscription_service.dart';
 import '../../../../domain/models/budget_settings.dart';
+import '../../../../domain/models/duo_partner.dart';
 import '../../../../domain/models/founding_wave.dart';
 import '../../../../domain/models/impulse_item.dart';
+import '../../../../domain/models/recurring_subscription.dart';
 import '../../../../domain/models/transaction_item.dart';
 import '../../../../domain/services/budget_engine.dart';
 import '../../../../domain/services/receipt_builder.dart';
+import '../../../../domain/services/spending_pattern_coach.dart';
 import '../../../../domain/services/streak_engine.dart';
+import '../../../../domain/services/vampire_radar_engine.dart';
 
 /// Coordinates state and user actions across Today, Vault, Insights, and Settings.
 class HomeViewModel extends ChangeNotifier {
@@ -17,12 +21,16 @@ class HomeViewModel extends ChangeNotifier {
     required this._repository,
     this._receiptBuilder = const ReceiptBuilder(),
     this._billingBridge = const UrlLauncherBillingBridge(),
+    this._vampireEngine = const VampireRadarEngine(),
+    this._patternCoach = const SpendingPatternCoach(),
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
   final FinanceRepository _repository;
   final ReceiptBuilder _receiptBuilder;
   final BillingBridgeService _billingBridge;
+  final VampireRadarEngine _vampireEngine;
+  final SpendingPatternCoach _patternCoach;
   final DateTime Function() _clock;
 
   DateTime get now => _clock();
@@ -45,6 +53,22 @@ class HomeViewModel extends ChangeNotifier {
 
   List<TransactionItem> get recentTransactions =>
       snapshot.transactions.take(15).toList(growable: false);
+
+  List<RecurringSubscription> get recurringSubscriptions =>
+      snapshot.recurringSubscriptions;
+
+  DuoPartnerProfile? get duoPartner => snapshot.duoPartner;
+
+  VampireRadarSummary get vampireSummary =>
+      _vampireEngine.analyze(snapshot.recurringSubscriptions);
+
+  List<CoachInsight> get coachInsights => _patternCoach.generateInsights(
+    settings: snapshot.settings,
+    transactions: snapshot.transactions,
+    impulseItems: snapshot.impulseItems,
+    subscriptions: snapshot.recurringSubscriptions,
+    habitState: snapshot.habitState,
+  );
 
   ImpulseRescueReceipt get sundayReceipt => _receiptBuilder.build(
     impulseItems: snapshot.impulseItems,
@@ -204,5 +228,51 @@ class HomeViewModel extends ChangeNotifier {
     return _billingBridge.launchExternalUri(
       _billingBridge.buildManageSubscriptionUri(),
     );
+  }
+
+  // --- Phase 3 Pro Moat Commands ---
+
+  Future<void> addSubscription({
+    required String name,
+    required int amountCents,
+    RecurringCadence cadence = RecurringCadence.monthly,
+    String category = 'Streaming',
+  }) async {
+    final timestamp = now;
+    final sub = RecurringSubscription(
+      id: 'sub_${timestamp.millisecondsSinceEpoch}_${recurringSubscriptions.length}',
+      name: name.trim().isEmpty ? 'Subscription' : name.trim(),
+      amountCents: amountCents.clamp(100, 10000000),
+      cadence: cadence,
+      addedAt: timestamp,
+      category: category,
+    );
+    await _repository.addRecurringSubscription(sub);
+    notifyListeners();
+  }
+
+  Future<void> toggleSubscriptionSlayed(String id) async {
+    await _repository.toggleSubscriptionActive(id, now: now);
+    notifyListeners();
+  }
+
+  Future<DuoPartnerProfile> pairDuoPartner(String name) async {
+    final profile = await _repository.pairDuoPartner(name, now: now);
+    notifyListeners();
+    return profile;
+  }
+
+  Future<void> unpairDuoPartner() async {
+    await _repository.unpairDuoPartner();
+    notifyListeners();
+  }
+
+  String exportEncryptedBackup(String passphrase) {
+    return _repository.exportEncryptedBackup(passphrase);
+  }
+
+  Future<void> importEncryptedBackup(String encoded, String passphrase) async {
+    await _repository.importEncryptedBackup(encoded, passphrase);
+    notifyListeners();
   }
 }

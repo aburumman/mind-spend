@@ -124,5 +124,7 @@ class LocalStorageService {
 
   Future<void> writeBool(String key, bool value) => _store.setBool(key, value);
 
+  Future<void> remove(String key) => _store.remove(key);
+
   Future<void> clearAll() => _store.clear();
 }

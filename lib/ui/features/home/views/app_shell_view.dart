@@ -40,7 +40,10 @@ class _AppShellViewState extends State<AppShellView> {
             onOpenVault: () => setState(() => _selectedIndex = 1),
           ),
           1 => ImpulseVaultView(viewModel: widget.viewModel),
-          2 => InsightsView(viewModel: widget.viewModel),
+          2 => InsightsView(
+            viewModel: widget.viewModel,
+            onOpenVault: () => setState(() => _selectedIndex = 1),
+          ),
           _ => SettingsView(
             viewModel: widget.viewModel,
             themeController: widget.themeController,
