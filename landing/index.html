@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindSpend — Stop Impulse Spending in 24 Hours (Wave 1 Genesis Founders)</title>
+  <meta name="description" content="Park online temptations in a 24-hour Cooling-Off Vault. Claim 1 of the first 100 Genesis Founder spots: 60 Days Free, then $2/mo locked for life.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b12;
+      --surface: #0f172a;
+      --surface-2: #162236;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --rose: #fb7185;
+      --radius: 20px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scrollbar-gutter: stable; scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(900px 520px at 15% -5%, rgba(16, 185, 129, 0.14), transparent 60%),
+        radial-gradient(750px 480px at 90% 5%, rgba(167, 139, 250, 0.10), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-block-size: 100dvh;
+    }
+
+    svg { display: block; max-inline-size: 100%; }
+    .font-display { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.03em; }
+
+    .wrap {
+      max-inline-size: 1120px;
+      margin-inline: auto;
+      padding-inline: clamp(1rem, 3vw, 2rem);
+    }
+
+    /* Sticky Scarcity Ribbon */
+    .scarcity-bar {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(56, 189, 248, 0.16));
+      border-block-end: 1px solid rgba(52, 211, 153, 0.32);
+      padding-block: 0.6rem;
+      padding-inline: 1rem;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .scarcity-bar strong { color: var(--emerald-bright); }
+
+    /* Nav */
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-block: 1.25rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .brand-icon {
+      inline-size: 38px;
+      block-size: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald), #0ea5e9);
+      color: #03150e;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 14px;
+      padding: 0.8rem 1.25rem;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      min-block-size: 46px;
+      transition: transform 0.14s ease, filter 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #14b8a6);
+      color: #031912;
+      box-shadow: 0 12px 30px -10px rgba(16, 185, 129, 0.55);
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: rgba(52, 211, 153, 0.5); }
+
+    /* Hero */
+    .hero {
+      padding-block: 2.5rem 3rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald-bright);
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero h1 {
+      margin: 0.9rem 0 0.75rem;
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
+      line-height: 1.08;
+      font-weight: 800;
+    }
+
+    .hero p {
+      margin: 0 0 1.4rem;
+      color: var(--muted);
+      font-size: 1.02rem;
+      max-inline-size: 54ch;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.45rem;
+      box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.7);
+    }
+
+    .card-accent {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.16), var(--surface) 60%);
+      border-color: rgba(52, 211, 153, 0.4);
+    }
+
+    .meter-track {
+      block-size: 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      overflow: clip;
+      margin-block: 0.65rem;
+    }
+
+    .meter-fill {
+      block-size: 100%;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+      border-radius: 999px;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: 2.25rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-block-end: 1.4rem;
+    }
+
+    .section-head h2 {
+      margin: 0.45rem 0 0.35rem;
+      font-size: clamp(1.45rem, 2.8vw, 2.1rem);
+      line-height: 1.15;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-inline-size: 62ch;
+      font-size: 0.94rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+      gap: 1rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      margin-block-end: 0.9rem;
+    }
+
+    .field label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .input {
+      inline-size: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.72rem 0.9rem;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.92rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 0.55rem 0.85rem;
+      border-radius: 12px;
+      cursor: pointer;
+      min-block-size: 42px;
+    }
+
+    .chip.active {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-bright);
+    }
+
+    /* Bingo Grid */
+    .bingo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+
+    .bingo-cell {
+      appearance: none;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 0.85rem 0.65rem;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+      min-block-size: 82px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+
+    .bingo-cell.checked {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-bright);
+    }
+
+    input[type="range"] { inline-size: 100%; accent-color: var(--emerald); }
+
+    footer {
+      border-block-start: 1px solid var(--border);
+      padding-block: 2rem 3rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Live Wave 1 Scarcity Bar -->
+  <div class="scarcity-bar" role="status" aria-live="polite">
+    🔥 <strong>Wave 1 Genesis Founders:</strong> <span id="bar-claimed">74</span> / 100 Spots Claimed —
+    Only <strong><span id="bar-left">26</span> spots left</strong> for <strong>60 Days Free → $2/mo locked forever</strong>!
+  </div>
+
+  <div class="wrap">
+    <!-- Navigation -->
+    <header class="nav">
+      <a class="brand" href="#">
+        <span class="brand-icon font-display">M</span>
+        <span>MindSpend</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#worth-it">Life-Hours Calc</a>
+        <a href="#audit">60s Leak Quiz</a>
+        <a href="#vote">Buddy Vote</a>
+        <a href="#waves">Founding Waves</a>
+        <a href="#bingo">No-Spend Bingo</a>
+        <a class="btn btn-primary" href="#audit" style="padding:0.55rem 1rem;min-block-size:40px;">Claim Wave 1 ($2/mo)</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Zero Bank Logins • 100% Local-First Privacy</span>
+        <h1 class="font-display">Stop impulse spending in 24 hours. Keep what makes you happy.</h1>
+        <p>
+          Budgeting apps feel like diets. MindSpend gives you <strong>one calm Daily Safe-to-Spend number</strong>
+          and a <strong>24-Hour Cooling-Off Vault</strong> where 74% of online urges fade overnight.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#audit">Take the 60-Second Impulse Leak Audit →</a>
+          <a class="btn btn-outline" href="#worth-it">Try Free Life-Hours Calculator</a>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:1.1rem;margin-block-start:1.25rem;font-size:0.78rem;color:var(--muted);">
+          <span>✅ Zero account wall</span>
+          <span>✅ No Plaid passwords</span>
+          <span>✅ Day-57 reminder before billing</span>
+        </div>
+      </div>
+
+      <!-- Live Wave 1 Founder Card -->
+      <aside class="card card-accent" aria-label="Wave 1 Genesis Founder Offer">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+          <span class="eyebrow" style="font-size:0.68rem;">🔥 WAVE 1 • USERS 1–100</span>
+          <span style="font-size:0.76rem;font-weight:800;color:var(--amber);">3 Golden Tickets Included</span>
+        </div>
+        <div class="font-display" style="font-size:2.4rem;font-weight:700;margin-block-start:0.65rem;line-height:1.05;">
+          60 Days Free <span style="font-size:1rem;color:var(--emerald-bright);">then $2/mo</span>
+        </div>
+        <p style="margin:0.4rem 0 0.85rem;font-size:0.84rem;color:var(--muted);">
+          Or lock in <strong>$19/yr ($1.58/mo — 2 months free)</strong>. Your Genesis Founder rate is <strong>grandfathered forever</strong> as public pricing rises to $3/mo → $5/mo.
+        </p>
+
+        <div style="display:flex;justify-content:space-between;font-size:0.78rem;font-weight:800;">
+          <span>Genesis Founder Spots</span>
+          <span style="color:var(--emerald-bright);"><span id="card-claimed">74</span> / 100 claimed</span>
+        </div>
+        <div class="meter-track" role="progressbar" aria-valuenow="74" aria-valuemin="0" aria-valuemax="100" aria-label="Wave 1 Genesis Founder spots claimed">
+          <div class="meter-fill" id="wave-meter" style="inline-size:74%;"></div>
+        </div>
+        <div style="font-size:0.75rem;color:var(--muted);margin-block-end:1rem;">
+          Next milestone at User #101 steps up to <strong>$2.50/mo (45 days free)</strong>.
+        </div>
+
+        <a class="btn btn-primary" style="inline-size:100%;" href="#audit">Lock My Genesis Spot ($0 Today) →</a>
+      </aside>
+    </section>
+
+    <!-- ZERO-INSTALL TOOL 1: LIFE-HOURS IMPULSE CALCULATOR -->
+    <section class="section" id="worth-it">
+      <div class="section-head">
+        <span class="eyebrow" style="background:var(--cyan-soft);color:var(--cyan);border-color:rgba(56,189,248,0.35);">Zero-Install Tool 01 • mindspend.app/worth-it</span>
+        <h2 class="font-display">How many hours of your life does that impulse buy cost?</h2>
+        <p>Translate any tempting Amazon, TikTok Shop, or DoorDash purchase into real work hours—then park it in MindSpend's 24h Vault in 1 tap.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="field">
+            <label for="calc-item">What's tempting you right now?</label>
+            <input class="input" id="calc-item" type="text" value="Noise-Canceling Headphones" oninput="updateLifeHours()">
+          </div>
+          <div class="grid-2" style="gap:0.75rem;">
+            <div class="field">
+              <label for="calc-price">Price ($)</label>
+              <input class="input" id="calc-price" type="number" min="1" max="10000" value="140" oninput="updateLifeHours()">
+            </div>
+            <div class="field">
+              <label for="calc-wage">Your Hourly Take-Home ($/hr)</label>
+              <input class="input" id="calc-wage" type="number" min="5" max="500" value="28" oninput="updateLifeHours()">
+            </div>
+          </div>
+          <div class="chip-row" aria-label="Quick example items">
+            <button type="button" class="chip" onclick="setCalc('DoorDash Dinner', 34)">🍔 DoorDash $34</button>
+            <button type="button" class="chip" onclick="setCalc('Limited Sneakers', 140)">👟 Sneakers $140</button>
+            <button type="button" class="chip" onclick="setCalc('TikTok Skincare', 68)">✨ Skincare $68</button>
+          </div>
+        </div>
+
+        <div class="card card-accent" style="display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
+          <div>
+            <div style="font-size:0.74rem;font-weight:800;color:var(--emerald-bright);text-transform:uppercase;">True Opportunity Cost</div>
+            <div class="font-display" id="calc-hours-out" style="font-size:2.6rem;font-weight:700;line-height:1.1;margin-block:0.35rem;">5.0 hours</div>
+            <p id="calc-summary" style="margin:0;font-size:0.9rem;color:var(--muted);">
+              Buying <strong>Noise-Canceling Headphones ($140)</strong> trades <strong>5.0 hours of your life</strong> — or <strong>9%</strong> of a $1,500 Kyoto Trip.
+            </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
+            <a id="calc-deeplink" class="btn btn-primary" href="mindspend://vault?title=Noise-Canceling+Headphones&price=140">⏳ Park in 24h Vault</a>
+            <button type="button" class="btn btn-outline" onclick="copyVaultLink()">Copy Deep Link</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZERO-INSTALL TOOL 2: 60-SECOND IMPULSE LEAK AUDIT QUIZ -->
+    <section class="section" id="audit">
+      <div class="section-head">
+        <span class="eyebrow">Zero-Install Tool 02 • mindspend.app/audit</span>
+        <h2 class="font-display">60-Second Annual Impulse Leak Audit</h2>
+        <p>Find out how much forgettable spending quietly drains your year—then claim your Wave 1 Genesis Founder spot (60 Days Free) or get your free report.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div style="margin-block-end:1.1rem;">
+            <div style="font-size:0.8rem;font-weight:800;margin-block-end:0.5rem;">1. Biggest temptation trigger?</div>
+            <div class="chip-row" id="quiz-triggers">
+              <button type="button" class="chip active" onclick="pickChip(this, 'trigger', 'Late-Night Shopping')">🛒 Amazon / TikTok</button>
+              <button type="button" class="chip" onclick="pickChip(this, 'trigger', 'Food Delivery')">🍔 Food Delivery</button>
+              <button type="button" class="chip" onclick="pickChip(this, 'trigger', 'ADHD Dopamine')">⚡ ADHD Dopamine</button>
+              <button type="button" class="chip" onclick="pickChip(this, 'trigger', 'Weekend Social')">🥂 Weekends</button>
+            </div>
+          </div>
+
+          <div style="margin-block-end:1.1rem;">
+            <div style="display:flex;justify-content:space-between;font-size:0.82rem;font-weight:800;margin-block-end:0.4rem;">
+              <label for="quiz-weekly">2. Unplanned impulse spend / week</label>
+              <span id="quiz-weekly-lbl" style="color:var(--emerald-bright);">$45 / wk</span>
+            </div>
+            <input id="quiz-weekly" type="range" min="15" max="150" step="5" value="45" oninput="updateQuiz()">
+          </div>
+
+          <div>
+            <div style="font-size:0.8rem;font-weight:800;margin-block-end:0.5rem;">3. What should your rescued dollars fund?</div>
+            <div class="chip-row" id="quiz-goals">
+              <button type="button" class="chip active" onclick="pickChip(this, 'goal', '✈️ Kyoto Trip')">✈️ Kyoto Trip</button>
+              <button type="button" class="chip" onclick="pickChip(this, 'goal', '🛡️ Safety Net')">🛡️ Safety Net</button>
+              <button type="button" class="chip" onclick="pickChip(this, 'goal', '🔓 Debt Freedom')">🔓 Debt Freedom</button>
+              <button type="button" class="chip" onclick="pickChip(this, 'goal', '📈 Invest More')">📈 Invest More</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card card-accent">
+          <div style="font-size:0.74rem;font-weight:800;color:var(--rose);text-transform:uppercase;">Your Personalized Leak Forecast</div>
+          <div class="font-display" id="quiz-annual" style="font-size:2.4rem;font-weight:700;color:#fda4af;line-height:1.1;margin-block:0.3rem;">$2,340 / year</div>
+          <p style="margin:0 0 1rem;font-size:0.86rem;color:var(--muted);">
+            Using the 24h Cooling-Off Vault, you're projected to rescue <strong id="quiz-rescue" style="color:var(--emerald-bright);">$1,638/yr</strong> toward <strong id="quiz-goal-out">✈️ Kyoto Trip</strong>.
+          </p>
+
+          <div class="chip-row" style="margin-block-end:0.9rem;">
+            <button type="button" class="chip active" id="bill-annual" onclick="selectWaveBilling('annual')">Locked Annual: $19/yr (2 mos free)</button>
+            <button type="button" class="chip" id="bill-monthly" onclick="selectWaveBilling('monthly')">Locked Monthly: $2/mo</button>
+          </div>
+
+          <form onsubmit="claimGenesisSpot(event)" style="display:flex;flex-direction:column;gap:0.65rem;">
+            <label for="founder-email" style="font-size:0.76rem;font-weight:700;color:var(--muted);">Email for your Wave 1 Founder Pass &amp; instant app unlock:</label>
+            <input class="input" id="founder-email" type="email" required placeholder="you@example.com">
+            <button type="submit" class="btn btn-primary" id="quiz-submit-btn">Claim Wave 1 Spot — 60 Days Free ($19/yr Locked)</button>
+          </form>
+          <div id="claim-status" role="status" aria-live="polite" style="margin-block-start:0.65rem;font-size:0.8rem;color:var(--emerald-bright);font-weight:700;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ZERO-INSTALL TOOL 3: INSTANT WEB VAULT BUDDY VOTE (APP CLIP BRIDGE) -->
+    <section class="section" id="vote">
+      <div class="section-head">
+        <span class="eyebrow" style="background:var(--violet-soft);color:var(--violet);border-color:rgba(167,139,250,0.35);">Zero-Install Viral Loop • mindspend.app/vote</span>
+        <h2 class="font-display">Instant Vault Buddy Vote (No Download Required)</h2>
+        <p>When a friend shares a Vault item from MindSpend, you vote in 1 tap right here—zero App Store friction.</p>
+      </div>
+
+      <div class="card" style="max-inline-size:640px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:1rem;">
+          <div>
+            <span style="font-size:0.72rem;font-weight:800;color:var(--violet);text-transform:uppercase;">⏳ 24h Cooling-Off Request</span>
+            <h3 id="vote-title" style="margin:0.25rem 0 0;font-size:1.25rem;">Maya wants to buy Limited Sneakers</h3>
+          </div>
+          <strong class="font-display" id="vote-price" style="font-size:1.6rem;color:var(--emerald-bright);">$120.00</strong>
+        </div>
+        <p style="font-size:0.84rem;color:var(--muted);margin:0.5rem 0 1rem;">Help your friend decide before the 24-hour Vault unlocks. (You only see this item — never their bank balance.)</p>
+        <div class="cta-row">
+          <button type="button" class="btn btn-primary" onclick="castBuddyVote('talkOutOfIt')">🔥 Talk Them Out of It</button>
+          <button type="button" class="btn btn-outline" onclick="castBuddyVote('worthIt')">✅ Actually Worth It</button>
+        </div>
+        <div id="vote-result" role="status" aria-live="polite" style="margin-block-start:0.9rem;font-size:0.85rem;font-weight:700;color:var(--emerald-bright);"></div>
+      </div>
+    </section>
+
+    <!-- 5-WAVE FOUNDING PRICING ROADMAP -->
+    <section class="section" id="waves">
+      <div class="section-head">
+        <span class="eyebrow" style="background:var(--amber-soft);color:var(--amber);border-color:rgba(251,191,36,0.35);">Transparent Milestone Pricing</span>
+        <h2 class="font-display">Early Believers Lock Their Rate Forever</h2>
+        <p>As each user milestone fills, public pricing steps up—while earlier waves keep their Founding rate for life.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card card-accent">
+          <span class="eyebrow" style="font-size:0.68rem;">🔥 Wave 1 • 1–100</span>
+          <div class="font-display" style="font-size:1.85rem;font-weight:700;margin-block:0.45rem 0.15rem;color:var(--emerald-bright);">$2/mo</div>
+          <div style="font-size:0.8rem;font-weight:700;">60 Days Free • or $19/yr</div>
+          <p style="font-size:0.78rem;color:var(--muted);margin-block-end:0;">Genesis Founders + 3 Golden Tickets. <strong>26 spots left.</strong></p>
+        </div>
+        <div class="card">
+          <span class="eyebrow" style="font-size:0.68rem;background:var(--cyan-soft);color:var(--cyan);border-color:rgba(56,189,248,0.3);">Wave 2 • 101–300</span>
+          <div class="font-display" style="font-size:1.85rem;font-weight:700;margin-block:0.45rem 0.15rem;">$2.50/mo</div>
+          <div style="font-size:0.8rem;font-weight:700;">45 Days Free • or $24/yr</div>
+          <p style="font-size:0.78rem;color:var(--muted);margin-block-end:0;">Early Believers + 3 Golden Tickets. Unlocks at User #101.</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow" style="font-size:0.68rem;background:var(--amber-soft);color:var(--amber);border-color:rgba(251,191,36,0.3);">Wave 3 • 301–999</span>
+          <div class="font-display" style="font-size:1.85rem;font-weight:700;margin-block:0.45rem 0.15rem;">$3/mo</div>
+          <div style="font-size:0.8rem;font-weight:700;">40 Days Free • or $29/yr</div>
+          <p style="font-size:0.78rem;color:var(--muted);margin-block-end:0;">Growth Pioneers + 2 Golden Tickets. Unlocks at User #301.</p>
+        </div>
+        <div class="card">
+          <span class="eyebrow" style="font-size:0.68rem;background:var(--violet-soft);color:var(--violet);border-color:rgba(167,139,250,0.3);">Wave 4 • 1,000+</span>
+          <div class="font-display" style="font-size:1.85rem;font-weight:700;margin-block:0.45rem 0.15rem;">$5/mo</div>
+          <div style="font-size:0.8rem;font-weight:700;">30 Days Free • or $49/yr</div>
+          <p style="font-size:0.78rem;color:var(--muted);margin-block-end:0;">Public Launch tier (Wave 5 at 5,000+: $7.99/mo Pro+).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREE 7-DAY NO-SPEND BINGO -->
+    <section class="section" id="bingo">
+      <div class="section-head">
+        <span class="eyebrow">Community Sprint • Share to IG Stories</span>
+        <h2 class="font-display">Interactive 7-Day No-Spend Bingo</h2>
+        <p>Tap any square you completed this week—get 3 in a row to start your streak.</p>
+      </div>
+      <div class="card" style="max-inline-size:560px;">
+        <div class="bingo-grid" id="bingo-grid">
+          <button type="button" class="bingo-cell" onclick="toggleBingo(this)"><span>🍳</span>Cooked instead of DoorDash</button>
+          <button type="button" class="bingo-cell" onclick="toggleBingo(this)"><span>⏳</span>Slept 24h on an Amazon cart</button>
+          <button type="button" class="bingo-cell" onclick="toggleBingo(this)"><span>☕</span>Made coffee at home</button>
+          <button type="button" class="bingo-cell" onclick="toggleBingo(this)"><span>🌙</span>Closed TikTok before midnight</button>
+          <button type="button" class="bingo-cell checked" onclick="toggleBingo(this)"><span>🛡️</span>FREE SPACE: Zero Shame</button>
+          <button type="button" class="bingo-cell" onclick="toggleBingo(this)"><span>👯</span>Asked a friend before buying</button>
+          <button type="button" class="bingo-cell" onclick="toggleBingo(this)"><span>🚫</span>Skipped a "50% Off" email</button>
+          <button type="button" class="bingo-cell" onclick="toggleBingo(this)"><span>✈️</span>Funded my Dream Goal</button>
+          <button type="button" class="bingo-cell" onclick="toggleBingo(this)"><span>🎉</span>1 Full No-Spend Day</button>
+        </div>
+        <div id="bingo-status" style="margin-block-start:0.85rem;font-size:0.82rem;font-weight:700;color:var(--emerald-bright);">1 / 9 squares completed</div>
+      </div>
+    </section>
+
+    <footer>
+      <span>© 2026 MindSpend • Privacy-first mindful spending coach (not licensed financial advice)</span>
+      <span>Wave 1 Genesis Founders • mindspend.app</span>
+    </footer>
+  </div>
+
+  <script>
+    const quizState = { trigger: 'Late-Night Shopping', weekly: 45, goal: '✈️ Kyoto Trip', cycle: 'annual', claimed: 74 };
+
+    function updateLifeHours() {
+      const item = document.getElementById('calc-item').value.trim() || 'This item';
+      const price = Math.max(1, Number(document.getElementById('calc-price').value) || 0);
+      const wage = Math.max(1, Number(document.getElementById('calc-wage').value) || 28);
+      const hours = (price / wage).toFixed(1);
+      const tripPct = Math.max(1, Math.round((price / 1500) * 100));
+
+      document.getElementById('calc-hours-out').textContent = `${hours} hours`;
+      document.getElementById('calc-summary').innerHTML =
+        `Buying <strong>${escapeHtml(item)} ($${price})</strong> trades <strong>${hours} hours of your life</strong> — or <strong>${tripPct}%</strong> of a $1,500 Kyoto Trip.`;
+      document.getElementById('calc-deeplink').href =
+        `mindspend://vault?title=${encodeURIComponent(item)}&price=${encodeURIComponent(price)}`;
+    }
+
+    function setCalc(item, price) {
+      document.getElementById('calc-item').value = item;
+      document.getElementById('calc-price').value = price;
+      updateLifeHours();
+    }
+
+    function copyVaultLink() {
+      const href = document.getElementById('calc-deeplink').href;
+      navigator.clipboard?.writeText(href);
+      document.getElementById('calc-summary').innerHTML += ` <strong style="color:var(--emerald-bright);">(Copied!)</strong>`;
+    }
+
+    function pickChip(btn, key, val) {
+      quizState[key] = val;
+      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      updateQuiz();
+    }
+
+    function updateQuiz() {
+      quizState.weekly = Number(document.getElementById('quiz-weekly').value);
+      const annual = quizState.weekly * 52;
+      const rescue = Math.round(annual * 0.70);
+      document.getElementById('quiz-weekly-lbl').textContent = `$${quizState.weekly} / wk`;
+      document.getElementById('quiz-annual').textContent = `$${annual.toLocaleString()} / year`;
+      document.getElementById('quiz-rescue').textContent = `$${rescue.toLocaleString()}/yr`;
+      document.getElementById('quiz-goal-out').textContent = quizState.goal;
+    }
+
+    function selectWaveBilling(cycle) {
+      quizState.cycle = cycle;
+      document.getElementById('bill-annual').classList.toggle('active', cycle === 'annual');
+      document.getElementById('bill-monthly').classList.toggle('active', cycle === 'monthly');
+      document.getElementById('quiz-submit-btn').textContent = cycle === 'annual'
+        ? 'Claim Wave 1 Spot — 60 Days Free ($19/yr Locked)'
+        : 'Claim Wave 1 Spot — 60 Days Free ($2/mo Locked)';
+    }
+
+    function claimGenesisSpot(e) {
+      e.preventDefault();
+      const email = document.getElementById('founder-email').value.trim();
+      if (!email) return;
+      if (quizState.claimed < 100) quizState.claimed++;
+      const left = 100 - quizState.claimed;
+      document.getElementById('bar-claimed').textContent = quizState.claimed;
+      document.getElementById('bar-left').textContent = left;
+      document.getElementById('card-claimed').textContent = quizState.claimed;
+      document.getElementById('wave-meter').style.inlineSize = `${quizState.claimed}%`;
+      const plan = quizState.cycle === 'annual' ? '$19/yr' : '$2/mo';
+      document.getElementById('claim-status').textContent =
+        `🎉 Reserved Spot #${quizState.claimed}/100 for ${email}! 60 Days Free → ${plan} locked forever + 3 Golden Tickets unlocked.`;
+    }
+
+    function initBuddyVoteFromQuery() {
+      const params = new URLSearchParams(window.location.search);
+      const title = params.get('title');
+      const price = params.get('price');
+      if (title) document.getElementById('vote-title').textContent = `Your friend wants to buy ${title}`;
+      if (price) document.getElementById('vote-price').textContent = `$${price}`;
+    }
+
+    function castBuddyVote(vote) {
+      const params = new URLSearchParams(window.location.search);
+      const itemId = params.get('itemId') || 'demo_item';
+      const price = document.getElementById('vote-price').textContent;
+      const msg = vote === 'talkOutOfIt'
+        ? `🔥 Vote recorded! You just helped save ${price}. Want a Vault Buddy for your own late-night scrolling? Claim 1 of the last ${100 - quizState.claimed} Wave 1 spots above!`
+        : `✅ Vote recorded (Worth It)! Deep link: mindspend://buddy-vote?itemId=${itemId}&vote=${vote}`;
+      document.getElementById('vote-result').textContent = msg;
+    }
+
+    function toggleBingo(btn) {
+      btn.classList.toggle('checked');
+      const count = document.querySelectorAll('#bingo-grid .bingo-cell.checked').length;
+      document.getElementById('bingo-status').textContent =
+        count >= 3
+          ? `🎉 ${count} / 9 squares completed — No-Spend Streak ignited!`
+          : `${count} / 9 squares completed`;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    updateLifeHours();
+    updateQuiz();
+    initBuddyVoteFromQuery();
+  </script>
+</body>
+</html>
