@@ -103,16 +103,8 @@ class BudgetEngine {
     final totalDays = daysInMonth(today);
     final remainingDaysIncludingToday = math.max(1, totalDays - today.day + 1);
 
-    // Sum base allowance across all earlier days of the current month.
-    var priorAllowanceCents = 0;
-    for (var day = 1; day < today.day; day++) {
-      priorAllowanceCents += baseAllowanceForDate(
-        settings,
-        DateTime(today.year, today.month, day),
-      );
-    }
-
     var priorCountedSpentCents = 0;
+    var hasPriorTransactions = false;
     var spentTodayCents = 0;
     var splurgeExemptTodayCents = 0;
     var monthNeedCents = 0;
@@ -132,6 +124,7 @@ class BudgetEngine {
 
       final txDay = tx.timestamp.day;
       if (txDay < today.day) {
+        hasPriorTransactions = true;
         if (!tx.isSplurgePassCovered) {
           priorCountedSpentCents += tx.amountCents;
         }
@@ -141,6 +134,19 @@ class BudgetEngine {
         } else {
           spentTodayCents += tx.amountCents;
         }
+      }
+    }
+
+    // Only accrue prior-day rollover/smoothing when the user actually has
+    // prior-day activity in the current month (prevents phantom rollover when
+    // a new user starts mid-month on e.g. the 15th).
+    var priorAllowanceCents = 0;
+    if (hasPriorTransactions) {
+      for (var day = 1; day < today.day; day++) {
+        priorAllowanceCents += baseAllowanceForDate(
+          settings,
+          DateTime(today.year, today.month, day),
+        );
       }
     }
 

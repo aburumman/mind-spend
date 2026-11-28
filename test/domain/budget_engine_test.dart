@@ -182,5 +182,18 @@ void main() {
       expect(snapshot.overspendTodayCents, equals(3000));
       expect(snapshot.tomorrowSmoothingImpactCents, equals(-300)); // -$3/day
     });
+
+    test('does not grant phantom rollover when starting mid-month with no prior activity', () {
+      final settings = BudgetSettings.defaults(); // $50/day
+      final snapshot = engine.evaluate(
+        settings: settings,
+        transactions: const <TransactionItem>[],
+        now: DateTime(2026, 11, 15, 10, 0),
+      );
+
+      expect(snapshot.carryoverAdjustmentCents, equals(0));
+      expect(snapshot.effectiveAllowanceCents, equals(5000));
+      expect(snapshot.remainingTodayCents, equals(5000));
+    });
   });
 }
