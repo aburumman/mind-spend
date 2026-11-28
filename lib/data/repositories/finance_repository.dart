@@ -329,4 +329,12 @@ class FinanceRepository {
     await _storage.writeBool(_kOnboardingDone, true);
     _analytics.track('onboarding_completed');
   }
+
+  Future<bool> requestNotificationPermission() async {
+    final granted = await _notifications.requestPermission();
+    _analytics.track('notification_permission_prompted', <String, Object>{
+      'granted': granted,
+    });
+    return granted;
+  }
 }
