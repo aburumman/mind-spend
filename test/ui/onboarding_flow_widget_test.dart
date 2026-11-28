@@ -11,29 +11,16 @@ void main() {
   }
 
   Future<void> walkToPaywall(WidgetTester tester) async {
-    // Step 0 -> 1
     await tapButton(tester, find.byKey(const Key('onboarding_start_btn')));
-
-    // Step 1 -> 2
     await tapButton(tester, find.byKey(const Key('onboarding_step1_next')));
     expect(find.byKey(const Key('annual_leak_value')), findsOneWidget);
-
-    // Step 2 -> 3
     await tapButton(tester, find.byKey(const Key('onboarding_step2_next')));
-
-    // Step 3 -> 4
     await tapButton(tester, find.byKey(const Key('onboarding_step3_next')));
-
-    // Step 4 -> 5 (Park real temptation)
     await tapButton(tester, find.byKey(const Key('onboarding_park_vault_btn')));
-
-    // Step 5 -> 6 (Deferred push priming)
     await tapButton(
       tester,
       find.byKey(const Key('onboarding_enable_push_btn')),
     );
-
-    // Step 6 -> 7 (Commitment Pledge)
     await tapButton(tester, find.byKey(const Key('onboarding_quick_sign_btn')));
   }
 
@@ -53,8 +40,13 @@ void main() {
 
     await tapButton(tester, find.byKey(const Key('paywall_claim_trial_btn')));
 
-    expect(find.text('Wave 1 Pro'), findsOneWidget);
-    expect(find.textContaining('COOLING-OFF VAULT (1 ACTIVE)'), findsOneWidget);
+    // Lands in the 4-tab AppShell with 1 parked Vault item active
+    expect(find.text("Today's Guardrail"), findsOneWidget);
+    expect(find.text('Vault (1) →'), findsOneWidget);
+
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('WAVE 1 FOUNDING MEMBER'), findsOneWidget);
   });
 
   testWidgets(
@@ -69,16 +61,13 @@ void main() {
       await walkToPaywall(tester);
 
       await tapButton(tester, find.byKey(const Key('paywall_dismiss_btn')));
-
       expect(find.textContaining('60 Days Free — Zero Risk'), findsOneWidget);
 
       await tapButton(tester, find.text('Continue Free → Start 3-Day Quest'));
 
-      expect(find.text('Free Core'), findsOneWidget);
-      expect(
-        find.textContaining('3-DAY "\$100 RESCUE" QUEST • 33% DONE'),
-        findsOneWidget,
-      );
+      expect(find.text("Today's Guardrail"), findsOneWidget);
+      expect(find.textContaining('3-DAY "\$100 RESCUE" QUEST'), findsOneWidget);
+      expect(find.text('33% Done'), findsOneWidget);
     },
   );
 }
