@@ -18,9 +18,11 @@ Layered MVVM + Repository pattern:
 - `lib/data/` — `LocalStorageService` (`shared_preferences`), `NotificationService`, `AnalyticsService`, `SubscriptionService`, and `FinanceRepository`
 - `lib/ui/` — `AppThemeEngine` (4 themes) + feature views/ViewModels (`onboarding`, `home`, `dashboard`, `impulse_vault`, `insights`, `settings`)
 
-## Strategy & Interactive Prototypes
-- Strategy docs: [`docs/strategy/`](docs/strategy/) (`PRD_AND_STRATEGY.md`, `GROWTH_AND_RETENTION_PLAYBOOK.md`, `PRICING_WAVES_STRATEGY.md`, `IMPLEMENTATION_PLAN.md`)
-- Interactive HTML visuals & prototypes: [`docs/prototypes/`](docs/prototypes/) (`business_strategy_visual.html`, `onboarding_prototype_v25.html`, `prototype.html`, `theme_studio.html`)
+## Strategy, Wave 1 Web Kit & Interactive Prototypes
+- **Wave 1 Web Acquisition Kit:** [`landing/index.html`](landing/index.html) — Deploy-ready `mindspend.app` launch site with Live Wave 1 Counter (`1–100` Genesis Founders), zero-install *Life-Hours Impulse Calculator*, 60-Second Impulse Leak Quiz, Instant Web Vault Buddy Vote, and 7-Day No-Spend Bingo.
+- **Native Phase 2 Configs:** Android Share Sheet (`ACTION_SEND`), `mindspend://` & App Links, `MindSpendWidgetProvider` (`android/app/src/main/`), and iOS `Info.plist` URL schemes + `Runner.entitlements` App Group & Associated Domains (`ios/Runner/`).
+- **Strategy Docs:** [`docs/strategy/`](docs/strategy/) (`PRD_AND_STRATEGY.md`, `GROWTH_AND_RETENTION_PLAYBOOK.md`, `PRICING_WAVES_STRATEGY.md`, `IMPLEMENTATION_PLAN.md`)
+- **Interactive HTML Prototypes:** [`docs/prototypes/`](docs/prototypes/) (`business_strategy_visual.html`, `onboarding_prototype_v25.html`, `prototype.html`, `theme_studio.html`)
 
 ## Development Commands
 ```bash
