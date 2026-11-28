@@ -5,7 +5,7 @@ void main() {
   testWidgets(
     'MindSpendApp renders Safe-to-Spend shell and switches themes live',
     (WidgetTester tester) async {
-      await tester.pumpWidget(MindSpendApp.inMemory());
+      await tester.pumpWidget(MindSpendApp.inMemory(skipOnboarding: true));
 
       expect(find.text('MindSpend'), findsOneWidget);
       expect(find.textContaining('DAILY SAFE-TO-SPEND'), findsOneWidget);
