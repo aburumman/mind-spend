@@ -5,8 +5,9 @@ import 'data/services/analytics_service.dart';
 import 'data/services/local_storage_service.dart';
 import 'data/services/notification_service.dart';
 import 'data/services/subscription_service.dart';
-import 'domain/models/impulse_item.dart';
 import 'ui/core/theme/app_theme.dart';
+import 'ui/features/home/view_models/home_view_model.dart';
+import 'ui/features/home/views/app_shell_view.dart';
 import 'ui/features/onboarding/view_models/onboarding_view_model.dart';
 import 'ui/features/onboarding/views/onboarding_flow_view.dart';
 
@@ -30,7 +31,7 @@ Future<void> main() async {
 }
 
 /// Root MindSpend application wired to [ThemeController], [FinanceRepository],
-/// and the v2.5 Sub-90s Guest Onboarding flow.
+/// v2.5 Sub-90s Guest Onboarding, and the 4-tab [AppShellView].
 class MindSpendApp extends StatefulWidget {
   const MindSpendApp({
     super.key,
@@ -75,6 +76,7 @@ class MindSpendApp extends StatefulWidget {
 class _MindSpendAppState extends State<MindSpendApp> {
   late bool _showOnboarding;
   late final OnboardingViewModel _onboardingViewModel;
+  late final HomeViewModel _homeViewModel;
 
   @override
   void initState() {
@@ -86,11 +88,13 @@ class _MindSpendAppState extends State<MindSpendApp> {
       repository: widget.repository,
       currentUserNumber: widget.initialUserNumber,
     );
+    _homeViewModel = HomeViewModel(repository: widget.repository);
   }
 
   @override
   void dispose() {
     _onboardingViewModel.dispose();
+    _homeViewModel.dispose();
     super.dispose();
   }
 
@@ -108,239 +112,12 @@ class _MindSpendAppState extends State<MindSpendApp> {
                   viewModel: _onboardingViewModel,
                   onCompleted: () => setState(() => _showOnboarding = false),
                 )
-              : _HomeShellPreview(
-                  repository: widget.repository,
+              : AppShellView(
+                  viewModel: _homeViewModel,
                   themeController: widget.themeController,
                 ),
         );
       },
-    );
-  }
-}
-
-class _HomeShellPreview extends StatelessWidget {
-  const _HomeShellPreview({
-    required this.repository,
-    required this.themeController,
-  });
-
-  final FinanceRepository repository;
-  final ThemeController themeController;
-
-  @override
-  Widget build(BuildContext context) {
-    final p = context.palette;
-    final state = repository.currentSnapshot();
-    final daily = repository.evaluateToday(DateTime.now());
-    final activeVaults = state.impulseItems
-        .where((ImpulseItem i) => i.isActive)
-        .toList();
-
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 440),
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: <Widget>[
-                      Text(
-                        'MindSpend',
-                        style: TextStyle(
-                          fontSize: 26,
-                          fontWeight: FontWeight.w800,
-                          color: p.textPrimary,
-                        ),
-                      ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 10,
-                          vertical: 5,
-                        ),
-                        decoration: BoxDecoration(
-                          color: state.subscription.isPro
-                              ? p.accentSoft
-                              : p.vaultSoft,
-                          borderRadius: BorderRadius.circular(999),
-                        ),
-                        child: Text(
-                          state.subscription.isPro
-                              ? 'Wave ${state.subscription.waveNumber} Pro'
-                              : 'Free Core',
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w800,
-                            color: state.subscription.isPro
-                                ? p.accent
-                                : p.vaultAccent,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  Container(
-                    padding: const EdgeInsets.all(20),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(24),
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: <Color>[p.heroGradientStart, p.heroGradientEnd],
-                      ),
-                      border: Border.all(color: p.borderSubtle),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text(
-                          'DAILY SAFE-TO-SPEND',
-                          style: TextStyle(
-                            fontSize: 11,
-                            fontWeight: FontWeight.w800,
-                            letterSpacing: 1.1,
-                            color: p.accent,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          '${state.settings.currencySymbol}'
-                          '${(daily.remainingTodayCents / 100).toStringAsFixed(2)}',
-                          style: TextStyle(
-                            fontSize: 34,
-                            fontWeight: FontWeight.w800,
-                            color: p.textPrimary,
-                          ),
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          'Goal: ${state.settings.dreamGoal.emoji} ${state.settings.dreamGoal.title}',
-                          style: TextStyle(fontSize: 13, color: p.textMuted),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (activeVaults.isNotEmpty) ...<Widget>[
-                    const SizedBox(height: 14),
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(18),
-                        color: p.vaultSoft,
-                        border: Border.all(
-                          color: p.vaultAccent.withValues(alpha: 0.45),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: <Widget>[
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: <Widget>[
-                                Text(
-                                  '⏳ COOLING-OFF VAULT (${activeVaults.length} ACTIVE)',
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w800,
-                                    color: p.vaultAccent,
-                                  ),
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  activeVaults.first.title,
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w800,
-                                    color: p.textPrimary,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          Text(
-                            '\$${(activeVaults.first.priceCents / 100).toStringAsFixed(0)}',
-                            style: TextStyle(
-                              fontSize: 18,
-                              fontWeight: FontWeight.w800,
-                              color: p.accent,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                  if (!state.subscription.isPro &&
-                      state.habitState.questVaultParked) ...<Widget>[
-                    const SizedBox(height: 14),
-                    Container(
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(18),
-                        color: p.surfaceCard,
-                        border: Border.all(
-                          color: p.accent.withValues(alpha: 0.5),
-                        ),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            '🚀 3-DAY "\$100 RESCUE" QUEST • '
-                            '${(state.habitState.questProgress * 100).round()}% DONE',
-                            style: TextStyle(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w800,
-                              color: p.accent,
-                            ),
-                          ),
-                          const SizedBox(height: 6),
-                          Text(
-                            '✅ 1. Park 1 real temptation (Done!)',
-                            style: TextStyle(
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              color: p.textPrimary,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                  const SizedBox(height: 20),
-                  Text(
-                    'Theme Studio (${themeController.currentSpec.name})',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 13,
-                      fontWeight: FontWeight.w700,
-                      color: p.textMuted,
-                    ),
-                  ),
-                  const SizedBox(height: 10),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    alignment: WrapAlignment.center,
-                    children: AppThemeEngine.allSpecs.map((AppThemeSpec spec) {
-                      final selected = spec.id == themeController.currentTheme;
-                      return ChoiceChip(
-                        label: Text('${spec.emoji} ${spec.name}'),
-                        selected: selected,
-                        onSelected: (_) => themeController.selectTheme(spec.id),
-                      );
-                    }).toList(),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
     );
   }
 }
