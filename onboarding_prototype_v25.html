@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindSpend v2.5 — Sub-90s Guest Activation &amp; 3-Day Quest Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060a11;
+      --surface: #0e1624;
+      --surface-2: #152136;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.15);
+      --amber: #fbbf24;
+      --amber-soft: rgba(251, 191, 36, 0.14);
+      --rose: #fb7185;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scrollbar-gutter: stable; }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(750px 460px at 20% 0%, rgba(16, 185, 129, 0.13), transparent 60%),
+        radial-gradient(700px 460px at 85% 10%, rgba(56, 189, 248, 0.09), transparent 55%),
+        var(--bg);
+      color: var(--text);
+      min-block-size: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.25rem 1rem 2.5rem;
+      user-select: none;
+    }
+
+    svg { display: block; }
+    .font-display { font-family: 'Space Grotesk', sans-serif; letter-spacing: -0.025em; }
+
+    /* Layout Container */
+    .stage {
+      inline-size: 100%;
+      max-inline-size: 1020px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 396px;
+      gap: 2rem;
+      align-items: start;
+      margin-block-start: 0.75rem;
+    }
+
+    @media (max-width: 900px) {
+      .stage {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .hud-col { order: 2; inline-size: 100%; max-inline-size: 460px; }
+      .phone-col { order: 1; }
+    }
+
+    /* Left Telemetry & Strategy HUD */
+    .hud-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      inline-size: fit-content;
+    }
+
+    .hud-title {
+      margin: 0.45rem 0 0.35rem;
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .hud-desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .hud-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.1rem 1.2rem;
+    }
+
+    .hud-card h3 {
+      margin: 0 0 0.75rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.65rem;
+    }
+
+    .metric-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.7rem 0.8rem;
+    }
+
+    .metric-box span {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .metric-box strong {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.18rem;
+      margin-block-start: 0.15rem;
+    }
+
+    .step-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .step-list li button {
+      inline-size: 100%;
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.45rem 0.65rem;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      text-align: start;
+      transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+    }
+
+    .step-list li button:hover {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .step-list li button.active {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: var(--emerald-bright);
+    }
+
+    .entry-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .entry-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.45rem 0.75rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .entry-btn:hover { border-color: var(--emerald); color: var(--emerald-bright); }
+    .entry-btn.active { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald-bright); }
+
+    /* ================= PHONE SHELL ================= */
+    .phone-shell {
+      position: relative;
+      inline-size: 392px;
+      block-size: 804px;
+      max-inline-size: 100%;
+      background: #090e18;
+      border: 6px solid #1e293b;
+      border-radius: 50px;
+      box-shadow: 0 28px 70px -15px rgba(0, 0, 0, 0.8), 0 0 46px -10px rgba(16, 185, 129, 0.32);
+      overflow: clip;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .status-bar {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline: 0;
+      block-size: 40px;
+      padding-inline: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #cbd5e1;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .dynamic-island {
+      inline-size: 96px;
+      block-size: 18px;
+      border-radius: 999px;
+      background: #020617;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .progress-bar-wrap {
+      padding: 46px 22px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-bar-wrap[hidden] { display: none; }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .back-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+    .back-btn:hover { color: var(--text); }
+
+    .progress-track {
+      block-size: 5px;
+      border-radius: 999px;
+      background: #1e293b;
+      overflow: clip;
+    }
+
+    .progress-fill {
+      block-size: 100%;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan));
+      border-radius: 999px;
+      transition: inline-size 0.3s ease;
+    }
+
+    .screen-scroll {
+      flex: 1;
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding: 12px 22px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .screen-scroll::-webkit-scrollbar { display: none; }
+
+    .screen {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      animation: fadeSlide 0.28s ease;
+    }
+    .screen[hidden] { display: none; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography & Components Inside Phone */
+    .eyebrow {
+      font-size: 0.67rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--emerald-bright);
+    }
+
+    .screen h2 {
+      margin: 0.25rem 0 0;
+      font-size: 1.38rem;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+    }
+
+    .screen .lead {
+      margin: 0.4rem 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .btn-primary {
+      inline-size: 100%;
+      appearance: none;
+      border: none;
+      border-radius: 16px;
+      padding: 0.92rem 1rem;
+      background: linear-gradient(135deg, #10b981, #14b8a6);
+      color: #031912;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 26px -8px rgba(16, 185, 129, 0.5);
+      transition: transform 0.14s ease, filter 0.15s ease;
+    }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      inline-size: 100%;
+      appearance: none;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 0.72rem 1rem;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-ghost:hover { color: var(--text); border-color: rgba(148, 163, 184, 0.35); }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .opt-card {
+      appearance: none;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 0.72rem 0.75rem;
+      color: var(--text);
+      font: inherit;
+      text-align: start;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      transition: border-color 0.15s, background-color 0.15s, transform 0.12s;
+    }
+    .opt-card:hover { border-color: rgba(52, 211, 153, 0.45); }
+    .opt-card:active { transform: scale(0.98); }
+    .opt-card.selected {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+    }
+
+    .opt-card .ico { font-size: 1.15rem; }
+    .opt-card strong { font-size: 0.78rem; font-weight: 800; line-height: 1.2; }
+    .opt-card span { font-size: 0.68rem; color: var(--muted); line-height: 1.25; }
+
+    .preset-card {
+      inline-size: 100%;
+      appearance: none;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 0.85rem 0.95rem;
+      color: var(--text);
+      font: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      text-align: start;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+    .preset-card.selected {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+    }
+
+    .leak-card {
+      background: linear-gradient(145deg, rgba(251, 113, 133, 0.15), var(--surface) 65%);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+      border-radius: 18px;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .notif-mockup {
+      background: rgba(30, 41, 59, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 18px;
+      padding: 0.85rem;
+      box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.7);
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.5rem 0.7rem;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .chip-btn.selected {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald-bright);
+    }
+
+    .input-mini {
+      inline-size: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.65rem 0.8rem;
+      color: var(--text);
+      font: inherit;
+      font-size: 0.82rem;
+    }
+
+    /* Press-and-Hold Ring */
+    .pledge-btn {
+      position: relative;
+      inline-size: 132px;
+      block-size: 132px;
+      border-radius: 999px;
+      border: 2px solid rgba(52, 211, 153, 0.35);
+      background: radial-gradient(circle, rgba(16,185,129,0.22), var(--surface));
+      color: var(--text);
+      font: inherit;
+      display: grid;
+      place-items: center;
+      margin-inline: auto;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .pledge-ring {
+      position: absolute;
+      inset: -4px;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    /* Modal Overlay inside Phone */
+    .phone-modal {
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.86);
+      backdrop-filter: blur(6px);
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+      z-index: 40;
+    }
+    .phone-modal[hidden] { display: none; }
+
+    .modal-card {
+      inline-size: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--amber);
+      border-radius: 24px;
+      padding: 1.25rem;
+      text-align: center;
+      box-shadow: 0 24px 50px -12px rgba(0,0,0,0.85);
+    }
+
+    input[type="range"] { inline-size: 100%; accent-color: var(--emerald); }
+  </style>
+</head>
+<body>
+
+  <div class="stage">
+    <!-- ================= LEFT: STRATEGY & TELEMETRY HUD ================= -->
+    <aside class="hud-col">
+      <div>
+        <div class="badge-pill">
+          <span style="inline-size:7px;block-size:7px;border-radius:999px;background:var(--emerald-bright);"></span>
+          v2.5 Frictionless Activation Prototype
+        </div>
+        <h1 class="hud-title font-display">Sub-90s Guest Activation &amp; 3-Day Rescue Quest</h1>
+        <p class="hud-desc">
+          Interactive upgrade over v2.0: removes account walls, replaces fake simulations with a <strong>real</strong> 24-hour temptation, primes push notifications at peak value, and converts paywall dismissers via a <strong>3-Day $100 Quest</strong> starting at 33% endowed progress.
+        </p>
+      </div>
+
+      <!-- Entry Path & Founding Wave Switcher -->
+      <div class="hud-card">
+        <h3>Simulate Entry Source <span style="color:var(--cyan);">Low Barrier</span></h3>
+        <div class="entry-pills">
+          <button type="button" class="entry-btn active" id="src-direct" onclick="setEntrySource('direct')">Direct / Organic Install</button>
+          <button type="button" class="entry-btn" id="src-buddy" onclick="setEntrySource('buddy')">⚡ App Clip Buddy Vote</button>
+          <button type="button" class="entry-btn" id="src-calc" onclick="setEntrySource('calc')">⏱️ Life-Hours Web Tool</button>
+        </div>
+        <h3 style="margin-block-start:1rem;">Simulate Pricing Wave <span style="color:var(--amber);">Paywall Preview</span></h3>
+        <div class="entry-pills">
+          <button type="button" class="entry-btn active" id="wave-1" onclick="setWave(1)">Wave 1: 60d • $2/mo</button>
+          <button type="button" class="entry-btn" id="wave-2" onclick="setWave(2)">Wave 2: 45d • $2.50</button>
+          <button type="button" class="entry-btn" id="wave-3" onclick="setWave(3)">Wave 3: 40d • $3/mo</button>
+          <button type="button" class="entry-btn" id="wave-4" onclick="setWave(4)">Wave 4: 30d • $5/mo</button>
+        </div>
+      </div>
+
+      <!-- Live Telemetry HUD -->
+      <div class="hud-card">
+        <h3>Live Activation Telemetry <span id="hud-timer" style="color:var(--emerald-bright);font-family:'Space Grotesk',sans-serif;">00s / 90s</span></h3>
+        <div class="metric-grid">
+          <div class="metric-box">
+            <span>Auth Friction</span>
+            <strong style="color:var(--emerald-bright);">0 Logins</strong>
+          </div>
+          <div class="metric-box">
+            <span>Hour-24 Hook</span>
+            <strong id="hud-hook" style="color:var(--amber);">Not Armed Yet</strong>
+          </div>
+          <div class="metric-box">
+            <span>Push Opt-In</span>
+            <strong id="hud-push" style="color:var(--muted);">Deferred</strong>
+          </div>
+          <div class="metric-box">
+            <span>Conversion Path</span>
+            <strong id="hud-path" style="color:var(--cyan);">In Progress</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jump-to-Step Map -->
+      <div class="hud-card">
+        <h3>v2.5 Flow Map <span>Click any screen</span></h3>
+        <ul class="step-list" id="hud-steps">
+          <li><button type="button" class="active" onclick="goTo(0)"><span>0. Zero-Login Guest Entry</span><span>0–10s</span></button></li>
+          <li><button type="button" onclick="goTo(1)"><span>1. Temptation &amp; Danger Hour</span><span>10–25s</span></button></li>
+          <li><button type="button" onclick="goTo(2)"><span>2. Annual Leak + Life-Hours + Goal</span><span>25–40s</span></button></li>
+          <li><button type="button" onclick="goTo(3)"><span>3. 3 Smart Daily Presets</span><span>40–52s</span></button></li>
+          <li><button type="button" onclick="goTo(4)"><span>4. Park 1 REAL Temptation</span><span>52–70s</span></button></li>
+          <li><button type="button" onclick="goTo(5)"><span>5. Deferred Push + Widget Prime</span><span>70–82s</span></button></li>
+          <li><button type="button" onclick="goTo(6)"><span>6. Press-and-Hold Pledge</span><span>82–90s</span></button></li>
+          <li><button type="button" onclick="goTo(7)"><span>7. Transparent 7-Day Trial Paywall</span><span>Monetize</span></button></li>
+          <li><button type="button" onclick="goTo(8)"><span>8. Pro Home or 3-Day $100 Quest</span><span>Retain</span></button></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- ================= RIGHT: INTERACTIVE PHONE PROTOTYPE ================= -->
+    <section class="phone-col" aria-label="MindSpend v2.5 Interactive Mobile Prototype">
+      <div class="phone-shell">
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="dynamic-island"></div>
+          <span>5G • 100%</span>
+        </div>
+
+        <!-- Progress Header -->
+        <div class="progress-bar-wrap" id="progress-wrap" hidden>
+          <div class="progress-top">
+            <button type="button" class="back-btn" onclick="prevStep()">‹ Back</button>
+            <span id="step-label" style="color:var(--emerald-bright);">Step 1 of 7</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill" style="inline-size:14%;"></div>
+          </div>
+        </div>
+
+        <!-- Screens -->
+        <main class="screen-scroll">
+
+          <!-- STEP 0: ZERO-LOGIN GUEST ENTRY -->
+          <section class="screen" id="step-0">
+            <div style="display:flex;flex-direction:column;gap:14px;padding-block-start:26px;">
+              <div id="entry-context-banner" style="display:none;background:var(--cyan-soft);border:1px solid rgba(56,189,248,0.35);border-radius:14px;padding:0.65rem 0.8rem;font-size:0.74rem;color:#e0f2fe;"></div>
+
+              <div style="text-align:center;">
+                <div style="inline-size:66px;block-size:66px;border-radius:20px;background:var(--emerald-soft);border:1px solid rgba(52,211,153,0.35);display:grid;place-items:center;font-size:1.85rem;margin:0 auto 12px;">🛡️</div>
+                <div class="eyebrow">Guest Mode • Zero Account • Zero Bank Login</div>
+                <h2 class="font-display">Pause impulse buys.<br>Keep what you love.</h2>
+                <p class="lead">In under <strong>90 seconds</strong>, park your first real temptation and get one calm daily Safe-to-Spend number.</p>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0.75rem;display:flex;gap:10px;align-items:center;">
+                  <span style="font-size:1.15rem;">⚡</span>
+                  <div>
+                    <div style="font-size:0.78rem;font-weight:800;">Start Anonymously in 1 Tap</div>
+                    <div style="font-size:0.7rem;color:var(--muted);">No email, no password, no Plaid bank sync.</div>
+                  </div>
+                </div>
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0.75rem;display:flex;gap:10px;align-items:center;">
+                  <span style="font-size:1.15rem;">⏳</span>
+                  <div>
+                    <div style="font-size:0.78rem;font-weight:800;">24-Hour Cooling-Off Vault</div>
+                    <div style="font-size:0.7rem;color:var(--muted);">74% of online urges fade overnight.</div>
+                  </div>
+                </div>
+                <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0.75rem;display:flex;gap:10px;align-items:center;">
+                  <span style="font-size:1.15rem;">🔥</span>
+                  <div>
+                    <div style="font-size:0.78rem;font-weight:800;">Zero-Shame Forgiving Streaks</div>
+                    <div style="font-size:0.7rem;color:var(--muted);">Auto-smoothing + 2 guilt-free Splurge Passes/mo.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <button type="button" class="btn-primary" onclick="goTo(1)">Build My Plan in 60s →</button>
+              <div style="text-align:center;font-size:0.68rem;color:var(--muted);">100% on-device private • Try free before creating an account</div>
+            </div>
+          </section>
+
+          <!-- STEP 1: TEMPTATION & DANGER HOUR (COMBINED 1-TAP) -->
+          <section class="screen" id="step-1" hidden>
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <div class="eyebrow">Quick Diagnosis • 1-Tap</div>
+                <h2 class="font-display">Where do impulse buys sneak up on you?</h2>
+              </div>
+
+              <div class="opt-grid" id="temptation-grid">
+                <button type="button" class="opt-card selected" onclick="pickTemptation(this, 'Late-Night Shopping')">
+                  <span class="ico">🛒</span>
+                  <strong>Amazon / TikTok</strong>
+                  <span>Late-night scroll-to-cart</span>
+                </button>
+                <button type="button" class="opt-card" onclick="pickTemptation(this, 'Food Delivery')">
+                  <span class="ico">🍔</span>
+                  <strong>Food Delivery</strong>
+                  <span>DoorDash &amp; tired nights</span>
+                </button>
+                <button type="button" class="opt-card" onclick="pickTemptation(this, 'ADHD Dopamine Loops')">
+                  <span class="ico">⚡</span>
+                  <strong>Dopamine Loops</strong>
+                  <span>ADHD / quick-hit treats</span>
+                </button>
+                <button type="button" class="opt-card" onclick="pickTemptation(this, 'Weekend & Social')">
+                  <span class="ico">🥂</span>
+                  <strong>Social &amp; Weekends</strong>
+                  <span>FOMO dinners &amp; outings</span>
+                </button>
+              </div>
+
+              <div>
+                <div style="font-size:0.75rem;font-weight:800;margin-block-end:0.45rem;">When is your biggest Danger Zone?</div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;" id="danger-grid">
+                  <button type="button" class="chip-btn selected" onclick="pickDanger(this, '9 PM – 1 AM')">🌙 9 PM–1 AM</button>
+                  <button type="button" class="chip-btn" onclick="pickDanger(this, 'Fri–Sun')">🎉 Fri–Sun</button>
+                  <button type="button" class="chip-btn" onclick="pickDanger(this, 'Payday')">💸 Payday</button>
+                  <button type="button" class="chip-btn" onclick="pickDanger(this, 'Work Stress')">😮‍💨 Stressed</button>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary" onclick="goTo(2)">See My Hidden Leak →</button>
+          </section>
+
+          <!-- STEP 2: ANNUAL LEAK + LIFE-HOURS + DREAM GOAL -->
+          <section class="screen" id="step-2" hidden>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <div class="eyebrow">Cost of Inaction + Opportunity Reframe</div>
+                <h2 class="font-display">Your Annual Impulse Leak</h2>
+              </div>
+
+              <div class="leak-card">
+                <div style="font-size:0.7rem;font-weight:800;text-transform:uppercase;color:var(--rose);">Quietly Leaked Per Year</div>
+                <div class="font-display" id="leak-annual" style="font-size:2.35rem;font-weight:700;color:#fda4af;line-height:1.1;margin-block:4px;">$2,340/yr</div>
+                <div style="font-size:0.74rem;color:#fecdd3;">≈ <strong id="leak-hours">84 hours</strong> of your work life every year</div>
+              </div>
+
+              <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0.8rem;">
+                <div style="display:flex;justify-content:space-between;font-size:0.76rem;font-weight:700;margin-block-end:0.4rem;">
+                  <span>Avg impulse spend / week</span>
+                  <span id="weekly-label" style="color:var(--emerald-bright);">$45 / wk</span>
+                </div>
+                <input type="range" id="weekly-slider" min="15" max="150" step="5" value="45" oninput="updateLeak()">
+              </div>
+
+              <div>
+                <div style="font-size:0.75rem;font-weight:800;margin-block-end:0.45rem;">What should that <span id="goal-amt-inline" style="color:var(--emerald-bright);">$1,638</span> rescue fund?</div>
+                <div class="opt-grid">
+                  <button type="button" class="opt-card selected" onclick="pickGoal(this, 'Kyoto Trip 🇯🇵')">
+                    <span class="ico">✈️</span><strong>Kyoto Trip</strong><span>Dream vacation</span>
+                  </button>
+                  <button type="button" class="opt-card" onclick="pickGoal(this, 'Safety Net 🛡️')">
+                    <span class="ico">🛡️</span><strong>Safety Net</strong><span>Peace of mind</span>
+                  </button>
+                  <button type="button" class="opt-card" onclick="pickGoal(this, 'Debt Freedom 🔓')">
+                    <span class="ico">🔓</span><strong>Debt Freedom</strong><span>Zero stress</span>
+                  </button>
+                  <button type="button" class="opt-card" onclick="pickGoal(this, 'Future Wealth 📈')">
+                    <span class="ico">📈</span><strong>Invest More</strong><span>Compound it</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary" onclick="goTo(3)">Let's Rescue This Money →</button>
+          </section>
+
+          <!-- STEP 3: 3 SMART DAILY PRESETS (ZERO MATH HOMEWORK) -->
+          <section class="screen" id="step-3" hidden>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <div class="eyebrow">Zero Spreadsheet Setup</div>
+                <h2 class="font-display">Pick your calm Daily Safe-to-Spend</h2>
+                <p class="lead">No income or rent forms right now. Pick a starting guardrail—you can fine-tune anytime.</p>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:0.6rem;">
+                <button type="button" class="preset-card" onclick="pickPreset(this, 30)">
+                  <div>
+                    <div style="font-size:0.84rem;font-weight:800;">🌿 Chill Saver</div>
+                    <div style="font-size:0.72rem;color:var(--muted);">Tighter guardrail for fast goal progress</div>
+                  </div>
+                  <div class="font-display" style="font-size:1.25rem;font-weight:700;">$30<small style="font-size:0.7rem;color:var(--muted);">/d</small></div>
+                </button>
+
+                <button type="button" class="preset-card selected" onclick="pickPreset(this, 50)">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:6px;">
+                      <span style="font-size:0.84rem;font-weight:800;">⭐ Balanced Guardrail</span>
+                      <span style="font-size:0.62rem;font-weight:800;padding:2px 6px;border-radius:999px;background:var(--emerald-soft);color:var(--emerald-bright);">Recommended</span>
+                    </div>
+                    <div style="font-size:0.72rem;color:var(--muted);">Room for coffee &amp; lunches without guilt</div>
+                  </div>
+                  <div class="font-display" style="font-size:1.25rem;font-weight:700;color:var(--emerald-bright);">$50<small style="font-size:0.7rem;color:var(--muted);">/d</small></div>
+                </button>
+
+                <button type="button" class="preset-card" onclick="pickPreset(this, 75)">
+                  <div>
+                    <div style="font-size:0.84rem;font-weight:800;">✨ Flexible Lifestyle</div>
+                    <div style="font-size:0.72rem;color:var(--muted);">High-earner buffer + weekend headroom</div>
+                  </div>
+                  <div class="font-display" style="font-size:1.25rem;font-weight:700;">$75<small style="font-size:0.7rem;color:var(--muted);">/d</small></div>
+                </button>
+              </div>
+
+              <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:0.75rem;font-size:0.73rem;color:var(--muted);">
+                💡 <strong style="color:var(--text);">Auto-Smoothing Included:</strong> Spend $10 over today? We gently trim just $1/day across the next 10 days—never a scary red deficit.
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary" onclick="goTo(4)">Lock In $<span id="btn-daily-val">50</span>/day →</button>
+          </section>
+
+          <!-- STEP 4: PARK 1 REAL TEMPTATION (ARMS HOUR-24 HOOK) -->
+          <section class="screen" id="step-4" hidden>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <div class="eyebrow">Real Micro-Win • Arms Day-1 Return</div>
+                <h2 class="font-display">Park 1 real thing tempting you right now</h2>
+                <p class="lead">Instead of a fake demo, put 1 real cart item or craving on ice for 24 hours.</p>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                <button type="button" class="chip-btn selected" onclick="pickRealItem(this, 'Amazon Cart Item', 45)">🛒 Amazon Cart $45</button>
+                <button type="button" class="chip-btn" onclick="pickRealItem(this, 'DoorDash Craving', 28)">🍔 DoorDash $28</button>
+                <button type="button" class="chip-btn" onclick="pickRealItem(this, 'Sneakers Drop', 95)">👟 Sneakers $95</button>
+                <button type="button" class="chip-btn" onclick="pickRealItem(this, 'Skincare Haul', 62)">✨ Skincare $62</button>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 92px;gap:0.5rem;">
+                <input class="input-mini" id="custom-item-name" type="text" value="Amazon Cart Item" aria-label="Temptation name" oninput="syncCustomItem()">
+                <input class="input-mini" id="custom-item-price" type="number" value="45" min="5" max="2000" aria-label="Temptation price" oninput="syncCustomItem()">
+              </div>
+
+              <div style="background:linear-gradient(145deg, rgba(167,139,250,0.16), var(--surface) 70%);border:1px solid rgba(167,139,250,0.38);border-radius:16px;padding:0.9rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:0.72rem;font-weight:800;color:var(--violet);">⏳ 24-HOUR COOLING-OFF VAULT</span>
+                  <span style="font-size:0.68rem;padding:2px 7px;border-radius:999px;background:var(--violet-soft);color:var(--violet);font-weight:800;">LIVE TIMER</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-block-start:0.5rem;">
+                  <strong id="vault-preview-name" style="font-size:0.92rem;">Amazon Cart Item</strong>
+                  <strong class="font-display" id="vault-preview-price" style="font-size:1.1rem;color:var(--emerald-bright);">$45</strong>
+                </div>
+                <div style="font-size:0.72rem;color:var(--muted);margin-block-start:0.25rem;">Skip tomorrow → funds <strong id="vault-goal-preview" style="color:var(--text);">Kyoto Trip 🇯🇵</strong></div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary" onclick="armVaultAndNext()">⏳ Park in 24h Vault →</button>
+          </section>
+
+          <!-- STEP 5: DEFERRED PUSH & WIDGET PRIMING -->
+          <section class="screen" id="step-5" hidden>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+              <div>
+                <div class="eyebrow">Value-First Notification Priming</div>
+                <h2 class="font-display">Want to claim your $<span id="prime-amt">45</span> win tomorrow?</h2>
+                <p class="lead">We only send high-signal nudges: your 24h Vault unlock + a 15-second Evening Wind-Down.</p>
+              </div>
+
+              <!-- Simulated Lock Screen Notification -->
+              <div class="notif-mockup">
+                <div style="display:flex;justify-content:space-between;font-size:0.68rem;color:var(--muted);margin-block-end:4px;">
+                  <strong style="color:var(--emerald-bright);">🛡️ MINDSPEND • IN 24 HOURS</strong>
+                  <span>now</span>
+                </div>
+                <div style="font-size:0.8rem;font-weight:700;color:var(--text);">24h passed on "<span id="prime-name">Amazon Cart Item</span>" ($<span id="prime-amt-2">45</span>)</div>
+                <div style="font-size:0.73rem;color:var(--muted);margin-block-start:2px;">Still want it, or keep $<span id="prime-amt-3">45</span> for <span id="prime-goal">Kyoto Trip 🇯🇵</span>?</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-block-start:8px;">
+                  <div style="text-align:center;font-size:0.7rem;font-weight:800;padding:5px;border-radius:8px;background:var(--emerald-soft);color:var(--emerald-bright);">🎉 Skip &amp; Save</div>
+                  <div style="text-align:center;font-size:0.7rem;font-weight:700;padding:5px;border-radius:8px;background:rgba(148,163,184,0.12);color:var(--text);">🛒 Buy Mindfully</div>
+                </div>
+              </div>
+
+              <div>
+                <div style="font-size:0.74rem;font-weight:800;margin-block-end:0.4rem;">Pick your 15-second Wind-Down time:</div>
+                <div style="display:flex;gap:0.4rem;">
+                  <button type="button" class="chip-btn" onclick="pickTime(this, '8:00 PM')">8:00 PM</button>
+                  <button type="button" class="chip-btn selected" onclick="pickTime(this, '8:30 PM')">8:30 PM</button>
+                  <button type="button" class="chip-btn" onclick="pickTime(this, '9:30 PM')">9:30 PM</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <button type="button" class="btn-primary" onclick="optInPush(true)">🔔 Yes, Remind Me in 24h</button>
+              <button type="button" class="btn-ghost" onclick="optInPush(false)">Not now</button>
+            </div>
+          </section>
+
+          <!-- STEP 6: PRESS-AND-HOLD COMMITMENT PLEDGE -->
+          <section class="screen" id="step-6" hidden>
+            <div style="text-align:center;display:flex;flex-direction:column;gap:14px;padding-block-start:10px;">
+              <div>
+                <div class="eyebrow">Behavioral Lock-In • +22% D7 Retention</div>
+                <h2 class="font-display">Sign your MindSpend Pledge</h2>
+              </div>
+
+              <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1rem;text-align:start;font-size:0.82rem;line-height:1.55;color:#cbd5e1;">
+                "For the next 7 days, I commit to parking online temptations in my <strong style="color:var(--emerald-bright);">24-Hour Vault</strong>, checking in honestly without shame, and funding my <strong id="pledge-goal" style="color:var(--text);">Kyoto Trip 🇯🇵</strong>."
+              </div>
+
+              <div style="padding-block:8px;">
+                <button type="button" class="pledge-btn" id="pledge-hold"
+                        onpointerdown="startHold()" onpointerup="cancelHold()" onpointerleave="cancelHold()">
+                  <svg class="pledge-ring" viewBox="0 0 140 140" width="140" height="140">
+                    <circle cx="70" cy="70" r="65" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="5"/>
+                    <circle id="pledge-arc" cx="70" cy="70" r="65" fill="none" stroke="#34d399" stroke-width="5"
+                            stroke-dasharray="408.4" stroke-dashoffset="408.4" stroke-linecap="round"/>
+                  </svg>
+                  <div style="text-align:center;">
+                    <div style="font-size:1.8rem;" id="pledge-icon">👆</div>
+                    <div style="font-size:0.72rem;font-weight:800;color:var(--emerald-bright);" id="pledge-text">PRESS &amp; HOLD</div>
+                  </div>
+                </button>
+                <div style="font-size:0.72rem;color:var(--muted);margin-block-start:8px;">Hold for 1.5 seconds (or tap Skip below for quick demo)</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-ghost" onclick="completePledge()">Quick-Sign Pledge →</button>
+          </section>
+
+          <!-- STEP 7: FOUNDING WAVE TRANSPARENT TRIAL PAYWALL -->
+          <section class="screen" id="step-7" hidden>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="eyebrow" id="pw-wave-eyebrow">🔥 WAVE 1 • USERS 1–100 (74/100 CLAIMED)</span>
+                <button type="button" onclick="openDownsell()" style="background:rgba(148,163,184,0.14);border:none;color:var(--muted);inline-size:26px;block-size:26px;border-radius:999px;cursor:pointer;font-weight:800;" aria-label="Dismiss paywall">✕</button>
+              </div>
+
+              <div>
+                <h2 class="font-display">Rescue <span id="pw-save" style="color:var(--emerald-bright);">$1,638/yr</span> toward <span id="pw-goal">Kyoto Trip 🇯🇵</span></h2>
+              </div>
+
+              <!-- Transparent Milestone Trial Timeline -->
+              <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:0.78rem;display:flex;flex-direction:column;gap:0.5rem;">
+                <div style="display:flex;gap:10px;align-items:flex-start;">
+                  <span style="font-size:0.9rem;">🔓</span>
+                  <div style="font-size:0.73rem;"><strong>Today ($0):</strong> Full Pro + <strong id="pw-golden-perk" style="color:var(--amber);">3 Golden Ticket friend invites</strong>.</div>
+                </div>
+                <div style="display:flex;gap:10px;align-items:flex-start;">
+                  <span style="font-size:0.9rem;">🔔</span>
+                  <div style="font-size:0.73rem;"><strong id="pw-remind-day">Day 57 Heads-Up:</strong> We remind you 3 days before billing. Cancel in 1 tap.</div>
+                </div>
+                <div style="display:flex;gap:10px;align-items:flex-start;">
+                  <span style="font-size:0.9rem;">🔒</span>
+                  <div style="font-size:0.73rem;"><strong id="pw-bill-day">Day 60:</strong> Locked-for-life rate (<span id="pw-plan-summary">$19/yr</span>). Never increases.</div>
+                </div>
+              </div>
+
+              <!-- Plans (Wave-Dynamic Annual + Monthly) -->
+              <div style="display:flex;flex-direction:column;gap:0.45rem;">
+                <button type="button" class="preset-card selected" id="plan-annual-btn" style="padding:0.68rem 0.85rem;" onclick="pickPlan(this, 'annual')">
+                  <div>
+                    <div style="font-size:0.8rem;font-weight:800;">Locked Annual <span style="font-size:0.62rem;padding:2px 6px;border-radius:999px;background:var(--emerald-soft);color:var(--emerald-bright);">2 MOS FREE</span></div>
+                    <div style="font-size:0.68rem;color:var(--muted);" id="pw-annual-sub">60 Days Free • $1.58/mo billed yearly</div>
+                  </div>
+                  <strong class="font-display" id="pw-annual-price" style="color:var(--emerald-bright);">$19/yr</strong>
+                </button>
+
+                <button type="button" class="preset-card" id="plan-monthly-btn" style="padding:0.64rem 0.85rem;" onclick="pickPlan(this, 'monthly')">
+                  <div>
+                    <div style="font-size:0.8rem;font-weight:800;">Locked Monthly</div>
+                    <div style="font-size:0.68rem;color:var(--muted);" id="pw-monthly-sub">60 Days Free • Grandfathered forever</div>
+                  </div>
+                  <strong class="font-display" id="pw-monthly-price">$2/mo</strong>
+                </button>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <button type="button" class="btn-primary" id="pw-cta-btn" onclick="finishOnboarding('pro')">Claim 60 Days Free ($0 Today)</button>
+              <button type="button" class="btn-ghost" onclick="openDownsell()" style="padding:0.5rem;border:none;font-size:0.72rem;">Maybe later — explore Free Core</button>
+            </div>
+          </section>
+
+          <!-- STEP 8: DESTINATION (PRO HOME OR 3-DAY $100 RESCUE QUEST) -->
+          <section class="screen" id="step-8" hidden>
+            <div style="display:flex;flex-direction:column;gap:12px;padding-block-start:12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div class="eyebrow" id="dest-badge">PRO TRIAL ACTIVE • DAY 1</div>
+                  <h2 class="font-display" id="dest-title" style="font-size:1.25rem;">You're protected! 🛡️</h2>
+                </div>
+                <span style="padding:4px 9px;border-radius:999px;background:var(--amber-soft);color:var(--amber);font-size:0.72rem;font-weight:800;">🔥 Day 1</span>
+              </div>
+
+              <!-- Safe to Spend Card -->
+              <div style="background:linear-gradient(135deg, rgba(16,185,129,0.22), var(--surface));border:1px solid rgba(52,211,153,0.35);border-radius:18px;padding:0.95rem;">
+                <div style="font-size:0.68rem;font-weight:800;color:var(--emerald-bright);text-transform:uppercase;">Today's Safe-to-Spend</div>
+                <div class="font-display" style="font-size:2rem;font-weight:700;margin-block:2px;">$<span id="dest-daily">50</span>.00</div>
+                <div style="font-size:0.72rem;color:var(--muted);">Evening Wind-Down armed for <strong id="dest-time" style="color:var(--text);">8:30 PM</strong></div>
+              </div>
+
+              <!-- Live Armed Vault Item -->
+              <div style="background:var(--surface);border:1px solid rgba(167,139,250,0.38);border-radius:16px;padding:0.85rem;">
+                <div style="display:flex;justify-content:space-between;font-size:0.72rem;font-weight:800;color:var(--violet);">
+                  <span>⏳ COOLING-OFF VAULT (1 ACTIVE)</span>
+                  <span>23h 59m left</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-block-start:6px;">
+                  <strong id="dest-item-name" style="font-size:0.86rem;">Amazon Cart Item</strong>
+                  <strong class="font-display" style="color:var(--emerald-bright);">$<span id="dest-item-price">45</span></strong>
+                </div>
+              </div>
+
+              <!-- 3-Day $100 Rescue Quest (Shown when Free User) -->
+              <div id="free-quest-card" style="background:linear-gradient(145deg, rgba(56,189,248,0.14), var(--surface));border:1.5px solid rgba(56,189,248,0.42);border-radius:18px;padding:0.9rem;" hidden>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:0.72rem;font-weight:800;color:var(--cyan);">🚀 3-DAY "$100 RESCUE" QUEST</span>
+                  <span style="font-size:0.72rem;font-weight:800;color:var(--emerald-bright);">33% Done!</span>
+                </div>
+                <div class="progress-track" style="margin-block:6px 8px;">
+                  <div class="progress-fill" style="inline-size:33%;"></div>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:5px;font-size:0.74rem;">
+                  <div style="color:var(--emerald-bright);font-weight:700;">✅ 1. Park 1 real temptation (Done!)</div>
+                  <div style="color:var(--text);">⬜ 2. Tap 8:30 PM No-Spend Check-In</div>
+                  <div style="color:var(--text);">⬜ 3. Add Home Widget or Invite 1 Buddy</div>
+                </div>
+                <div style="font-size:0.7rem;color:var(--cyan);margin-block-start:7px;font-weight:700;">Reward: Unlock 7-Day Pro Trial + Bonus Splurge Pass!</div>
+              </div>
+            </div>
+
+            <button type="button" class="btn-primary" onclick="restartFlow()">↺ Replay Onboarding Flow</button>
+          </section>
+
+        </main>
+
+        <!-- FREE QUEST / WAVE HOLD MODAL -->
+        <div class="phone-modal" id="downsell-modal" hidden>
+          <div class="modal-card">
+            <span class="eyebrow" style="color:var(--amber);">Lock Your Founding Rate</span>
+            <h3 class="font-display" id="ds-title" style="margin:6px 0 4px;font-size:1.25rem;">60 Days Free — Zero Card Risk</h3>
+            <p id="ds-body" style="margin:0 0 12px;font-size:0.76rem;color:var(--muted);">Once Wave 1 hits 100 users, the locked <strong>$2/mo</strong> rate disappears forever. Try it free for 60 days or start our Free 3-Day Quest.</p>
+            <button type="button" class="btn-primary" id="ds-cta" style="margin-block-end:8px;" onclick="finishOnboarding('downsell')">Claim 60 Days Free ($2/mo Locked)</button>
+            <button type="button" class="btn-ghost" onclick="finishOnboarding('free')">Continue Free → Start 3-Day Quest</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const waves = {
+      1: {
+        eyebrow: '🔥 WAVE 1 • USERS 1–100 (74/100 CLAIMED)',
+        trialDays: 60,
+        remindDay: 57,
+        monthly: '$2/mo',
+        annual: '$19/yr',
+        annualEff: '$1.58/mo',
+        golden: '3 Golden Ticket friend invites',
+        dsBody: 'Once Wave 1 hits 100 users, the locked <strong>$2/mo</strong> rate disappears forever. Try it free for 60 days or start our Free 3-Day Quest.'
+      },
+      2: {
+        eyebrow: '✨ WAVE 2 • USERS 101–300 (182/300 CLAIMED)',
+        trialDays: 45,
+        remindDay: 42,
+        monthly: '$2.50/mo',
+        annual: '$24/yr',
+        annualEff: '$2.00/mo',
+        golden: '3 Golden Ticket friend invites',
+        dsBody: 'Once Wave 2 fills at 300 users, the locked <strong>$2.50/mo</strong> rate steps up to $3/mo. Try 45 days free or start our Free 3-Day Quest.'
+      },
+      3: {
+        eyebrow: '🚀 WAVE 3 • USERS 301–999 (612/1,000 CLAIMED)',
+        trialDays: 40,
+        remindDay: 37,
+        monthly: '$3/mo',
+        annual: '$29/yr',
+        annualEff: '$2.42/mo',
+        golden: '2 Golden Ticket friend invites',
+        dsBody: 'At 1,000 users, MindSpend moves to $5/mo. Lock in <strong>$3/mo</strong> with 40 days free, or start our Free 3-Day Quest.'
+      },
+      4: {
+        eyebrow: '🌿 WAVE 4 • PUBLIC LAUNCH (1,000+ USERS)',
+        trialDays: 30,
+        remindDay: 27,
+        monthly: '$5/mo',
+        annual: '$49/yr',
+        annualEff: '$4.08/mo',
+        golden: 'Full Pro + Vault Buddy Sync',
+        dsBody: 'Try every Pro feature free for 30 days with a Day-27 reminder—or jump into our Free 3-Day Quest right now.'
+      }
+    };
+
+    const state = {
+      step: 0,
+      wave: 1,
+      billingCycle: 'annual',
+      entrySource: 'direct',
+      temptation: 'Late-Night Shopping',
+      danger: '9 PM – 1 AM',
+      weekly: 45,
+      goal: 'Kyoto Trip 🇯🇵',
+      dailyBudget: 50,
+      itemName: 'Amazon Cart Item',
+      itemPrice: 45,
+      windDownTime: '8:30 PM',
+      planSummary: '$19/yr',
+      seconds: 0
+    };
+
+    function setWave(wNum) {
+      state.wave = wNum;
+      [1, 2, 3, 4].forEach(i => {
+        document.getElementById('wave-' + i).classList.toggle('active', i === wNum);
+      });
+      applyWaveCopy();
+      if (state.step !== 7) goTo(7);
+    }
+
+    function applyWaveCopy() {
+      const w = waves[state.wave];
+      state.planSummary = state.billingCycle === 'annual' ? w.annual : w.monthly;
+      document.getElementById('pw-wave-eyebrow').textContent = w.eyebrow;
+      document.getElementById('pw-golden-perk').textContent = w.golden;
+      document.getElementById('pw-remind-day').textContent = `Day ${w.remindDay} Heads-Up:`;
+      document.getElementById('pw-bill-day').textContent = `Day ${w.trialDays}:`;
+      document.getElementById('pw-plan-summary').textContent = state.planSummary;
+      document.getElementById('pw-annual-price').textContent = w.annual;
+      document.getElementById('pw-annual-sub').textContent = `${w.trialDays} Days Free • ${w.annualEff} billed yearly`;
+      document.getElementById('pw-monthly-price').textContent = w.monthly;
+      document.getElementById('pw-monthly-sub').textContent = `${w.trialDays} Days Free • Grandfathered forever`;
+      document.getElementById('pw-cta-btn').textContent = `Claim ${w.trialDays} Days Free ($0 Today)`;
+      document.getElementById('ds-title').textContent = `${w.trialDays} Days Free — Zero Card Risk`;
+      document.getElementById('ds-body').innerHTML = w.dsBody;
+      document.getElementById('ds-cta').textContent = `Claim ${w.trialDays} Days Free (${w.monthly} Locked)`;
+    }
+
+    const timerInterval = setInterval(() => {
+      if (state.step > 0 && state.step < 8) {
+        state.seconds++;
+        document.getElementById('hud-timer').textContent = String(state.seconds).padStart(2, '0') + 's / 90s';
+      }
+    }, 1000);
+
+    function setEntrySource(src) {
+      state.entrySource = src;
+      ['direct', 'buddy', 'calc'].forEach(k => {
+        document.getElementById('src-' + k).classList.toggle('active', k === src);
+      });
+      const banner = document.getElementById('entry-context-banner');
+      if (src === 'buddy') {
+        banner.style.display = 'block';
+        banner.innerHTML = '⚡ <strong>App Clip Handoff:</strong> You just saved Maya $120! Maya is pre-linked as your Vault Buddy.';
+      } else if (src === 'calc') {
+        banner.style.display = 'block';
+        banner.innerHTML = '⏱️ <strong>Web Tool Handoff:</strong> Your $45 item (1.7 life-hours) is ready to park in 1 tap.';
+      } else {
+        banner.style.display = 'none';
+      }
+      goTo(0);
+    }
+
+    function goTo(n) {
+      state.step = n;
+      for (let i = 0; i <= 8; i++) {
+        document.getElementById('step-' + i).hidden = (i !== n);
+      }
+      const pWrap = document.getElementById('progress-wrap');
+      pWrap.hidden = (n === 0 || n === 8);
+      if (!pWrap.hidden) {
+        document.getElementById('step-label').textContent = `Step ${n} of 7`;
+        document.getElementById('progress-fill').style.inlineSize = `${Math.round((n / 7) * 100)}%`;
+      }
+      document.querySelectorAll('#hud-steps button').forEach((btn, idx) => {
+        btn.classList.toggle('active', idx === n);
+      });
+      syncText();
+    }
+
+    function prevStep() {
+      if (state.step > 0) goTo(state.step - 1);
+    }
+
+    function pickTemptation(el, val) {
+      state.temptation = val;
+      el.parentElement.querySelectorAll('.opt-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function pickDanger(el, val) {
+      state.danger = val;
+      el.parentElement.querySelectorAll('.chip-btn').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function updateLeak() {
+      state.weekly = +document.getElementById('weekly-slider').value;
+      const annual = state.weekly * 52;
+      const rescue = Math.round(annual * 0.70);
+      const hours = Math.round(annual / 28);
+      document.getElementById('weekly-label').textContent = `$${state.weekly} / wk`;
+      document.getElementById('leak-annual').textContent = `$${annual.toLocaleString()}/yr`;
+      document.getElementById('leak-hours').textContent = `${hours} hours`;
+      document.getElementById('goal-amt-inline').textContent = `$${rescue.toLocaleString()}`;
+      document.getElementById('pw-save').textContent = `$${rescue.toLocaleString()}/yr`;
+    }
+
+    function pickGoal(el, val) {
+      state.goal = val;
+      el.parentElement.querySelectorAll('.opt-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      syncText();
+    }
+
+    function pickPreset(el, amt) {
+      state.dailyBudget = amt;
+      el.parentElement.querySelectorAll('.preset-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('btn-daily-val').textContent = amt;
+    }
+
+    function pickRealItem(el, name, price) {
+      state.itemName = name;
+      state.itemPrice = price;
+      el.parentElement.querySelectorAll('.chip-btn').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('custom-item-name').value = name;
+      document.getElementById('custom-item-price').value = price;
+      syncText();
+    }
+
+    function syncCustomItem() {
+      state.itemName = document.getElementById('custom-item-name').value || 'Impulse Item';
+      state.itemPrice = Math.max(1, +document.getElementById('custom-item-price').value || 25);
+      syncText();
+    }
+
+    function armVaultAndNext() {
+      document.getElementById('hud-hook').textContent = `Armed ($${state.itemPrice} / 24h)`;
+      document.getElementById('hud-hook').style.color = 'var(--emerald-bright)';
+      goTo(5);
+    }
+
+    function pickTime(el, t) {
+      state.windDownTime = t;
+      el.parentElement.querySelectorAll('.chip-btn').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    function optInPush(yes) {
+      const el = document.getElementById('hud-push');
+      el.textContent = yes ? 'Opted In (72% target)' : 'Skipped (In-App only)';
+      el.style.color = yes ? 'var(--emerald-bright)' : 'var(--amber)';
+      goTo(6);
+    }
+
+    // Press-and-hold pledge animation
+    let holdAnim = null;
+    let holdStart = 0;
+    const HOLD_MS = 1500;
+    const CIRC = 408.4;
+
+    function startHold() {
+      holdStart = performance.now();
+      document.getElementById('pledge-text').textContent = 'HOLDING...';
+      function tick(now) {
+        const pct = Math.min(1, (now - holdStart) / HOLD_MS);
+        document.getElementById('pledge-arc').style.strokeDashoffset = (CIRC * (1 - pct)).toFixed(1);
+        if (pct >= 1) {
+          completePledge();
+        } else {
+          holdAnim = requestAnimationFrame(tick);
+        }
+      }
+      holdAnim = requestAnimationFrame(tick);
+    }
+
+    function cancelHold() {
+      if (holdAnim) cancelAnimationFrame(holdAnim);
+      holdAnim = null;
+      document.getElementById('pledge-arc').style.strokeDashoffset = CIRC;
+      document.getElementById('pledge-text').textContent = 'PRESS & HOLD';
+    }
+
+    function completePledge() {
+      if (holdAnim) cancelAnimationFrame(holdAnim);
+      document.getElementById('pledge-arc').style.strokeDashoffset = 0;
+      document.getElementById('pledge-icon').textContent = '✅';
+      document.getElementById('pledge-text').textContent = 'SIGNED!';
+      setTimeout(() => goTo(7), 260);
+    }
+
+    function pickPlan(el, cycle) {
+      state.billingCycle = cycle;
+      el.parentElement.querySelectorAll('.preset-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      applyWaveCopy();
+    }
+
+    function openDownsell() {
+      document.getElementById('downsell-modal').hidden = false;
+    }
+
+    function finishOnboarding(mode) {
+      document.getElementById('downsell-modal').hidden = true;
+      const quest = document.getElementById('free-quest-card');
+      const badge = document.getElementById('dest-badge');
+      const title = document.getElementById('dest-title');
+      const hudPath = document.getElementById('hud-path');
+      const w = waves[state.wave];
+
+      if (mode === 'pro') {
+        quest.hidden = true;
+        badge.textContent = `WAVE ${state.wave} • ${w.trialDays}-DAY TRIAL ACTIVE`;
+        title.textContent = 'Founder Rate Locked 🛡️';
+        hudPath.textContent = `Wave ${state.wave} (${state.planSummary})`;
+        hudPath.style.color = 'var(--emerald-bright)';
+      } else if (mode === 'downsell') {
+        quest.hidden = true;
+        badge.textContent = `WAVE ${state.wave} LOCKED • ${w.monthly.toUpperCase()}`;
+        title.textContent = `${w.trialDays} Days Free Unlocked 🎉`;
+        hudPath.textContent = `Wave ${state.wave} Saved (${w.monthly})`;
+        hudPath.style.color = 'var(--amber)';
+      } else {
+        quest.hidden = false;
+        badge.textContent = 'FREE CORE • 3-DAY QUEST';
+        title.textContent = '1 of 3 Steps Complete! 🚀';
+        hudPath.textContent = 'Free → 3-Day Quest';
+        hudPath.style.color = 'var(--cyan)';
+      }
+      goTo(8);
+    }
+
+    function restartFlow() {
+      state.seconds = 0;
+      document.getElementById('hud-timer').textContent = '00s / 90s';
+      document.getElementById('hud-hook').textContent = 'Not Armed Yet';
+      document.getElementById('hud-hook').style.color = 'var(--amber)';
+      document.getElementById('hud-push').textContent = 'Deferred';
+      document.getElementById('hud-push').style.color = 'var(--muted)';
+      document.getElementById('hud-path').textContent = 'In Progress';
+      document.getElementById('pledge-arc').style.strokeDashoffset = CIRC;
+      document.getElementById('pledge-icon').textContent = '👆';
+      document.getElementById('pledge-text').textContent = 'PRESS & HOLD';
+      goTo(0);
+    }
+
+    function syncText() {
+      document.getElementById('vault-preview-name').textContent = state.itemName;
+      document.getElementById('vault-preview-price').textContent = '$' + state.itemPrice;
+      document.getElementById('vault-goal-preview').textContent = state.goal;
+      document.getElementById('prime-name').textContent = state.itemName;
+      document.getElementById('prime-amt').textContent = state.itemPrice;
+      document.getElementById('prime-amt-2').textContent = state.itemPrice;
+      document.getElementById('prime-amt-3').textContent = state.itemPrice;
+      document.getElementById('prime-goal').textContent = state.goal;
+      document.getElementById('pledge-goal').textContent = state.goal;
+      document.getElementById('pw-goal').textContent = state.goal;
+      document.getElementById('dest-daily').textContent = state.dailyBudget;
+      document.getElementById('dest-time').textContent = state.windDownTime;
+      document.getElementById('dest-item-name').textContent = state.itemName;
+      document.getElementById('dest-item-price').textContent = state.itemPrice;
+    }
+
+    updateLeak();
+    applyWaveCopy();
+    syncText();
+  </script>
+</body>
+</html>
