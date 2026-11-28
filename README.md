@@ -1,17 +1,38 @@
-# mindspend
+# MindSpend
 
-MindSpend — Stop impulse spending in 24 hours. Keep what actually makes you happy.
+> **Stop impulse spending in 24 hours. Keep what actually makes you happy.**
 
-## Getting Started
+MindSpend is a privacy-first, local-first Flutter app engineered to break impulse-spending loops without bank logins, spreadsheets, or shame.
 
-This project is a starting point for a Flutter application.
+## Key Features
+- **Sub-90s Guest Onboarding (`v2.5`)**: Zero signup wall, Annual Impulse Leak + Life-Hours reveal, 3 Smart Daily Presets (`$30 / $50 / $75`), parking 1 *real* 24h temptation, deferred notification priming, press-and-hold Commitment Pledge, and **Founding Wave Pricing** (`Wave 1–5`).
+- **Daily Safe-to-Spend Engine**: Dynamic daily guardrail with gentle **Auto-Smoothing** overspend recovery, exact weekly-conserving **Smart Weekend Buffer** (`0.85x` Mon–Thu / `1.20x` Fri–Sun), and guilt-free **Monthly Splurge Passes**.
+- **24h / 48h / 72h Cooling-Off Vault**: Park temptations, get **Vault Buddy** votes (`🔥 Talk Me Out` / `✅ Worth It`), and tap **Skip & Save** to directly fund your **Dream Goal**.
+- **Forgiving Habit Loop**: Check-In Streaks reward honesty over perfection, backed by a 72-hour zero-shame **Fresh-Slate** recovery and a **3-Day "$100 Rescue" Quest** for Free users.
+- **Sunday Impulse Rescue Receipt & 4-Theme Studio**: Shareable receipt card with Spending Archetype + live switching across **Emerald Mint**, **Warm Oatmeal**, **Nordic Frost**, and **Neon Cyber**.
 
-A few resources to get you started if this is your first Flutter project:
+## Architecture
+Layered MVVM + Repository pattern:
+- `lib/domain/models/` — Immutable models (`BudgetSettings`, `TransactionItem`, `ImpulseItem`, `UserHabitState`, `FoundingWavePlan`)
+- `lib/domain/services/` — Pure-Dart engines (`BudgetEngine`, `StreakEngine`, `ReceiptBuilder`)
+- `lib/data/` — `LocalStorageService` (`shared_preferences`), `NotificationService`, `AnalyticsService`, `SubscriptionService`, and `FinanceRepository`
+- `lib/ui/` — `AppThemeEngine` (4 themes) + feature views/ViewModels (`onboarding`, `home`, `dashboard`, `impulse_vault`, `insights`, `settings`)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Strategy & Interactive Prototypes
+- Strategy docs: [`docs/strategy/`](docs/strategy/) (`PRD_AND_STRATEGY.md`, `GROWTH_AND_RETENTION_PLAYBOOK.md`, `PRICING_WAVES_STRATEGY.md`, `IMPLEMENTATION_PLAN.md`)
+- Interactive HTML visuals & prototypes: [`docs/prototypes/`](docs/prototypes/) (`business_strategy_visual.html`, `onboarding_prototype_v25.html`, `prototype.html`, `theme_studio.html`)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Development Commands
+```bash
+# Install dependencies
+flutter pub get
+
+# Static analysis (strict casts, inference, raw types)
+dart analyze --fatal-infos
+
+# Run full unit & widget test suite
+flutter test -r expanded
+
+# Production Web build
+flutter build web --release
+```
