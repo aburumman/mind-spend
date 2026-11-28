@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../domain/models/budget_settings.dart';
@@ -239,12 +240,60 @@ class SettingsView extends StatelessWidget {
                 ),
                 if (!sub.isPro) ...<Widget>[
                   const SizedBox(height: 10),
-                  FilledButton(
-                    key: const Key('settings_upgrade_wave1_btn'),
-                    onPressed: () => viewModel.upgradeToWave(
-                      wave: FoundingWavePricing.wave1,
-                    ),
-                    child: const Text('Claim 60 Days Free (Wave 1)'),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: <Widget>[
+                      FilledButton(
+                        key: const Key('settings_upgrade_wave1_btn'),
+                        onPressed: () => viewModel.upgradeToWave(
+                          wave: FoundingWavePricing.wave1,
+                        ),
+                        child: const Text('Claim 60 Days Free (Wave 1)'),
+                      ),
+                      OutlinedButton(
+                        key: const Key('settings_stripe_web_btn'),
+                        onPressed: () => viewModel.openStripeWaveCheckout(
+                          wave: FoundingWavePricing.wave1,
+                        ),
+                        child: const Text('Web Checkout'),
+                      ),
+                    ],
+                  ),
+                ] else ...<Widget>[
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: <Widget>[
+                      if (sub.goldenTicketsRemaining > 0)
+                        FilledButton.icon(
+                          key: const Key('settings_share_ticket_btn'),
+                          onPressed: () async {
+                            final uri = await viewModel
+                                .claimAndBuildGoldenTicketUri();
+                            await Clipboard.setData(
+                              ClipboardData(text: uri.toString()),
+                            );
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  content: Text(
+                                    'Golden Ticket link copied: $uri',
+                                  ),
+                                ),
+                              );
+                            }
+                          },
+                          icon: const Icon(Icons.card_giftcard, size: 18),
+                          label: const Text('Copy Golden Ticket'),
+                        ),
+                      OutlinedButton(
+                        key: const Key('settings_manage_plan_btn'),
+                        onPressed: viewModel.openManageSubscription,
+                        child: const Text('Manage Plan'),
+                      ),
+                    ],
                   ),
                 ],
               ],

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../../../../data/repositories/finance_repository.dart';
+import '../../../../data/services/billing_bridge_service.dart';
 import '../../../../data/services/subscription_service.dart';
 import '../../../../domain/models/budget_settings.dart';
 import '../../../../domain/models/founding_wave.dart';
@@ -15,11 +16,13 @@ class HomeViewModel extends ChangeNotifier {
   HomeViewModel({
     required this._repository,
     this._receiptBuilder = const ReceiptBuilder(),
+    this._billingBridge = const UrlLauncherBillingBridge(),
     DateTime Function()? clock,
   }) : _clock = clock ?? DateTime.now;
 
   final FinanceRepository _repository;
   final ReceiptBuilder _receiptBuilder;
+  final BillingBridgeService _billingBridge;
   final DateTime Function() _clock;
 
   DateTime get now => _clock();
@@ -169,5 +172,37 @@ class HomeViewModel extends ChangeNotifier {
       now: now,
     );
     notifyListeners();
+  }
+
+  Future<ImpulseItem> parkFromSharedLink(String rawText) async {
+    final item = await _repository.parkFromSharedText(rawText, now: now);
+    notifyListeners();
+    return item;
+  }
+
+  Uri buddyVoteShareUri(ImpulseItem item) =>
+      _billingBridge.buildBuddyVoteShareUri(item);
+
+  Future<Uri> claimAndBuildGoldenTicketUri() async {
+    final updated = await _repository.consumeGoldenTicket();
+    notifyListeners();
+    return _billingBridge.buildGoldenTicketInviteUri(
+      waveNumber: updated.waveNumber,
+      referralCode: 'FOUNDER-W${updated.waveNumber}',
+    );
+  }
+
+  Future<bool> openStripeWaveCheckout({
+    required FoundingWavePlan wave,
+    BillingCycle cycle = BillingCycle.annual,
+  }) {
+    final uri = _billingBridge.buildWaveCheckoutUri(wave: wave, cycle: cycle);
+    return _billingBridge.launchExternalUri(uri);
+  }
+
+  Future<bool> openManageSubscription() {
+    return _billingBridge.launchExternalUri(
+      _billingBridge.buildManageSubscriptionUri(),
+    );
   }
 }

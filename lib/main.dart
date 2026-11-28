@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import 'data/repositories/finance_repository.dart';
 import 'data/services/analytics_service.dart';
+import 'data/services/flutter_local_notification_service.dart';
+import 'data/services/home_widget_sync_service.dart';
 import 'data/services/local_storage_service.dart';
 import 'data/services/notification_service.dart';
 import 'data/services/subscription_service.dart';
@@ -16,9 +18,10 @@ Future<void> main() async {
   final storage = LocalStorageService(SharedPreferencesStore());
   final repository = FinanceRepository(
     storage: storage,
-    notifications: LocalNotificationService(),
+    notifications: FlutterLocalNotificationService(),
     analytics: LocalAnalyticsService(),
     subscriptions: LocalSubscriptionService(storage),
+    homeWidgetSync: const NativeHomeWidgetSyncService(),
   );
   final snapshot = await repository.loadAll();
   final themeController = ThemeController(

@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../domain/models/impulse_item.dart';
@@ -48,6 +49,26 @@ class ImpulseVaultView extends StatelessWidget {
     );
   }
 
+  Future<void> _showShareLinkSheet(BuildContext context) async {
+    final p = context.palette;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: p.surfaceCard,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (BuildContext sheetCtx) {
+        return _ShareLinkSheet(
+          onSubmit: (String rawText) async {
+            await viewModel.parkFromSharedLink(rawText);
+            if (sheetCtx.mounted) Navigator.of(sheetCtx).pop();
+          },
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final p = context.palette;
@@ -88,6 +109,13 @@ class ImpulseVaultView extends StatelessWidget {
                   ],
                 ),
               ),
+              OutlinedButton.icon(
+                key: const Key('vault_paste_link_btn'),
+                onPressed: () => _showShareLinkSheet(context),
+                icon: const Icon(Icons.link, size: 18),
+                label: const Text('Link'),
+              ),
+              const SizedBox(width: 8),
               FilledButton.icon(
                 key: const Key('vault_add_btn'),
                 onPressed: () => _showParkSheet(context),
@@ -135,6 +163,17 @@ class ImpulseVaultView extends StatelessWidget {
                 palette: p,
                 onBuddyVote: (BuddyVote vote) =>
                     viewModel.recordBuddyVote(item.id, vote),
+                onCopyBuddyLink: () async {
+                  final uri = viewModel.buddyVoteShareUri(item);
+                  await Clipboard.setData(ClipboardData(text: uri.toString()));
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(
+                        content: Text('Vault Buddy vote link copied: $uri'),
+                      ),
+                    );
+                  }
+                },
                 onSkipAndSave: () =>
                     viewModel.resolveVaultItem(item.id, skipAndSave: true),
                 onBuyMindfully: () =>
@@ -200,6 +239,7 @@ class _ActiveVaultCard extends StatelessWidget {
     required this.currencySymbol,
     required this.palette,
     required this.onBuddyVote,
+    required this.onCopyBuddyLink,
     required this.onSkipAndSave,
     required this.onBuyMindfully,
   });
@@ -209,6 +249,7 @@ class _ActiveVaultCard extends StatelessWidget {
   final String currencySymbol;
   final MindSpendPalette palette;
   final ValueChanged<BuddyVote> onBuddyVote;
+  final VoidCallback onCopyBuddyLink;
   final VoidCallback onSkipAndSave;
   final VoidCallback onBuyMindfully;
 
@@ -306,6 +347,11 @@ class _ActiveVaultCard extends StatelessWidget {
                       ActionChip(
                         label: const Text('✅ Worth It'),
                         onPressed: () => onBuddyVote(BuddyVote.worthIt),
+                      ),
+                      ActionChip(
+                        key: Key('buddy_copy_link_${item.id}'),
+                        label: const Text('🔗 Copy Buddy Link'),
+                        onPressed: onCopyBuddyLink,
                       ),
                     ],
                   ),
@@ -493,6 +539,84 @@ class _ParkTemptationSheetState extends State<_ParkTemptationSheet> {
               child: const Padding(
                 padding: EdgeInsets.symmetric(vertical: 14),
                 child: Text('⏳ Park in Vault'),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ShareLinkSheet extends StatefulWidget {
+  const _ShareLinkSheet({required this.onSubmit});
+
+  final Future<void> Function(String rawText) onSubmit;
+
+  @override
+  State<_ShareLinkSheet> createState() => _ShareLinkSheetState();
+}
+
+class _ShareLinkSheetState extends State<_ShareLinkSheet> {
+  final TextEditingController _controller = TextEditingController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final p = context.palette;
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: EdgeInsets.fromLTRB(
+          22,
+          18,
+          22,
+          20 + MediaQuery.of(context).viewInsets.bottom,
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            Text(
+              'Share-to-Vault Link Parser',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.w800,
+                color: p.textPrimary,
+              ),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              'Paste any Amazon, TikTok Shop, or browser share text — we auto-extract the item name, price, and URL.',
+              style: TextStyle(fontSize: 12, color: p.textMuted),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              key: const Key('share_link_input'),
+              controller: _controller,
+              maxLines: 3,
+              decoration: const InputDecoration(
+                labelText: 'Shared text or product URL',
+                hintText:
+                    'e.g. Sony Headphones \$349 https://www.amazon.com/dp/...',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 14),
+            FilledButton(
+              key: const Key('share_link_submit'),
+              onPressed: () {
+                final text = _controller.text.trim();
+                if (text.isEmpty) return;
+                widget.onSubmit(text);
+              },
+              child: const Padding(
+                padding: EdgeInsets.symmetric(vertical: 14),
+                child: Text('⏳ Parse & Park in 24h Vault'),
               ),
             ),
           ],

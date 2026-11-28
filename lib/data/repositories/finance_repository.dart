@@ -4,9 +4,11 @@ import '../../domain/models/impulse_item.dart';
 import '../../domain/models/transaction_item.dart';
 import '../../domain/models/user_habit_state.dart';
 import '../../domain/services/budget_engine.dart';
+import '../../domain/services/share_intent_parser.dart';
 import '../../domain/services/streak_engine.dart';
 import '../../ui/core/theme/app_theme.dart';
 import '../services/analytics_service.dart';
+import '../services/home_widget_sync_service.dart';
 import '../services/local_storage_service.dart';
 import '../services/notification_service.dart';
 import '../services/subscription_service.dart';
@@ -40,9 +42,11 @@ class FinanceRepository {
     required this._notifications,
     required this._analytics,
     required this._subscriptions,
+    HomeWidgetSyncService? homeWidgetSync,
     this._budgetEngine = const BudgetEngine(),
     this._streakEngine = const StreakEngine(),
-  });
+    this._shareParser = const ShareIntentParser(),
+  }) : _homeWidgetSync = homeWidgetSync ?? InMemoryHomeWidgetSyncService();
 
   static const String _kSettings = 'mindspend_settings_v1';
   static const String _kTransactions = 'mindspend_transactions_v1';
@@ -55,8 +59,10 @@ class FinanceRepository {
   final NotificationService _notifications;
   final AnalyticsService _analytics;
   final SubscriptionService _subscriptions;
+  final HomeWidgetSyncService _homeWidgetSync;
   final BudgetEngine _budgetEngine;
   final StreakEngine _streakEngine;
+  final ShareIntentParser _shareParser;
 
   BudgetSettings _settings = BudgetSettings.defaults();
   List<TransactionItem> _transactions = <TransactionItem>[];
@@ -93,6 +99,7 @@ class FinanceRepository {
     );
 
     _hasCompletedOnboarding = await _storage.readBool(_kOnboardingDone);
+    await syncHomeWidget();
     return currentSnapshot();
   }
 
@@ -159,6 +166,7 @@ class FinanceRepository {
       'trigger': effectiveItem.trigger.name,
       'splurge_pass': effectiveItem.isSplurgePassCovered,
     });
+    await syncHomeWidget(effectiveItem.timestamp);
 
     return currentSnapshot();
   }
@@ -183,8 +191,32 @@ class FinanceRepository {
       'cooldown_hours': item.cooldownHours,
       'shared_with_buddy': item.sharedWithBuddy,
     });
+    await syncHomeWidget(item.createdAt);
 
     return currentSnapshot();
+  }
+
+  /// Parses an incoming OS Share Sheet text/URL (Amazon, TikTok Shop, Safari)
+  /// and parks it straight into the Cooling-Off Vault.
+  Future<ImpulseItem> parkFromSharedText(
+    String rawText, {
+    required DateTime now,
+    int cooldownHours = 24,
+    bool sharedWithBuddy = true,
+  }) async {
+    final parsed = _shareParser.parseSharedText(rawText);
+    final item = ImpulseItem(
+      id: 'share_${now.millisecondsSinceEpoch}_${_impulses.length}',
+      title: parsed.title,
+      priceCents: parsed.priceCents,
+      createdAt: now,
+      cooldownHours: cooldownHours,
+      trigger: parsed.inferredTrigger,
+      sharedWithBuddy: sharedWithBuddy,
+      sourceUrl: parsed.sourceUrl,
+    );
+    await parkImpulse(item);
+    return item;
   }
 
   /// Resolves an active Vault item by [itemId] as either Skip & Save or
@@ -235,6 +267,7 @@ class FinanceRepository {
     _analytics.track('vault_item_resolved', <String, Object>{
       'outcome': skipAndSave ? 'skipped' : 'bought',
     });
+    await syncHomeWidget(now);
 
     return result;
   }
@@ -321,7 +354,40 @@ class FinanceRepository {
     _themeId = themeId;
     await _storage.writeString(_kTheme, themeId.name);
     _analytics.track('theme_changed', <String, Object>{'theme': themeId.name});
+    await syncHomeWidget();
     return _themeId;
+  }
+
+  Future<SubscriptionSnapshot> consumeGoldenTicket() async {
+    _subscription = await _subscriptions.consumeGoldenTicket();
+    _analytics.track('golden_ticket_shared', <String, Object>{
+      'wave': _subscription.waveNumber,
+      'remaining': _subscription.goldenTicketsRemaining,
+    });
+    return _subscription;
+  }
+
+  /// Pushes the latest Safe-to-Spend, Vault count, streak & Dream Goal state
+  /// to native iOS WidgetKit / Android AppWidget shared storage.
+  Future<void> syncHomeWidget([DateTime? now]) async {
+    final timestamp = now ?? DateTime.now();
+    final daily = evaluateToday(timestamp);
+    final activeVaultCount = _impulses
+        .where((ImpulseItem i) => i.isActive)
+        .length;
+    await _homeWidgetSync.sync(
+      HomeWidgetSnapshot(
+        safeToSpendCents: daily.remainingTodayCents,
+        spentTodayCents: daily.spentTodayCents,
+        currencySymbol: _settings.currencySymbol,
+        activeVaultCount: activeVaultCount,
+        streakDays: _habit.checkInStreakDays,
+        dreamGoalTitle: _settings.dreamGoal.title,
+        dreamGoalProgressPercent: (_settings.dreamGoal.progress * 100).round(),
+        themeId: _themeId.name,
+        updatedAt: timestamp,
+      ),
+    );
   }
 
   Future<void> completeOnboarding() async {
