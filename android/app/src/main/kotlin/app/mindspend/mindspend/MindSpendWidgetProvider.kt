@@ -19,7 +19,7 @@ class MindSpendWidgetProvider : HomeWidgetProvider() {
     ) {
         for (appWidgetId in appWidgetIds) {
             val views = RemoteViews(context.packageName, R.layout.mindspend_widget_layout).apply {
-                val safeToSpend = widgetData.getString("safe_to_spend_display", "$50.00")
+                val safeToSpend = widgetData.getString("safe_to_spend_display", "\$50.00")
                 val vaultCount = widgetData.getInt("active_vault_count", 0)
                 val streakDays = widgetData.getInt("streak_days", 0)
                 val goalTitle = widgetData.getString("dream_goal_title", "Kyoto Trip")

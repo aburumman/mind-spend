@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "app.mindspend.mindspend"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -16,6 +16,7 @@ android {
     }
 
     defaultConfig {
+        multiDexEnabled = true
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
         applicationId = "app.mindspend.mindspend"
         // You can update the following values to match your application needs.
