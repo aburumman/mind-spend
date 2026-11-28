@@ -170,13 +170,13 @@ abstract final class AppThemeEngine {
       surfaceCard: Color(0xFFFFFFFF),
       surfaceElevated: Color(0xFFF3EDE2),
       borderSubtle: Color(0xFFD6CEBE),
-      accent: Color(0xFFEA580C),
-      accentSoft: Color(0x1FEA580C),
+      accent: Color(0xFFA63600),
+      accentSoft: Color(0x14A63600),
       onAccent: Color(0xFFFFFFFF),
-      vaultAccent: Color(0xFF7C3AED),
-      vaultSoft: Color(0x1A7C3AED),
-      warningAccent: Color(0xFFD97706),
-      warningSoft: Color(0x1FD97706),
+      vaultAccent: Color(0xFF6D28D9),
+      vaultSoft: Color(0x1A6D28D9),
+      warningAccent: Color(0xFF92400E),
+      warningSoft: Color(0x1492400E),
       heroGradientStart: Color(0xFFF3EDE2),
       heroGradientEnd: Color(0xFFEDE5D8),
       textPrimary: Color(0xFF292524),
@@ -199,8 +199,8 @@ abstract final class AppThemeEngine {
       accent: Color(0xFF38BDF8),
       accentSoft: Color(0x2638BDF8),
       onAccent: Color(0xFF082F49),
-      vaultAccent: Color(0xFF818CF8),
-      vaultSoft: Color(0x26818CF8),
+      vaultAccent: Color(0xFFA5B4FC),
+      vaultSoft: Color(0x26A5B4FC),
       warningAccent: Color(0xFFFBBF24),
       warningSoft: Color(0x26FBBF24),
       heroGradientStart: Color(0x991E3A5F),
@@ -227,8 +227,8 @@ abstract final class AppThemeEngine {
       onAccent: Color(0xFF05050B),
       vaultAccent: Color(0xFFD946EF),
       vaultSoft: Color(0x26D946EF),
-      warningAccent: Color(0xFFF472B6),
-      warningSoft: Color(0x26F472B6),
+      warningAccent: Color(0xFFF9A8D4),
+      warningSoft: Color(0x26F9A8D4),
       heroGradientStart: Color(0xB3581C87),
       heroGradientEnd: Color(0xFF090814),
       textPrimary: Color(0xFFF8FAFC),
@@ -268,6 +268,7 @@ abstract final class AppThemeEngine {
     return ThemeData(
       useMaterial3: true,
       brightness: spec.brightness,
+      materialTapTargetSize: MaterialTapTargetSize.padded,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: p.canvas,
       cardTheme: CardThemeData(
@@ -286,6 +287,7 @@ abstract final class AppThemeEngine {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
+          minimumSize: const Size(48, 48),
           backgroundColor: p.accent,
           foregroundColor: p.onAccent,
           textStyle: const TextStyle(fontWeight: FontWeight.w800),
@@ -293,6 +295,56 @@ abstract final class AppThemeEngine {
             borderRadius: BorderRadius.circular(16),
           ),
         ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          foregroundColor: p.textPrimary,
+          side: BorderSide(color: p.borderSubtle),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          minimumSize: const Size(48, 48),
+          foregroundColor: p.accent,
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: p.surfaceCard,
+        selectedColor: p.accentSoft,
+        labelStyle: TextStyle(
+          color: p.textPrimary,
+          fontWeight: FontWeight.w700,
+        ),
+        secondaryLabelStyle: TextStyle(
+          color: p.accent,
+          fontWeight: FontWeight.w800,
+        ),
+        side: BorderSide(color: p.borderSubtle),
+        checkmarkColor: p.accent,
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: p.surfaceCard,
+        indicatorColor: p.accentSoft,
+        iconTheme: WidgetStateProperty.resolveWith<IconThemeData>((
+          Set<WidgetState> states,
+        ) {
+          final selected = states.contains(WidgetState.selected);
+          return IconThemeData(color: selected ? p.accent : p.textMuted);
+        }),
+        labelTextStyle: WidgetStateProperty.resolveWith<TextStyle>((
+          Set<WidgetState> states,
+        ) {
+          final selected = states.contains(WidgetState.selected);
+          return TextStyle(
+            fontSize: 12,
+            fontWeight: selected ? FontWeight.w800 : FontWeight.w600,
+            color: selected ? p.textPrimary : p.textMuted,
+          );
+        }),
       ),
       extensions: <ThemeExtension<dynamic>>[p],
     );

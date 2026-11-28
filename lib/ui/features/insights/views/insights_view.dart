@@ -43,12 +43,15 @@ class InsightsView extends StatelessWidget {
               color: p.accent,
             ),
           ),
-          Text(
-            'Your Mindful Pulse',
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w800,
-              color: p.textPrimary,
+          Semantics(
+            header: true,
+            child: Text(
+              'Your Mindful Pulse',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
+                color: p.textPrimary,
+              ),
             ),
           ),
           const SizedBox(height: 16),
@@ -160,6 +163,7 @@ class InsightsView extends StatelessWidget {
                     minHeight: 10,
                     backgroundColor: p.vaultSoft,
                     valueColor: AlwaysStoppedAnimation<Color>(p.accent),
+                    semanticsLabel: 'Monthly Needs versus Wants balance',
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -210,28 +214,30 @@ class InsightsView extends StatelessWidget {
                   )
                 else
                   for (final entry in triggers.take(4))
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: Row(
-                        children: <Widget>[
-                          Expanded(
-                            child: Text(
-                              entry.key.name,
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                                color: p.textPrimary,
+                    MergeSemantics(
+                      child: Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: Row(
+                          children: <Widget>[
+                            Expanded(
+                              child: Text(
+                                entry.key.displayLabel,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w700,
+                                  color: p.textPrimary,
+                                ),
                               ),
                             ),
-                          ),
-                          Text(
-                            _money(entry.value, symbol: sym),
-                            style: TextStyle(
-                              fontWeight: FontWeight.w800,
-                              color: p.vaultAccent,
+                            Text(
+                              _money(entry.value, symbol: sym),
+                              style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                color: p.vaultAccent,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
               ],

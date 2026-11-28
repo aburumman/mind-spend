@@ -40,12 +40,15 @@ class SettingsView extends StatelessWidget {
               color: p.accent,
             ),
           ),
-          Text(
-            'Personalize MindSpend',
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w800,
-              color: p.textPrimary,
+          Semantics(
+            header: true,
+            child: Text(
+              'Personalize MindSpend',
+              style: TextStyle(
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
+                color: p.textPrimary,
+              ),
             ),
           ),
           const SizedBox(height: 16),
@@ -120,42 +123,41 @@ class SettingsView extends StatelessWidget {
                     ),
                   ],
                 ),
-                Slider(
-                  value: dailyDollars.toDouble().clamp(15, 200),
-                  min: 15,
-                  max: 200,
-                  divisions: 37,
-                  activeColor: p.accent,
-                  onChanged: (double v) =>
-                      viewModel.updateDailyTargetCents(v.round() * 100),
+                Semantics(
+                  label: 'Daily Safe-to-Spend Target',
+                  child: Slider(
+                    value: dailyDollars.toDouble().clamp(15, 200),
+                    min: 15,
+                    max: 200,
+                    divisions: 37,
+                    label: '\$$dailyDollars/day',
+                    semanticFormatterCallback: (double v) =>
+                        '\$${v.round()} per day',
+                    activeColor: p.accent,
+                    onChanged: (double v) =>
+                        viewModel.updateDailyTargetCents(v.round() * 100),
+                  ),
                 ),
-                Row(
-                  children: <Widget>[
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            'Smart Weekend Buffer',
-                            style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w800,
-                              color: p.textPrimary,
-                            ),
-                          ),
-                          Text(
-                            '0.85x Mon–Thu → 1.20x Fri–Sun (exact weekly total)',
-                            style: TextStyle(fontSize: 11, color: p.textMuted),
-                          ),
-                        ],
+                Material(
+                  type: MaterialType.transparency,
+                  child: SwitchListTile.adaptive(
+                    key: const Key('settings_weekend_buffer_switch'),
+                    contentPadding: EdgeInsets.zero,
+                    title: Text(
+                      'Smart Weekend Buffer',
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w800,
+                        color: p.textPrimary,
                       ),
                     ),
-                    Switch.adaptive(
-                      key: const Key('settings_weekend_buffer_switch'),
-                      value: settings.weekendBufferEnabled,
-                      onChanged: viewModel.toggleWeekendBuffer,
+                    subtitle: Text(
+                      '0.85x Mon–Thu, 1.20x Fri–Sun (exact weekly total)',
+                      style: TextStyle(fontSize: 11, color: p.textMuted),
                     ),
-                  ],
+                    value: settings.weekendBufferEnabled,
+                    onChanged: viewModel.toggleWeekendBuffer,
+                  ),
                 ),
               ],
             ),

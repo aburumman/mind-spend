@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../data/services/subscription_service.dart';
@@ -187,23 +188,29 @@ class _OnboardingFlowViewState extends State<OnboardingFlowView> {
                   ),
                 ),
               ),
-              Text(
-                'Step ${_vm.step} of ${OnboardingViewModel.totalProgressSteps}',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w800,
-                  color: p.accent,
+              Semantics(
+                container: true,
+                liveRegion: true,
+                child: Text(
+                  'Step ${_vm.step} of ${OnboardingViewModel.totalProgressSteps}',
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w800,
+                    color: p.accent,
+                  ),
                 ),
               ),
             ],
           ),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(999),
-            child: LinearProgressIndicator(
-              value: progress,
-              minHeight: 5,
-              backgroundColor: p.borderSubtle,
-              valueColor: AlwaysStoppedAnimation<Color>(p.accent),
+          ExcludeSemantics(
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(999),
+              child: LinearProgressIndicator(
+                value: progress,
+                minHeight: 5,
+                backgroundColor: p.borderSubtle,
+                valueColor: AlwaysStoppedAnimation<Color>(p.accent),
+              ),
             ),
           ),
         ],
@@ -459,13 +466,20 @@ class _OnboardingFlowViewState extends State<OnboardingFlowView> {
                   ),
                 ],
               ),
-              Slider(
-                value: _vm.weeklyImpulseDollars.toDouble(),
-                min: 15,
-                max: 150,
-                divisions: 27,
-                activeColor: p.accent,
-                onChanged: (double v) => _vm.setWeeklyImpulseDollars(v.round()),
+              Semantics(
+                label: 'Average impulse spend per week',
+                child: Slider(
+                  value: _vm.weeklyImpulseDollars.toDouble(),
+                  min: 15,
+                  max: 150,
+                  divisions: 27,
+                  label: '\$${_vm.weeklyImpulseDollars}/wk',
+                  semanticFormatterCallback: (double v) =>
+                      '\$${v.round()} per week',
+                  activeColor: p.accent,
+                  onChanged: (double v) =>
+                      _vm.setWeeklyImpulseDollars(v.round()),
+                ),
               ),
             ],
           ),
@@ -1108,13 +1122,16 @@ class _StepHeading extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 6),
-        Text(
-          title,
-          style: TextStyle(
-            fontSize: 22,
-            height: 1.2,
-            fontWeight: FontWeight.w800,
-            color: palette.textPrimary,
+        Semantics(
+          header: true,
+          child: Text(
+            title,
+            style: TextStyle(
+              fontSize: 22,
+              height: 1.2,
+              fontWeight: FontWeight.w800,
+              color: palette.textPrimary,
+            ),
           ),
         ),
         if (subtitle != null) ...<Widget>[
@@ -1144,37 +1161,41 @@ class _InfoRowCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: palette.surfaceCard,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: palette.borderSubtle),
-      ),
-      child: Row(
-        children: <Widget>[
-          Text(emoji, style: const TextStyle(fontSize: 20)),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  title,
-                  style: TextStyle(
-                    fontWeight: FontWeight.w800,
-                    fontSize: 13,
-                    color: palette.textPrimary,
-                  ),
-                ),
-                Text(
-                  subtitle,
-                  style: TextStyle(fontSize: 12, color: palette.textMuted),
-                ),
-              ],
+    return MergeSemantics(
+      child: Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: palette.surfaceCard,
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: palette.borderSubtle),
+        ),
+        child: Row(
+          children: <Widget>[
+            ExcludeSemantics(
+              child: Text(emoji, style: const TextStyle(fontSize: 20)),
             ),
-          ),
-        ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 13,
+                      color: palette.textPrimary,
+                    ),
+                  ),
+                  Text(
+                    subtitle,
+                    style: TextStyle(fontSize: 12, color: palette.textMuted),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -1195,20 +1216,46 @@ class _SelectableCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
+    return Semantics(
+      button: true,
+      selected: selected,
+      inMutuallyExclusiveGroup: true,
+      child: MergeSemantics(
+        child: Material(
           color: selected ? palette.accentSoft : palette.surfaceCard,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: selected ? palette.accent : palette.borderSubtle,
-            width: selected ? 1.8 : 1.0,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: BorderSide(
+              color: selected ? palette.accent : palette.borderSubtle,
+              width: selected ? 1.8 : 1.0,
+            ),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Padding(
+                padding: const EdgeInsets.all(14),
+                child: Row(
+                  children: <Widget>[
+                    Expanded(child: child),
+                    const SizedBox(width: 8),
+                    ExcludeSemantics(
+                      child: Icon(
+                        selected
+                            ? Icons.check_circle
+                            : Icons.radio_button_unchecked,
+                        size: 20,
+                        color: selected ? palette.accent : palette.textMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
-        child: child,
       ),
     );
   }
@@ -1229,29 +1276,33 @@ class _TimelinePoint extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Text(emoji, style: const TextStyle(fontSize: 16)),
-        const SizedBox(width: 10),
-        Expanded(
-          child: RichText(
-            text: TextSpan(
-              style: TextStyle(fontSize: 13, color: palette.textMuted),
-              children: <InlineSpan>[
-                TextSpan(
-                  text: '$title ',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w800,
-                    color: palette.textPrimary,
+    return MergeSemantics(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          ExcludeSemantics(
+            child: Text(emoji, style: const TextStyle(fontSize: 16)),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                style: TextStyle(fontSize: 13, color: palette.textMuted),
+                children: <InlineSpan>[
+                  TextSpan(
+                    text: '$title ',
+                    style: TextStyle(
+                      fontWeight: FontWeight.w800,
+                      color: palette.textPrimary,
+                    ),
                   ),
-                ),
-                TextSpan(text: detail),
-              ],
+                  TextSpan(text: detail),
+                ],
+              ),
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
@@ -1297,61 +1348,92 @@ class _CommitmentPledgeButtonState extends State<_CommitmentPledgeButton>
   @override
   Widget build(BuildContext context) {
     final p = widget.palette;
-    return GestureDetector(
-      onLongPressStart: (_) => _controller.forward(),
-      onLongPressEnd: (_) {
-        if (!_controller.isCompleted) _controller.reverse();
-      },
-      child: AnimatedBuilder(
-        animation: _controller,
-        builder: (BuildContext context, _) {
-          return SizedBox(
-            width: 132,
-            height: 132,
-            child: Stack(
-              alignment: Alignment.center,
-              children: <Widget>[
-                SizedBox(
-                  width: 132,
-                  height: 132,
-                  child: CircularProgressIndicator(
-                    value: _controller.value,
-                    strokeWidth: 5,
-                    backgroundColor: p.borderSubtle,
-                    valueColor: AlwaysStoppedAnimation<Color>(p.accent),
-                  ),
-                ),
-                Container(
-                  width: 112,
-                  height: 112,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: p.accentSoft,
-                    border: Border.all(color: p.accent.withValues(alpha: 0.45)),
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      Text(
-                        _controller.isCompleted ? '✅' : '👆',
-                        style: const TextStyle(fontSize: 28),
+    return Semantics(
+      button: true,
+      label: 'Sign MindSpend commitment pledge',
+      hint: 'Press and hold, or tap to sign',
+      onTap: widget.onSigned,
+      onLongPress: widget.onSigned,
+      excludeSemantics: true,
+      child: FocusableActionDetector(
+        shortcuts: const <ShortcutActivator, Intent>{
+          SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
+          SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
+        },
+        actions: <Type, Action<Intent>>{
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              widget.onSigned();
+              return null;
+            },
+          ),
+        },
+        child: GestureDetector(
+          onTap: widget.onSigned,
+          onLongPressStart: (_) => _controller.forward(),
+          onLongPressEnd: (_) {
+            if (!_controller.isCompleted) _controller.reverse();
+          },
+          child: AnimatedBuilder(
+            animation: _controller,
+            builder: (BuildContext context, _) {
+              return SizedBox(
+                width: 132,
+                height: 132,
+                child: Stack(
+                  alignment: Alignment.center,
+                  children: <Widget>[
+                    SizedBox(
+                      width: 132,
+                      height: 132,
+                      child: CircularProgressIndicator(
+                        value: _controller.value,
+                        strokeWidth: 5,
+                        backgroundColor: p.borderSubtle,
+                        valueColor: AlwaysStoppedAnimation<Color>(p.accent),
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        _controller.isAnimating ? 'HOLDING...' : 'PRESS & HOLD',
-                        style: TextStyle(
-                          fontSize: 10,
-                          fontWeight: FontWeight.w800,
-                          color: p.accent,
+                    ),
+                    Container(
+                      width: 112,
+                      height: 112,
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: p.accentSoft,
+                        border: Border.all(
+                          color: p.accent.withValues(alpha: 0.45),
                         ),
                       ),
-                    ],
-                  ),
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: <Widget>[
+                            Text(
+                              _controller.isCompleted ? '✅' : '👆',
+                              style: const TextStyle(fontSize: 28),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              _controller.isAnimating
+                                  ? 'HOLDING...'
+                                  : 'PRESS & HOLD',
+                              style: TextStyle(
+                                fontSize: 10,
+                                fontWeight: FontWeight.w800,
+                                color: p.accent,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          );
-        },
+              );
+            },
+          ),
+        ),
       ),
     );
   }

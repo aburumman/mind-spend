@@ -3,14 +3,19 @@ enum SpendIntent { need, want }
 
 /// Emotional or situational context behind a purchase or temptation.
 enum EmotionalTrigger {
-  none,
-  boredom,
-  stress,
-  social,
-  lateNightScroll,
-  saleFomo,
-  convenience,
-  celebration,
+  none('No trigger'),
+  boredom('Boredom'),
+  stress('Stress'),
+  social('Social'),
+  lateNightScroll('Late-Night Scroll'),
+  saleFomo('Sale FOMO'),
+  convenience('Convenience'),
+  celebration('Celebration');
+
+  const EmotionalTrigger(this.displayLabel);
+
+  /// Human-readable label safe for UI display and screen readers.
+  final String displayLabel;
 }
 
 /// How the transaction was captured (tracks zero-friction capture adoption).

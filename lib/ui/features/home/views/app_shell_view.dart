@@ -72,12 +72,18 @@ class _AppShellViewState extends State<AppShellView> {
               NavigationDestination(
                 icon: Badge(
                   isLabelVisible: activeVaultCount > 0,
-                  label: Text('$activeVaultCount'),
+                  label: Text(
+                    '$activeVaultCount',
+                    semanticsLabel: '$activeVaultCount active vault items',
+                  ),
                   child: const Icon(Icons.hourglass_bottom_outlined),
                 ),
                 selectedIcon: Badge(
                   isLabelVisible: activeVaultCount > 0,
-                  label: Text('$activeVaultCount'),
+                  label: Text(
+                    '$activeVaultCount',
+                    semanticsLabel: '$activeVaultCount active vault items',
+                  ),
                   child: const Icon(Icons.hourglass_bottom),
                 ),
                 label: 'Vault',

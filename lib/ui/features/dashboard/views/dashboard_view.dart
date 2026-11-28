@@ -87,12 +87,15 @@ class DashboardView extends StatelessWidget {
                         color: p.accent,
                       ),
                     ),
-                    Text(
-                      'Today\'s Guardrail',
-                      style: TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800,
-                        color: p.textPrimary,
+                    Semantics(
+                      header: true,
+                      child: Text(
+                        'Today\'s Guardrail',
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w800,
+                          color: p.textPrimary,
+                        ),
                       ),
                     ),
                   ],
@@ -100,12 +103,16 @@ class DashboardView extends StatelessWidget {
               ),
               _StatusPill(
                 label: '🔥 ${habit.checkInStreakDays}d',
+                semanticsLabel:
+                    '${habit.checkInStreakDays}-day check-in streak',
                 bg: p.warningSoft,
                 fg: p.warningAccent,
               ),
               const SizedBox(width: 6),
               _StatusPill(
                 label: '🎟️ ${viewModel.remainingSplurgePasses}',
+                semanticsLabel:
+                    '${viewModel.remainingSplurgePasses} splurge passes remaining',
                 bg: p.vaultSoft,
                 fg: p.vaultAccent,
               ),
@@ -202,6 +209,7 @@ class DashboardView extends StatelessWidget {
                     valueColor: AlwaysStoppedAnimation<Color>(
                       daily.isOverBudgetToday ? p.warningAccent : p.accent,
                     ),
+                    semanticsLabel: 'Daily Safe-to-Spend usage',
                   ),
                 ),
                 const SizedBox(height: 8),
@@ -221,20 +229,24 @@ class DashboardView extends StatelessWidget {
                 ),
                 if (daily.isOverBudgetToday) ...<Widget>[
                   const SizedBox(height: 10),
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: p.warningSoft,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Text(
-                      'No stress — Auto-Smoothing gently trims just '
-                      '${_money(daily.tomorrowSmoothingImpactCents.abs(), symbol: sym)}/day '
-                      'starting tomorrow.',
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w700,
-                        color: p.warningAccent,
+                  Semantics(
+                    container: true,
+                    liveRegion: true,
+                    child: Container(
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: p.warningSoft,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        'No stress — Auto-Smoothing gently trims just '
+                        '${_money(daily.tomorrowSmoothingImpactCents.abs(), symbol: sym)}/day '
+                        'starting tomorrow.',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w700,
+                          color: p.warningAccent,
+                        ),
                       ),
                     ),
                   ),
@@ -389,20 +401,36 @@ class DashboardView extends StatelessWidget {
                       minHeight: 6,
                       backgroundColor: p.borderSubtle,
                       valueColor: AlwaysStoppedAnimation<Color>(p.accent),
+                      semanticsLabel: '3-Day Rescue Quest progress',
                     ),
                   ),
                   const SizedBox(height: 8),
-                  Text(
-                    '${habit.questVaultParked ? '✅' : '⬜'} 1. Park 1 real temptation in Vault',
-                    style: TextStyle(fontSize: 12, color: p.textPrimary),
+                  Semantics(
+                    label:
+                        '${habit.questVaultParked ? "Completed" : "Not completed"}: 1. Park 1 real temptation in Vault',
+                    excludeSemantics: true,
+                    child: Text(
+                      '${habit.questVaultParked ? '✅' : '⬜'} 1. Park 1 real temptation in Vault',
+                      style: TextStyle(fontSize: 12, color: p.textPrimary),
+                    ),
                   ),
-                  Text(
-                    '${habit.questCheckInDone ? '✅' : '⬜'} 2. Complete 1 Evening Wind-Down',
-                    style: TextStyle(fontSize: 12, color: p.textPrimary),
+                  Semantics(
+                    label:
+                        '${habit.questCheckInDone ? "Completed" : "Not completed"}: 2. Complete 1 Evening Wind-Down',
+                    excludeSemantics: true,
+                    child: Text(
+                      '${habit.questCheckInDone ? '✅' : '⬜'} 2. Complete 1 Evening Wind-Down',
+                      style: TextStyle(fontSize: 12, color: p.textPrimary),
+                    ),
                   ),
-                  Text(
-                    '${habit.questWidgetOrBuddyDone ? '✅' : '⬜'} 3. Get 1 Vault Buddy vote',
-                    style: TextStyle(fontSize: 12, color: p.textPrimary),
+                  Semantics(
+                    label:
+                        '${habit.questWidgetOrBuddyDone ? "Completed" : "Not completed"}: 3. Get 1 Vault Buddy vote',
+                    excludeSemantics: true,
+                    child: Text(
+                      '${habit.questWidgetOrBuddyDone ? '✅' : '⬜'} 3. Get 1 Vault Buddy vote',
+                      style: TextStyle(fontSize: 12, color: p.textPrimary),
+                    ),
                   ),
                 ],
               ),
@@ -453,6 +481,7 @@ class DashboardView extends StatelessWidget {
                     minHeight: 8,
                     backgroundColor: p.borderSubtle,
                     valueColor: AlwaysStoppedAnimation<Color>(p.accent),
+                    semanticsLabel: '${goal.title} savings goal progress',
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -478,56 +507,62 @@ class DashboardView extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             for (final tx in viewModel.recentTransactions.take(5))
-              Container(
-                margin: const EdgeInsets.only(bottom: 8),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 11,
-                ),
-                decoration: BoxDecoration(
-                  color: p.surfaceCard,
-                  borderRadius: BorderRadius.circular(14),
-                  border: Border.all(color: p.borderSubtle),
-                ),
-                child: Row(
-                  children: <Widget>[
-                    Text(
-                      tx.intent == SpendIntent.need ? '🥖' : '⭐',
-                      style: const TextStyle(fontSize: 16),
-                    ),
-                    const SizedBox(width: 10),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: <Widget>[
-                          Text(
-                            tx.title,
-                            style: TextStyle(
-                              fontWeight: FontWeight.w700,
-                              fontSize: 13,
-                              color: p.textPrimary,
-                            ),
-                          ),
-                          if (tx.isSplurgePassCovered)
+              MergeSemantics(
+                child: Container(
+                  margin: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 11,
+                  ),
+                  decoration: BoxDecoration(
+                    color: p.surfaceCard,
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: p.borderSubtle),
+                  ),
+                  child: Row(
+                    children: <Widget>[
+                      Semantics(
+                        label: tx.intent == SpendIntent.need ? 'Need' : 'Want',
+                        excludeSemantics: true,
+                        child: Text(
+                          tx.intent == SpendIntent.need ? '🥖' : '⭐',
+                          style: const TextStyle(fontSize: 16),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
                             Text(
-                              '🎟️ Splurge Pass Covered',
+                              tx.title,
                               style: TextStyle(
-                                fontSize: 11,
-                                color: p.vaultAccent,
                                 fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                                color: p.textPrimary,
                               ),
                             ),
-                        ],
+                            if (tx.isSplurgePassCovered)
+                              Text(
+                                '🎟️ Splurge Pass Covered',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  color: p.vaultAccent,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                          ],
+                        ),
                       ),
-                    ),
-                    Text(
-                      '-${_money(tx.amountCents, symbol: sym)}',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        color: p.textPrimary,
+                      Text(
+                        '-${_money(tx.amountCents, symbol: sym)}',
+                        style: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: p.textPrimary,
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
           ],
@@ -536,38 +571,41 @@ class DashboardView extends StatelessWidget {
     );
   }
 
-  static String _triggerLabel(EmotionalTrigger t) {
-    return switch (t) {
-      EmotionalTrigger.none => 'No trigger',
-      EmotionalTrigger.boredom => 'Boredom',
-      EmotionalTrigger.stress => 'Stress',
-      EmotionalTrigger.social => 'Social',
-      EmotionalTrigger.lateNightScroll => 'Late-Night',
-      EmotionalTrigger.saleFomo => 'Sale FOMO',
-      EmotionalTrigger.convenience => 'Convenience',
-      EmotionalTrigger.celebration => 'Celebration',
-    };
-  }
+  static String _triggerLabel(EmotionalTrigger t) => t.displayLabel;
 }
 
 class _StatusPill extends StatelessWidget {
-  const _StatusPill({required this.label, required this.bg, required this.fg});
+  const _StatusPill({
+    required this.label,
+    required this.bg,
+    required this.fg,
+    this.semanticsLabel,
+  });
 
   final String label;
   final Color bg;
   final Color fg;
+  final String? semanticsLabel;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: bg,
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Text(
-        label,
-        style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: fg),
+    return Semantics(
+      label: semanticsLabel,
+      excludeSemantics: semanticsLabel != null,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+        decoration: BoxDecoration(
+          color: bg,
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontSize: 12,
+            fontWeight: FontWeight.w800,
+            color: fg,
+          ),
+        ),
       ),
     );
   }
@@ -697,32 +735,25 @@ class _CustomLogSheetState extends State<_CustomLogSheet> {
             ),
             if (widget.remainingSplurgePasses > 0) ...<Widget>[
               const SizedBox(height: 10),
-              Row(
-                children: <Widget>[
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: <Widget>[
-                        Text(
-                          'Use Splurge Pass (${widget.remainingSplurgePasses} left)',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w700,
-                            color: p.textPrimary,
-                          ),
-                        ),
-                        Text(
-                          'Guilt-free spend — exempt from Safe-to-Spend',
-                          style: TextStyle(fontSize: 11, color: p.textMuted),
-                        ),
-                      ],
+              Material(
+                type: MaterialType.transparency,
+                child: SwitchListTile.adaptive(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    'Use Splurge Pass (${widget.remainingSplurgePasses} left)',
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                      color: p.textPrimary,
                     ),
                   ),
-                  Switch.adaptive(
-                    value: _useSplurge,
-                    onChanged: (bool v) => setState(() => _useSplurge = v),
+                  subtitle: Text(
+                    'Guilt-free spend — exempt from Safe-to-Spend',
+                    style: TextStyle(fontSize: 11, color: p.textMuted),
                   ),
-                ],
+                  value: _useSplurge,
+                  onChanged: (bool v) => setState(() => _useSplurge = v),
+                ),
               ),
             ],
             const SizedBox(height: 14),

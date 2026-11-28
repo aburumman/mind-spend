@@ -247,6 +247,9 @@ class _ActiveVaultCard extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       timerLabel,
+                      semanticsLabel: remaining == Duration.zero
+                          ? 'Cooldown complete'
+                          : '${remaining.inHours} hours ${remaining.inMinutes % 60} minutes cooling off',
                       style: TextStyle(
                         fontSize: 12,
                         color: palette.vaultAccent,
@@ -314,17 +317,23 @@ class _ActiveVaultCard extends StatelessWidget {
           Row(
             children: <Widget>[
               Expanded(
-                child: FilledButton(
-                  key: Key('vault_skip_${item.id}'),
-                  onPressed: onSkipAndSave,
-                  child: const Text('🎉 Skip & Save'),
+                child: Semantics(
+                  label: 'Skip and save ${item.title}',
+                  child: FilledButton(
+                    key: Key('vault_skip_${item.id}'),
+                    onPressed: onSkipAndSave,
+                    child: const Text('🎉 Skip & Save'),
+                  ),
                 ),
               ),
               const SizedBox(width: 8),
-              OutlinedButton(
-                key: Key('vault_buy_${item.id}'),
-                onPressed: onBuyMindfully,
-                child: const Text('Buy Mindfully'),
+              Semantics(
+                label: 'Buy ${item.title} mindfully',
+                child: OutlinedButton(
+                  key: Key('vault_buy_${item.id}'),
+                  onPressed: onBuyMindfully,
+                  child: const Text('Buy Mindfully'),
+                ),
               ),
             ],
           ),
@@ -440,39 +449,32 @@ class _ParkTemptationSheetState extends State<_ParkTemptationSheet> {
                     EmotionalTrigger.stress,
                   ].map((EmotionalTrigger t) {
                     return ChoiceChip(
-                      label: Text(t.name),
+                      label: Text(t.displayLabel),
                       selected: _trigger == t,
                       onSelected: (_) => setState(() => _trigger = t),
                     );
                   }).toList(),
             ),
             const SizedBox(height: 10),
-            Row(
-              children: <Widget>[
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Text(
-                        'Ask Vault Buddy to Vote',
-                        style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: p.textPrimary,
-                        ),
-                      ),
-                      Text(
-                        'Buddy sees only this item — never your balances',
-                        style: TextStyle(fontSize: 11, color: p.textMuted),
-                      ),
-                    ],
+            Material(
+              type: MaterialType.transparency,
+              child: SwitchListTile.adaptive(
+                contentPadding: EdgeInsets.zero,
+                title: Text(
+                  'Ask Vault Buddy to Vote',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                    color: p.textPrimary,
                   ),
                 ),
-                Switch.adaptive(
-                  value: _shareWithBuddy,
-                  onChanged: (bool v) => setState(() => _shareWithBuddy = v),
+                subtitle: Text(
+                  'Buddy sees only this item — never your balances',
+                  style: TextStyle(fontSize: 11, color: p.textMuted),
                 ),
-              ],
+                value: _shareWithBuddy,
+                onChanged: (bool v) => setState(() => _shareWithBuddy = v),
+              ),
             ),
             const SizedBox(height: 12),
             FilledButton(
