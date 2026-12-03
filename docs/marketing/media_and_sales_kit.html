@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindSpend — Marketing Media, Guides & Sales Kit</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-elevated: #1e293b;
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --violet: #a78bfa;
+      --violet-soft: rgba(139, 92, 246, 0.16);
+      --gold: #f59e0b;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --radius: 20px;
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(900px 520px at 12% -10%, rgba(16, 185, 129, 0.16), transparent 60%),
+        radial-gradient(800px 500px at 90% 4%, rgba(139, 92, 246, 0.14), transparent 58%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { color: var(--emerald); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-inline-size: var(--max-w);
+      margin-inline: auto;
+      padding-inline: clamp(16px, 4vw, 32px);
+    }
+
+    /* Sticky Top Nav */
+    header.site-nav {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 30;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 17, 32, 0.84);
+      border-block-end: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-block: 14px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.08rem;
+      color: var(--text);
+    }
+    .brand-dot {
+      inline-size: 28px;
+      block-size: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--emerald), #6366f1);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: #04130d;
+    }
+    nav.nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    nav.nav-links a { color: var(--muted); }
+    nav.nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      padding-block: clamp(36px, 6vw, 68px) 32px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.4vw, 3.2rem);
+      line-height: 1.1;
+      margin: 14px 0 12px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.06rem;
+      margin: 0 0 22px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-block-size: 44px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--emerald);
+      color: #032016;
+    }
+    .btn-primary:hover { text-decoration: none; filter: brightness(1.06); }
+    .btn-ghost {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { text-decoration: none; border-color: var(--emerald); }
+
+    .hero-media {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      background: var(--surface);
+    }
+    .hero-media img {
+      display: block;
+      inline-size: 100%;
+      block-size: auto;
+    }
+
+    /* Section Headings */
+    section.block {
+      padding-block: 44px;
+      border-block-start: 1px solid var(--border);
+    }
+    .section-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin: 0 0 6px;
+    }
+    h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      margin: 0 0 10px;
+      letter-spacing: -0.015em;
+    }
+    .section-sub {
+      color: var(--muted);
+      max-inline-size: 68ch;
+      margin: 0 0 26px;
+    }
+
+    /* Media Gallery */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .media-thumb {
+      padding: 0;
+      border: 0;
+      background: #020617;
+      cursor: zoom-in;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      display: block;
+      inline-size: 100%;
+    }
+    .media-thumb.square { aspect-ratio: 4 / 3; }
+    .media-thumb img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      transition: transform 0.25s ease;
+    }
+    .media-thumb:hover img { transform: scale(1.03); }
+    .media-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      color: #ddd6fe;
+    }
+    .chip.gold { background: var(--gold-soft); color: #fde68a; }
+    .chip.green { background: var(--emerald-soft); color: #a7f3d0; }
+    .media-body h3 { margin: 4px 0 0; font-size: 1.05rem; }
+    .media-body p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    .media-footer {
+      margin-block-start: auto;
+      padding-block-start: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Comparison & ROI */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    table.compare {
+      inline-size: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    table.compare th, table.compare td {
+      padding: 12px 10px;
+      border-block-end: 1px solid var(--border);
+      text-align: start;
+      vertical-align: top;
+    }
+    table.compare th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    table.compare td.win { color: #a7f3d0; font-weight: 600; }
+
+    .roi-output {
+      margin-block: 16px;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+    .roi-big {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 900;
+      color: #6ee7b7;
+      line-height: 1.15;
+    }
+    input[type="range"] {
+      inline-size: 100%;
+      accent-color: var(--emerald);
+      margin-block: 8px;
+    }
+
+    /* How-To Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 32px;
+      block-size: 32px;
+      border-radius: 10px;
+      background: var(--violet-soft);
+      color: var(--violet);
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-block-end: 10px;
+    }
+    .step-card h3 { margin: 0 0 6px; font-size: 1.02rem; }
+    .step-card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+
+    /* Accessible Tabs (modern-web-guidance compliant) */
+    .tablist {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-block-end: 1px solid var(--border);
+      margin-block-end: 18px;
+    }
+    .tablist [role="tab"] {
+      position: relative;
+      background: transparent;
+      color: var(--muted);
+      border: 0;
+      padding: 12px 16px;
+      min-block-size: 44px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tablist [role="tab"]:hover { color: var(--text); }
+    .tablist [role="tab"][aria-selected="true"] {
+      color: var(--text);
+    }
+    /* Shape indicator (underline border) — never relies on color alone (WCAG 1.4.1) */
+    .tablist [role="tab"][aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset-inline: 10px;
+      inset-block-end: 0;
+      border-block-end: 3px solid var(--emerald);
+    }
+
+    .copy-block {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+    .copy-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-block-end: 12px;
+    }
+    .copy-header h3 { margin: 0; font-size: 1rem; }
+    .copy-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .copy-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-inline-size: 44px;
+      min-block-size: 40px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .copy-button:hover { border-color: var(--emerald); }
+    .copy-button[data-copied] { border-color: var(--emerald); color: #6ee7b7; }
+    .copy-button[data-failed] { border-color: var(--gold); color: #fde68a; }
+    .tip {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #6ee7b7;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+    .copy-button[data-copied] + .tip,
+    .copy-button[data-failed] + .tip {
+      opacity: 1;
+    }
+    pre.copy-text {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      background: #070c18;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      max-block-size: 380px;
+      overflow: auto;
+    }
+
+    /* Native Lightbox Dialog */
+    dialog#lightbox {
+      max-inline-size: min(94vw, 1080px);
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #020617;
+      color: var(--text);
+    }
+    dialog#lightbox::backdrop {
+      background: rgba(2, 6, 23, 0.84);
+      backdrop-filter: blur(6px);
+    }
+    dialog#lightbox img {
+      display: block;
+      max-inline-size: 100%;
+      max-block-size: 78vh;
+      margin-inline: auto;
+      border-radius: 12px;
+    }
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-block-start: 12px;
+    }
+
+    footer {
+      border-block-start: 1px solid var(--border);
+      padding-block: 28px 44px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true">M</span>
+        <span>MindSpend Press, Media &amp; Sales Kit</span>
+      </a>
+      <nav class="nav-links" aria-label="Kit sections">
+        <a href="#media">Visual Media</a>
+        <a href="#benefits">Benefits &amp; ROI</a>
+        <a href="#howto">How-To Guide</a>
+        <a href="#copy-hub">Launch Copy</a>
+        <a href="LAUNCH_AND_SALES_PLAYBOOK.md">Full Playbook (.md)</a>
+        <a href="USER_GUIDES_AND_HOW_TO.md">User Guides (.md)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Launch-Ready Kit • Wave 1 Genesis Founders</span>
+        <h1>Introduce MindSpend &amp; Convert Curious Scrollers in 90 Seconds.</h1>
+        <p class="lead">
+          Everything you need to introduce <strong>MindSpend</strong> to users, press, and creators:
+          4 bespoke promotional graphics, benefit &amp; ROI sales narratives, step-by-step user guides,
+          and 1-click copy templates for Product Hunt, Reddit, X, LinkedIn, TikTok, and App Stores.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#media">Browse &amp; Download Media</a>
+          <a class="btn btn-ghost" href="#copy-hub">Copy Launch Posts</a>
+          <a class="btn btn-ghost" href="../../landing/index.html">Open Wave 1 Landing Page</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="media/hero_launch_banner.jpg" alt="MindSpend hero launch banner: Stop Impulse Spending in 24 Hours. No bank logins. No spreadsheets. No shame." fetchpriority="high" />
+      </div>
+    </section>
+
+    <!-- Visual Media Assets -->
+    <section id="media" class="block">
+      <p class="section-tag">Visual Marketing Media</p>
+      <h2>Ready-to-Publish Promotional Graphics</h2>
+      <p class="section-sub">
+        Click any visual to inspect full-size in the lightbox or download directly for Product Hunt,
+        App Store / Google Play listings, Instagram, TikTok, X, and creator outreach.
+      </p>
+
+      <div class="media-grid">
+        <article class="media-card">
+          <button type="button" class="media-thumb" data-lightbox="media/hero_launch_banner.jpg" data-caption="Hero Launch Banner (16:9) — Product Hunt, X, LinkedIn & Landing Header">
+            <img src="media/hero_launch_banner.jpg" alt="MindSpend 16:9 hero launch banner with smartphone Safe-to-Spend preview" loading="lazy" />
+          </button>
+          <div class="media-body">
+            <div class="chip-row">
+              <span class="chip green">16:9 Widescreen</span>
+              <span class="chip">Product Hunt / X / Web</span>
+            </div>
+            <h3>Hero Launch Banner</h3>
+            <p>Core hook ("Stop Impulse Spending in 24 Hours") + live Safe-to-Spend, 24h Vault, and Kyoto Trip preview.</p>
+            <div class="media-footer">
+              <a class="btn btn-primary" href="media/hero_launch_banner.jpg" download>Download JPG</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <button type="button" class="media-thumb square" data-lightbox="media/social_vault_transformation.jpg" data-caption="24-Hour Vault Transformation Infographic (1:1) — Instagram, LinkedIn & Reddit">
+            <img src="media/social_vault_transformation.jpg" alt="3-step infographic showing 11:14 PM temptation moving through 24h Vault to fund Kyoto Trip" loading="lazy" />
+          </button>
+          <div class="media-body">
+            <div class="chip-row">
+              <span class="chip green">1:1 Square</span>
+              <span class="chip">Instagram / LinkedIn / Reddit</span>
+            </div>
+            <h3>24h Vault Transformation Card</h3>
+            <p>Warm Oatmeal editorial infographic turning a $120 late-night impulse into +$120 toward a Dream Goal.</p>
+            <div class="media-footer">
+              <a class="btn btn-primary" href="media/social_vault_transformation.jpg" download>Download JPG</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <button type="button" class="media-thumb" data-lightbox="media/founding_wave1_promo.jpg" data-caption="Wave 1 Genesis Founders Sales Card (16:9) — 60 Days Free, $2/mo Locked Forever">
+            <img src="media/founding_wave1_promo.jpg" alt="Founding Wave 1 pass showing 60 Days Free and $2/mo locked forever for the first 100 users" loading="lazy" />
+          </button>
+          <div class="media-body">
+            <div class="chip-row">
+              <span class="chip gold">Sales &amp; Conversion</span>
+              <span class="chip">Email / Paywall / Creator DM</span>
+            </div>
+            <h3>Wave 1 Genesis Founders Offer Card</h3>
+            <p>High-converting scarcity visual highlighting 60 Days Free → $2/mo locked forever + 3 Golden Tickets.</p>
+            <div class="media-footer">
+              <a class="btn btn-primary" href="media/founding_wave1_promo.jpg" download>Download JPG</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="media-card">
+          <button type="button" class="media-thumb" data-lightbox="media/store_feature_showcase.jpg" data-caption="App Store & Google Play 4-Theme Feature Showcase (16:9)">
+            <img src="media/store_feature_showcase.jpg" alt="Four overlapping phones displaying MindSpend's 4 themes: Emerald Mint, Warm Oatmeal, Nordic Frost, Neon Cyber" loading="lazy" />
+          </button>
+          <div class="media-body">
+            <div class="chip-row">
+              <span class="chip green">Store Feature Graphic</span>
+              <span class="chip">Google Play / App Store</span>
+            </div>
+            <h3>4-Theme Product Feature Showcase</h3>
+            <p>Highlights Emerald Mint, Warm Oatmeal, Nordic Frost, and Neon Cyber across Safe-to-Spend, Vault, Receipt, and Vampire Radar.</p>
+            <div class="media-footer">
+              <a class="btn btn-primary" href="media/store_feature_showcase.jpg" download>Download JPG</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Benefits & Sales Comparison + ROI Calculator -->
+    <section id="benefits" class="block">
+      <p class="section-tag">Benefits &amp; Sales Positioning</p>
+      <h2>Why People Switch From Traditional Budget Apps</h2>
+      <p class="section-sub">
+        Lead every pitch with behavioral relief and instant ROI—not accounting jargon.
+      </p>
+
+      <div class="split-grid">
+        <div class="card">
+          <table class="compare">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th>Old Budget Apps</th>
+                <th>MindSpend</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Setup &amp; Privacy</strong></td>
+                <td>Bank logins + 20 categories</td>
+                <td class="win">&lt; 90s Guest Mode • 100% On-Device</td>
+              </tr>
+              <tr>
+                <td><strong>Impulse Timing</strong></td>
+                <td>Guilt report next month</td>
+                <td class="win">24h/48h/72h Vault before checkout</td>
+              </tr>
+              <tr>
+                <td><strong>Weekends</strong></td>
+                <td>Flat daily cap = Friday guilt</td>
+                <td class="win">Smart Weekend Buffer (0.85x / 1.20x)</td>
+              </tr>
+              <tr>
+                <td><strong>Bad Days</strong></td>
+                <td>Angry red deficit &amp; broken streak</td>
+                <td class="win">Auto-Smoothing + Splurge Passes + Fresh Slate</td>
+              </tr>
+              <tr>
+                <td><strong>Recurring Leaks</strong></td>
+                <td>Buried in bank statements</td>
+                <td class="win">Vampire Radar + 1-Tap Slay Savings</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <p class="section-tag">Sales Proof Calculator</p>
+          <h3 style="margin:0 0 8px;">Wave 1 Instant ROI Argument</h3>
+          <p style="margin:0 0 14px; color:var(--muted); font-size:0.9rem;">
+            Drag the slider to show any prospect how pausing <strong>just 1 impulse purchase</strong> compares to Wave 1 Founding Pro ($19/yr).
+          </p>
+          <label for="impulse-slider" style="font-weight:700; font-size:0.92rem;">
+            One Resisted Impulse Purchase: <span id="impulse-val" style="color:var(--emerald);">$45</span>
+          </label>
+          <input id="impulse-slider" type="range" min="15" max="250" step="5" value="45" />
+          <div class="roi-output" aria-live="polite">
+            <div class="roi-big" id="roi-years">2.4 years of MindSpend Pro</div>
+            <div id="roi-note" style="font-size:0.88rem; color:#d1fae5; margin-top:4px;">
+              One skipped $45 cart pays for 28 months of Wave 1 Pro ($19/yr) — a 237% return on Day 1.
+            </div>
+          </div>
+          <p style="margin:0; font-size:0.84rem; color:var(--muted);">
+            Plus Free Core stays free forever, and Wave 1 includes <strong>60 Days Free</strong> + <strong>3 Golden Tickets</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual How-To Guide -->
+    <section id="howto" class="block">
+      <p class="section-tag">User Onboarding &amp; How-To</p>
+      <h2>How MindSpend Works in 4 Calm Steps</h2>
+      <p class="section-sub">
+        Share this 4-step walkthrough in welcome emails, help docs, creator briefs, or landing pages.
+        Full detailed instructions live in <a href="USER_GUIDES_AND_HOW_TO.md">USER_GUIDES_AND_HOW_TO.md</a>.
+      </p>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-num">1</div>
+          <h3>Pick Your Daily Guardrail</h3>
+          <p>Start in under 90 seconds with zero signup. Pick a preset ($30 / $50 / $75) and optionally enable Smart Weekend Buffer (0.85x Mon–Thu, 1.20x Fri–Sun).</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">2</div>
+          <h3>Park Temptations in the Vault</h3>
+          <p>Share any Amazon, TikTok, or browser link into your 24h / 48h / 72h Cooling-Off Vault. Optionally send a 1-tap vote link to a Vault Buddy.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">3</div>
+          <h3>Skip &amp; Save → Fund Your Dream</h3>
+          <p>When the timer expires and the urge fades, tap <strong>Skip &amp; Save</strong> to add 100% of that amount directly into your Dream Goal progress bar.</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">4</div>
+          <h3>Slay Vampires &amp; Stay Private</h3>
+          <p>Use the On-Device Pattern Coach, slay recurring leaks in Vampire Radar, pair a MindSpend Duo partner, and export encrypted <code>MSBK1:</code> backups anytime.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 1-Click Copy Launch Center -->
+    <section id="copy-hub" class="block">
+      <p class="section-tag">1-Click Copy Launch Center</p>
+      <h2>Ready-to-Post Copy Across Every Channel</h2>
+      <p class="section-sub">
+        Pick a channel below and click <strong>Copy Post</strong>. Full scripts, objections, and email sequences are also archived in
+        <a href="LAUNCH_AND_SALES_PLAYBOOK.md">LAUNCH_AND_SALES_PLAYBOOK.md</a>.
+      </p>
+
+      <div class="tablist" role="tablist" aria-label="Marketing channel templates">
+        <button type="button" role="tab" id="tab-ph" aria-selected="true" tabindex="0">Product Hunt</button>
+        <button type="button" role="tab" id="tab-reddit" aria-selected="false" tabindex="-1">Reddit</button>
+        <button type="button" role="tab" id="tab-x" aria-selected="false" tabindex="-1">X / Twitter</button>
+        <button type="button" role="tab" id="tab-tiktok" aria-selected="false" tabindex="-1">TikTok / Reels Script</button>
+        <button type="button" role="tab" id="tab-store" aria-selected="false" tabindex="-1">App Store / Play Store</button>
+      </div>
+
+      <div role="tabpanel" id="panel-ph" aria-labelledby="tab-ph">
+        <div class="copy-block">
+          <div class="copy-header">
+            <h3>Product Hunt — Tagline &amp; Maker First Comment</h3>
+            <span class="copy-wrap">
+              <button type="button" class="copy-button" command="--copy" commandfor="copy-ph">Copy Post</button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+          <pre id="copy-ph" class="copy-text">Tagline: Pause impulse buys in 24h — zero bank logins, zero shame
+
+Hey Product Hunt! 👋
+
+I built MindSpend after quitting 5 budgeting apps in a row. Every single one wanted my bank password on Screen 1, drowned me in categories, and flashed angry red numbers the moment I went out on a Friday night.
+
+We don't have a spreadsheet problem — we have a 10 PM impulse problem.
+
+MindSpend is built around 4 calm rules:
+1. Under 90 seconds to first win — Zero signup wall, zero bank logins. Pick a daily Safe-to-Spend preset and park 1 real temptation in your 24h Cooling-Off Vault.
+2. Turn "No" into a Dream Goal — When 24h passes and the urge fades, tap Skip &amp; Save and watch that exact dollar amount fill your Dream Goal.
+3. Built for real human brains — Smart Weekend Buffer (0.85x Mon–Thu, 1.20x Fri–Sun), gentle Auto-Smoothing, Monthly Splurge Passes, and a 72h zero-shame Fresh-Slate button.
+4. 100% On-Device Pro Tools — Spending Pattern Coach, Subscription Vampire Radar, MindSpend Duo, and passphrase-encrypted MSBK1 backups.
+
+Wave 1 Genesis Founders (first 100 users): 60 Days Free → $2/mo (or $19/yr) locked forever + 3 Golden Tickets. Free Core stays free forever!
+
+What's the last late-night impulse you wish you'd paused 24 hours on?</pre>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-reddit" aria-labelledby="tab-reddit" hidden="until-found">
+        <div class="copy-block">
+          <div class="copy-header">
+            <h3>Reddit — r/nobuy, r/ADHD, r/SideProject</h3>
+            <span class="copy-wrap">
+              <button type="button" class="copy-button" command="--copy" commandfor="copy-reddit">Copy Post</button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+          <pre id="copy-reddit" class="copy-text">Title: I kept failing budget apps because of 10 PM impulse buys and red-screen shame, so I built a 100% local 24h "Cooling-Off Vault" app (no bank logins)
+
+Every time I tried Mint/YNAB/spreadsheets, I'd forget to log for 3 days, see a giant red negative balance, feel awful, and delete the app.
+
+What actually helped my brain was the 24-hour rule + seeing what skipped purchases were funding instead. So I built MindSpend:
+- Zero signup / zero bank logins — 100% local on your device (with optional passphrase-encrypted backups)
+- 24h / 48h / 72h Cooling-Off Vault — share an Amazon/TikTok link into the Vault, optionally let a friend vote "Talk Me Out" or "Worth It", and tap Skip &amp; Save to fund your Dream Goal
+- Anti-shame design — Smart Weekend Buffer (tighter Mon–Thu, roomier Fri–Sun), Monthly Splurge Passes, and a 1-tap Fresh Slate after busy weeks
+- Subscription Vampire Radar — reveals how much of your Dream Goal recurring subscriptions eat each year
+
+Free Core is free forever, and I'm opening the first 100 Wave 1 Founder spots (60 days free, then $2/mo locked) to get honest feedback. Happy to share the link if anyone wants to try or roast it!</pre>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-x" aria-labelledby="tab-x" hidden="until-found">
+        <div class="copy-block">
+          <div class="copy-header">
+            <h3>X / Twitter — 5-Tweet Launch Thread</h3>
+            <span class="copy-wrap">
+              <button type="button" class="copy-button" command="--copy" commandfor="copy-x">Copy Thread</button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+          <pre id="copy-x" class="copy-text">1/ Most budgeting apps don't fix overspending. They just send you a categorized guilt trip 3 days after your money is gone.
+
+Today I'm launching MindSpend — a 100% local-first app built to stop impulse buys BEFORE checkout. 🧵👇
+
+2/ Late-night scrolling is a dopamine trap, not a math problem.
+Share any tempting link into MindSpend's 24h / 48h / 72h Cooling-Off Vault. When the urge fades tomorrow, tap Skip &amp; Save and watch that exact cash fill your Dream Goal.
+
+3/ Budgets die on Friday nights. MindSpend fixes that with:
+• Smart Weekend Buffer (0.85x Mon–Thu → 1.20x Fri–Sun, exact same weekly total)
+• Gentle Auto-Smoothing (no angry red deficits)
+• Monthly Splurge Passes + 72h zero-shame Fresh Slate
+
+4/ Zero bank logins. Zero cloud snooping.
+• On-Device Spending Pattern Coach spots late-night &amp; weekend spikes locally
+• Subscription Vampire Radar slays annual drains
+• Passphrase-encrypted MSBK1 backups keep your data 100% yours
+
+5/ Free Core is free forever.
+Wave 1 Genesis Founders (first 100 spots): 60 Days Free → $2/mo (or $19/yr) locked for life + 3 Golden Tickets.
+Try it here → https://mindspend.app</pre>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-tiktok" aria-labelledby="tab-tiktok" hidden="until-found">
+        <div class="copy-block">
+          <div class="copy-header">
+            <h3>TikTok / Reels / Shorts — 35s "11 PM Cart Rescue" Script</h3>
+            <span class="copy-wrap">
+              <button type="button" class="copy-button" command="--copy" commandfor="copy-tiktok">Copy Script</button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+          <pre id="copy-tiktok" class="copy-text">[0–3s HOOK — Text on screen: "POV: It's 11:14 PM and you're about to buy something you'll forget by Friday"]
+Visual: Scrolling a $94 shopping cart in bed.
+VO: "Budget apps don't stop this — they just yell at you next month. Try the 24-hour vault instead."
+
+[4–20s DEMO]
+Visual: Tap Share → MindSpend 24h Vault. Tap "Ask Vault Buddy" → "🔥 Talk Me Out" vote pops in.
+VO: "I share the link into MindSpend's 24-hour Vault, let my friend vote on it, and lock my phone."
+
+[21–30s PAYOFF]
+Visual: Next day — tap "Skip &amp; Save" → Kyoto Trip Dream Goal progress bar jumps +$94.
+VO: "24 hours later? Didn't even want it. Tap Skip &amp; Save and that $94 goes straight to my Japan trip."
+
+[31–35s CTA]
+VO: "Zero bank logins, free to start, and the first 100 Founders get 60 days free. Link in bio."</pre>
+        </div>
+      </div>
+
+      <div role="tabpanel" id="panel-store" aria-labelledby="tab-store" hidden="until-found">
+        <div class="copy-block">
+          <div class="copy-header">
+            <h3>App Store &amp; Google Play Listing Metadata</h3>
+            <span class="copy-wrap">
+              <button type="button" class="copy-button" command="--copy" commandfor="copy-store">Copy Store Copy</button>
+              <span class="tip" role="status"></span>
+            </span>
+          </div>
+          <pre id="copy-store" class="copy-text">App Name: MindSpend: Stop Impulse Buying
+iOS Subtitle: 24h Vault &amp; Safe-to-Spend
+Google Play Short Description: Pause impulse buys in 24h. Daily Safe-to-Spend, Vampire Radar &amp; zero bank login.
+iOS Keywords: stop impulse buying,no spend tracker,24 hour rule,daily budget,adhd money,mindful spending,savings
+
+Tagline: Stop impulse spending in 24 hours. Keep what actually makes you happy.
+
+Highlights:
+• Sub-90s Guest Setup — Zero signup wall, zero bank logins
+• 24h / 48h / 72h Cooling-Off Vault + Vault Buddy Voting
+• Daily Safe-to-Spend with Smart Weekend Buffer (0.85x / 1.20x), Auto-Smoothing &amp; Splurge Passes
+• On-Device Spending Pattern Coach &amp; Subscription Vampire Radar
+• Sunday Impulse Rescue Receipt + MindSpend Duo + Encrypted Local Backups (MSBK1:)
+• 4 WCAG-AA Themes: Emerald Mint, Warm Oatmeal, Nordic Frost, Neon Cyber</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span><strong>MindSpend</strong> • 100% Local-First Privacy • Wave 1 Genesis Founders Launch Kit</span>
+    <span>Docs: <a href="LAUNCH_AND_SALES_PLAYBOOK.md">Launch Playbook</a> · <a href="USER_GUIDES_AND_HOW_TO.md">User Guides</a></span>
+  </footer>
+
+  <!-- Native Dialog Lightbox -->
+  <dialog id="lightbox" aria-label="Full size marketing asset preview">
+    <img id="lightbox-img" src="" alt="" />
+    <div class="lightbox-bar">
+      <span id="lightbox-caption" style="font-size:0.88rem; color:var(--muted);"></span>
+      <div style="display:flex; gap:8px;">
+        <a id="lightbox-download" class="btn btn-primary" href="#" download>Download</a>
+        <button type="button" id="lightbox-close" class="btn btn-ghost">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // 1. Copy button logic (modern-web-guidance Invoker Commands + fallback + VoiceOver repeat fix)
+    const timers = new WeakMap();
+    let lastAnnouncement = '';
+
+    function legacyCopy(text) {
+      const prev = document.activeElement;
+      const field = Object.assign(document.createElement('textarea'), { value: text });
+      field.setAttribute('readonly', '');
+      field.style.cssText = 'position:fixed;inset-block-start:0;opacity:0';
+      document.body.append(field);
+      field.select();
+      try {
+        return document.execCommand('copy');
+      } finally {
+        field.remove();
+        prev?.focus({ preventScroll: true });
+      }
+    }
+
+    function reportCopy(button, ok) {
+      const tip = button.nextElementSibling;
+      clearTimeout(timers.get(button));
+      button.removeAttribute('data-copied');
+      button.removeAttribute('data-failed');
+      let message = ok ? 'Copied' : 'Copy failed';
+      if (message === lastAnnouncement) message += '\u00A0';
+      lastAnnouncement = message;
+      tip.textContent = '';
+      void button.offsetWidth;
+      button.setAttribute(ok ? 'data-copied' : 'data-failed', '');
+      requestAnimationFrame(() => { tip.textContent = message; });
+      timers.set(button, setTimeout(() => {
+        button.removeAttribute('data-copied');
+        button.removeAttribute('data-failed');
+        tip.textContent = '';
+      }, 2200));
+    }
+
+    async function copyTarget(button, target) {
+      const text = target.matches('input, textarea') ? target.value : target.innerText.trim();
+      if (!text) return;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else if (!legacyCopy(text)) {
+          throw new Error('Clipboard unavailable');
+        }
+        reportCopy(button, true);
+      } catch {
+        reportCopy(button, legacyCopy(text));
+      }
+    }
+
+    if ('CommandEvent' in window) {
+      document.addEventListener('command', (event) => {
+        if (event.command === '--copy') copyTarget(event.source, event.target);
+      }, true);
+    } else {
+      document.addEventListener('click', (event) => {
+        if (event.defaultPrevented) return;
+        const button = event.target.closest('button[command="--copy"]');
+        if (!button) return;
+        const target = document.getElementById(button.getAttribute('commandfor'));
+        if (target) copyTarget(button, target);
+      });
+    }
+
+    // 2. Accessible Tabs (selection follows focus + hidden="until-found" beforematch sync)
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    const panels = [...document.querySelectorAll('[role="tabpanel"]')];
+
+    function activateTab(selectedTab, focusTab = false) {
+      for (const tab of tabs) {
+        const active = tab === selectedTab;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+      }
+      for (const panel of panels) {
+        const active = panel.getAttribute('aria-labelledby') === selectedTab.id;
+        if (active) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', 'until-found');
+        }
+      }
+      if (focusTab) selectedTab.focus();
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => activateTab(tab));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); activateTab(tabs[(idx + 1) % tabs.length], true); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); activateTab(tabs[(idx - 1 + tabs.length) % tabs.length], true); }
+        if (e.key === 'Home') { e.preventDefault(); activateTab(tabs[0], true); }
+        if (e.key === 'End') { e.preventDefault(); activateTab(tabs[tabs.length - 1], true); }
+      });
+    });
+
+    panels.forEach((panel) => {
+      panel.addEventListener('beforematch', () => {
+        const matchingTab = document.getElementById(panel.getAttribute('aria-labelledby'));
+        if (matchingTab) activateTab(matchingTab);
+      });
+    });
+
+    // 3. Interactive Wave 1 ROI Payback Slider
+    const slider = document.getElementById('impulse-slider');
+    const valOut = document.getElementById('impulse-val');
+    const roiYears = document.getElementById('roi-years');
+    const roiNote = document.getElementById('roi-note');
+
+    function updateRoi() {
+      const amount = Number(slider.value);
+      const years = amount / 19;
+      const months = Math.round(years * 12);
+      const pct = Math.round((amount / 19) * 100);
+      valOut.textContent = `$${amount}`;
+      roiYears.textContent = years >= 1
+        ? `${years.toFixed(1)} years of MindSpend Pro`
+        : `${months} months of MindSpend Pro`;
+      roiNote.textContent = `One skipped $${amount} purchase pays for ${months} months of Wave 1 Pro ($19/yr) — a ${pct}% return on Day 1.`;
+    }
+    slider.addEventListener('input', updateRoi);
+    updateRoi();
+
+    // 4. Native Lightbox Dialog
+    const dialog = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-caption');
+    const lbDl = document.getElementById('lightbox-download');
+
+    document.querySelectorAll('[data-lightbox]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const src = btn.getAttribute('data-lightbox');
+        const cap = btn.getAttribute('data-caption') || '';
+        lbImg.src = src;
+        lbImg.alt = cap;
+        lbCap.textContent = cap;
+        lbDl.href = src;
+        dialog.showModal();
+      });
+    });
+    document.getElementById('lightbox-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  </script>
+</body>
+</html>
