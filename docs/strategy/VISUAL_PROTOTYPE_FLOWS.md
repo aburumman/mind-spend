@@ -1,6 +1,6 @@
 # Habit-Building Finance App: Visual Prototype & User Flows
 
-This interactive specification documents the user experience, wireframe designs, and behavioral habit-building loops for the app (tentatively named **"MindSpend"** or **"HabitLedger"**).
+This interactive specification documents the user experience, wireframe designs, and behavioral habit-building loops for the app (tentatively named **"Furlo"** or **"HabitLedger"**).
 
 ---
 

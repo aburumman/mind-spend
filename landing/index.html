@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MindSpend — Stop Impulse Spending in 24 Hours (Wave 1 Genesis Founders)</title>
+  <title>Furlo — Stop Impulse Spending in 24 Hours (Wave 1 Genesis Founders)</title>
   <meta name="description" content="Park online temptations in a 24-hour Cooling-Off Vault. Claim 1 of the first 100 Genesis Founder spots: 60 Days Free, then $2/mo locked for life.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -364,7 +364,7 @@
     <header class="nav">
       <a class="brand" href="#">
         <span class="brand-icon font-display">M</span>
-        <span>MindSpend</span>
+        <span>Furlo</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#worth-it">Life-Hours Calc</a>
@@ -382,7 +382,7 @@
         <span class="eyebrow">Zero Bank Logins • 100% Local-First Privacy</span>
         <h1 class="font-display">Stop impulse spending in 24 hours. Keep what makes you happy.</h1>
         <p>
-          Budgeting apps feel like diets. MindSpend gives you <strong>one calm Daily Safe-to-Spend number</strong>
+          Budgeting apps feel like diets. Furlo gives you <strong>one calm Daily Safe-to-Spend number</strong>
           and a <strong>24-Hour Cooling-Off Vault</strong> where 74% of online urges fade overnight.
         </p>
         <div class="cta-row">
@@ -427,9 +427,9 @@
     <!-- ZERO-INSTALL TOOL 1: LIFE-HOURS IMPULSE CALCULATOR -->
     <section class="section" id="worth-it">
       <div class="section-head">
-        <span class="eyebrow" style="background:var(--cyan-soft);color:var(--cyan);border-color:rgba(56,189,248,0.35);">Zero-Install Tool 01 • mindspend.app/worth-it</span>
+        <span class="eyebrow" style="background:var(--cyan-soft);color:var(--cyan);border-color:rgba(56,189,248,0.35);">Zero-Install Tool 01 • enclined.com/furlo/worth-it</span>
         <h2 class="font-display">How many hours of your life does that impulse buy cost?</h2>
-        <p>Translate any tempting Amazon, TikTok Shop, or DoorDash purchase into real work hours—then park it in MindSpend's 24h Vault in 1 tap.</p>
+        <p>Translate any tempting Amazon, TikTok Shop, or DoorDash purchase into real work hours—then park it in Furlo's 24h Vault in 1 tap.</p>
       </div>
 
       <div class="grid-2">
@@ -464,7 +464,7 @@
             </p>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:0.65rem;">
-            <a id="calc-deeplink" class="btn btn-primary" href="mindspend://vault?title=Noise-Canceling+Headphones&price=140">⏳ Park in 24h Vault</a>
+            <a id="calc-deeplink" class="btn btn-primary" href="furlo://vault?title=Noise-Canceling+Headphones&price=140">⏳ Park in 24h Vault</a>
             <button type="button" class="btn btn-outline" onclick="copyVaultLink()">Copy Deep Link</button>
           </div>
         </div>
@@ -474,7 +474,7 @@
     <!-- ZERO-INSTALL TOOL 2: 60-SECOND IMPULSE LEAK AUDIT QUIZ -->
     <section class="section" id="audit">
       <div class="section-head">
-        <span class="eyebrow">Zero-Install Tool 02 • mindspend.app/audit</span>
+        <span class="eyebrow">Zero-Install Tool 02 • enclined.com/furlo/audit</span>
         <h2 class="font-display">60-Second Annual Impulse Leak Audit</h2>
         <p>Find out how much forgettable spending quietly drains your year—then claim your Wave 1 Genesis Founder spot (60 Days Free) or get your free report.</p>
       </div>
@@ -535,9 +535,9 @@
     <!-- ZERO-INSTALL TOOL 3: INSTANT WEB VAULT BUDDY VOTE (APP CLIP BRIDGE) -->
     <section class="section" id="vote">
       <div class="section-head">
-        <span class="eyebrow" style="background:var(--violet-soft);color:var(--violet);border-color:rgba(167,139,250,0.35);">Zero-Install Viral Loop • mindspend.app/vote</span>
+        <span class="eyebrow" style="background:var(--violet-soft);color:var(--violet);border-color:rgba(167,139,250,0.35);">Zero-Install Viral Loop • enclined.com/furlo/vote</span>
         <h2 class="font-display">Instant Vault Buddy Vote (No Download Required)</h2>
-        <p>When a friend shares a Vault item from MindSpend, you vote in 1 tap right here—zero App Store friction.</p>
+        <p>When a friend shares a Vault item from Furlo, you vote in 1 tap right here—zero App Store friction.</p>
       </div>
 
       <div class="card" style="max-inline-size:640px;">
@@ -617,8 +617,8 @@
     </section>
 
     <footer>
-      <span>© 2026 MindSpend • Privacy-first mindful spending coach (not licensed financial advice)</span>
-      <span>Wave 1 Genesis Founders • mindspend.app</span>
+      <span>© 2026 Furlo • Privacy-first mindful spending coach (not licensed financial advice)</span>
+      <span>Wave 1 Genesis Founders • enclined.com/furlo</span>
     </footer>
   </div>
 
@@ -636,7 +636,7 @@
       document.getElementById('calc-summary').innerHTML =
         `Buying <strong>${escapeHtml(item)} ($${price})</strong> trades <strong>${hours} hours of your life</strong> — or <strong>${tripPct}%</strong> of a $1,500 Kyoto Trip.`;
       document.getElementById('calc-deeplink').href =
-        `mindspend://vault?title=${encodeURIComponent(item)}&price=${encodeURIComponent(price)}`;
+        `furlo://vault?title=${encodeURIComponent(item)}&price=${encodeURIComponent(price)}`;
     }
 
     function setCalc(item, price) {
@@ -706,7 +706,7 @@
       const price = document.getElementById('vote-price').textContent;
       const msg = vote === 'talkOutOfIt'
         ? `🔥 Vote recorded! You just helped save ${price}. Want a Vault Buddy for your own late-night scrolling? Claim 1 of the last ${100 - quizState.claimed} Wave 1 spots above!`
-        : `✅ Vote recorded (Worth It)! Deep link: mindspend://buddy-vote?itemId=${itemId}&vote=${vote}`;
+        : `✅ Vote recorded (Worth It)! Deep link: furlo://buddy-vote?itemId=${itemId}&vote=${vote}`;
       document.getElementById('vote-result').textContent = msg;
     }
 

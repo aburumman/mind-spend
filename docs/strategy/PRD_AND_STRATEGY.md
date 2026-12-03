@@ -1,6 +1,6 @@
 # Product Requirements Document (PRD) & Commercial Strategy — v2.0
 
-**Product Name:** MindSpend  
+**Product Name:** Furlo  
 **Tagline:** *"Stop impulse spending in 24 hours. Keep what actually makes you happy."*  
 **Document Version:** 2.0 (Executive Product Strategy Overhaul)  
 **Branch:** `strategy/v2-executive-pm-overhaul`  
@@ -12,7 +12,7 @@
 ## 1. Strategic Positioning & Unfair Advantage
 
 ### The Category Re-Frame
-MindSpend is **NOT** a "budgeting app." Consumers hate the word *budget*—it triggers the same psychological resistance as the word *diet*.
+Furlo is **NOT** a "budgeting app." Consumers hate the word *budget*—it triggers the same psychological resistance as the word *diet*.
 - **Old Category (Red Ocean):** Personal Finance / Expense Tracker (competing with YNAB, Monarch, Copilot, Rocket Money — high churn, bank-sync headaches, $8–$15 CPI).
 - **New Category (Blue Ocean):** **Impulse Control & Mindful Spending Coach** (sits at the intersection of **Calm/Noom** behavioral wellness and **Duolingo** micro-habit loops).
 
@@ -41,7 +41,7 @@ Every top-grossing habit app solves two problems: **Activation Friction** (first
 ```mermaid
 flowchart TD
     T["Trigger: Online Temptation or Purchase"] --> C1{"How captured?"}
-    C1 -- "Browsing Amazon / TikTok" --> S1["1-Tap OS Share Sheet\n'Share to MindSpend Vault'"]
+    C1 -- "Browsing Amazon / TikTok" --> S1["1-Tap OS Share Sheet\n'Share to Furlo Vault'"]
     C1 -- "Quick Cash / Card Spend" --> S2["Home Screen Widget\n(1-Tap +$5 / +$15 / +$25)"]
     C1 -- "Apple Pay / Wallet Tap" --> S3["On-Device Automation\nLock-Screen Need/Want Tap"]
     C1 -- "Forgot all day" --> S4["8:30 PM Wind-Down Push\n'No-Spend Day?' or 15s Log"]
@@ -86,7 +86,7 @@ flowchart TD
 | ID | Feature | Impact | Tier |
 | :--- | :--- | :--- | :--- |
 | **F-09** | **iOS & Android Home Screen / Lock Screen Widgets** | +25% D30 retention via ambient awareness | **Pro** |
-| **F-10** | **OS Share Sheet ("Share to MindSpend Vault")** | Intercepts Amazon/TikTok Shop at exact impulse moment | **Pro** |
+| **F-10** | **OS Share Sheet ("Share to Furlo Vault")** | Intercepts Amazon/TikTok Shop at exact impulse moment | **Pro** |
 | **F-11** | **Vault Buddy Accountability Voting (Deep-Link Invite Loop)** | Drives 0.25+ viral K-factor | Free (1 buddy) / **Pro (Group/Partner Mode)** |
 | **F-12** | **Smart Weekend Buffer** (Lower Mon–Thu allowance → 2x Sat–Sun budget) | Solves real-world weekend spending spikes | **Pro** |
 | **F-13** | **Apple Pay Shortcut / Android Wallet Notification Quick-Capture** | Eliminates manual entry while staying 100% private/local | **Pro** |
@@ -96,7 +96,7 @@ flowchart TD
 | :--- | :--- | :--- | :--- |
 | **F-14** | **On-Device AI Spending Pattern Coach** (*"You spend 64% of impulse wants Thu/Fri after 9 PM — activate Night Shield?"*) | Deep personalization & churn reduction | **Pro** |
 | **F-15** | **Subscription Vampire Radar** (Tracks recurring charges + shows annualized cost) | Instant $100–$400/yr savings win | **Pro** |
-| **F-16** | **Encrypted Cloud Sync & MindSpend Duo (Couples Plan)** | Multi-device retention & $79.99/yr ARPU expansion | **Pro / Duo** |
+| **F-16** | **Encrypted Cloud Sync & Furlo Duo (Couples Plan)** | Multi-device retention & $79.99/yr ARPU expansion | **Pro / Duo** |
 
 ---
 
@@ -114,7 +114,7 @@ We reject underpricing. At `$4.99/mo`, paid acquisition cannot scale. Our pricin
 
 ### Paywall Placement Strategy (Multi-Surface, Non-Spammy)
 1. **Surface 1 — End of Onboarding (80% of all revenue):** Immediately after the user sees their personalized *Annual Impulse Leak* (e.g., `$2,340/yr`), selects their *Dream Goal*, and signs the *Commitment Pledge*. Uses the **Transparent Trial Timeline** (Day 1: Unlock everything → Day 5: Reminder notification → Day 7: Subscription begins, cancel anytime).
-2. **Surface 2 — Contextual ROI Paywall (High Intent):** When a Free user attempts to add a 4th active Vault item, enable Smart Weekend Buffer, or clicks the Vault after rescuing `$100+` (*"MindSpend already saved you $145. Unlock unlimited protection for $4.99/mo."*).
+2. **Surface 2 — Contextual ROI Paywall (High Intent):** When a Free user attempts to add a 4th active Vault item, enable Smart Weekend Buffer, or clicks the Vault after rescuing `$100+` (*"Furlo already saved you $145. Unlock unlimited protection for $4.99/mo."*).
 3. **Surface 3 — Win-Back Lifecycle Push (Day 14 & Payday):** Sent on the 1st or 15th of the month with a 48-hour 33% discount offer.
 
 ### Target Financial Model (Year 1 Scale Scenario)
@@ -129,7 +129,7 @@ We reject underpricing. At `$4.99/mo`, paid acquisition cannot scale. Our pricin
 ## 6. User Acquisition & Growth Playbook
 
 ### Channel 1: The "Web-to-App" Impulse Audit Funnel (Highest Margin Paid Channel)
-- Run short-form video ads on TikTok & Meta to `mindspend.app/audit` (*"Calculate your hidden Annual Impulse Leak in 60 seconds"*).
+- Run short-form video ads on TikTok & Meta to `enclined.com/furlo/audit` (*"Calculate your hidden Annual Impulse Leak in 60 seconds"*).
 - User completes the 9-step quiz on the web, sees their personalized leak number, subscribes via **Stripe / Apple Pay Web** (**2.9% fee vs. Apple's 30% tax!**), and receives an instant deep link to download the Flutter app already unlocked.
 
 ### Channel 2: UGC "De-Influencing" Creator Army (Organic + Spark Ads)
@@ -145,7 +145,7 @@ We reject underpricing. At `$4.99/mo`, paid acquisition cannot scale. Our pricin
 - **Vault Buddy Invite:** Natural, non-spammy reason to text a partner or friend a deep link (*"Help me decide if I actually need these $110 headphones"*).
 
 ### Channel 4: App Store Optimization (ASO) & Apple Search Ads
-- **Primary Title:** `MindSpend: Stop Impulse Buying` (high-intent exact-match keywords beat generic brand names).
+- **Primary Title:** `Furlo: Stop Impulse Buying` (high-intent exact-match keywords beat generic brand names).
 - **Subtitle:** `Daily Budget & 24h Spend Vault`
 - **Keyword Clusters:** `stop impulse buying`, `no spend challenge`, `safe to spend`, `mindful spending`, `adhd budget`, `50 30 20 tracker`, `loud budgeting`.
 
@@ -180,4 +180,4 @@ We reject underpricing. At `$4.99/mo`, paid acquisition cannot scale. Our pricin
 ## 8. Compliance, Privacy & App Store Risk Mitigation
 - **Apple Guideline 3.1.2 (Subscriptions):** Clear, unambiguous display of price, billing frequency, auto-renewal terms, and 1-tap Manage/Cancel link on every paywall; Restore Purchases button always visible.
 - **Privacy Nutrition Label:** Zero bank credentials, zero selling of financial data, local-first storage by default, optional end-to-end encrypted cloud backup in Pro.
-- **Disclaimer:** Clear in-app note that MindSpend is a personal habit & budgeting tool, not licensed financial or investment advice.
+- **Disclaimer:** Clear in-app note that Furlo is a personal habit & budgeting tool, not licensed financial or investment advice.

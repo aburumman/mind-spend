@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
-MindSpend 60-Second Full HD (1920x1080 @ 30fps) Motion Graphics Explainer Renderer.
+Furlo 60-Second Full HD (1920x1080 @ 30fps) Motion Graphics Explainer Renderer.
 Uses PyCairo for sub-pixel anti-aliased vector graphics, NumPy for lush minimalist
 ambient fintech soundtrack + UI SFX synthesis, and FFmpeg for H.264/AAC MP4 output.
 
 Usage:
     python3 docs/marketing/scripts/render_explainer_60s.py
 Output:
-    docs/marketing/media/mindspend_explainer_60s.mp4
+    docs/marketing/media/furlo_explainer_60s.mp4
 """
 
 import math
@@ -27,7 +27,7 @@ TOTAL_FRAMES = int(FPS * DURATION)
 SAMPLE_RATE = 44100
 
 ROOT = Path(__file__).resolve().parents[3]
-OUT_MP4 = ROOT / "docs" / "marketing" / "media" / "mindspend_explainer_60s.mp4"
+OUT_MP4 = ROOT / "docs" / "marketing" / "media" / "furlo_explainer_60s.mp4"
 FONT_SANS = "Liberation Sans"
 FONT_MONO = "Liberation Mono"
 
@@ -192,18 +192,19 @@ def draw_brand_mark(ctx: cairo.Context, cx: float, cy: float, size: float, alpha
     ctx.set_source(pat)
     ctx.fill()
 
-    # Stylized geometric "M" inside emblem
+    # Stylized geometric "F" inside emblem
+    ctx.new_path()
     ctx.set_source_rgba(0.03, 0.08, 0.08, alpha)
-    ctx.set_line_width(size * 0.13)
+    ctx.set_line_width(size * 0.14)
     ctx.set_line_cap(cairo.LINE_CAP_ROUND)
     ctx.set_line_join(cairo.LINE_JOIN_ROUND)
-    m_w = size * 0.46
-    m_h = size * 0.42
-    ctx.move_to(cx - m_w / 2, cy + m_h / 2)
-    ctx.line_to(cx - m_w / 2, cy - m_h / 2)
-    ctx.line_to(cx, cy + m_h * 0.08)
-    ctx.line_to(cx + m_w / 2, cy - m_h / 2)
-    ctx.line_to(cx + m_w / 2, cy + m_h / 2)
+    f_w = size * 0.36
+    f_h = size * 0.44
+    ctx.move_to(cx - f_w / 2, cy + f_h / 2)
+    ctx.line_to(cx - f_w / 2, cy - f_h / 2)
+    ctx.line_to(cx + f_w / 2, cy - f_h / 2)
+    ctx.move_to(cx - f_w / 2, cy - f_h * 0.02)
+    ctx.line_to(cx + f_w * 0.28, cy - f_h * 0.02)
     ctx.stroke()
 
 
@@ -289,7 +290,7 @@ def draw_progress_bar_footer(ctx: cairo.Context, t: float):
     if t > 5.5 and t < 53.0:
         a = min(seg(t, 5.5, 0.8), 1.0 - seg(t, 52.2, 0.8))
         draw_brand_mark(ctx, 76, 62, 38, alpha=0.9 * a)
-        draw_text(ctx, "MindSpend", 108, 72, 26, color=C_TEXT, alpha=0.88 * a, bold=True)
+        draw_text(ctx, "Furlo", 108, 72, 26, color=C_TEXT, alpha=0.88 * a, bold=True)
 
     # Bottom hairline progress indicator
     bar_h = 5
@@ -460,7 +461,7 @@ def render_scene_2(ctx: cairo.Context, lt: float):
 
 
 def render_scene_3(ctx: cairo.Context, lt: float):
-    """0:12 - 0:19 | Meet MindSpend (< 90s Guest Setup & Safe-to-Spend)"""
+    """0:12 - 0:19 | Meet Furlo (< 90s Guest Setup & Safe-to-Spend)"""
     fade_in = ease_out_cubic(seg(lt, 0.0, 0.55))
     fade_out = 1.0 - ease_in_out_cubic(seg(lt, 6.3, 0.7))
     a = fade_in * fade_out
@@ -471,7 +472,8 @@ def render_scene_3(ctx: cairo.Context, lt: float):
     # Left side: Brand & Trust Pillars
     p_logo = ease_out_back(seg(lt, 0.15, 0.75))
     draw_brand_mark(ctx, 180, 245, 96 * clamp01(p_logo), alpha=a)
-    draw_text(ctx, "MindSpend", 256, 270, 68, color=C_TEXT, alpha=a)
+    draw_text(ctx, "Furlo", 256, 260, 68, color=C_TEXT, alpha=a)
+    draw_text(ctx, "by Enclined", 258, 294, 24, color=C_MINT, alpha=0.9 * a, bold=False)
 
     p_tag = ease_out_cubic(seg(lt, 0.65, 0.75))
     draw_text(ctx, "Stop impulse spending", 132, lerp(415, 385, p_tag), 62, color=C_TEXT, alpha=p_tag * fade_out)
@@ -895,7 +897,7 @@ def render_scene_6(ctx: cairo.Context, lt: float):
 
     draw_text(ctx, "ON-DEVICE PATTERN COACH & ZERO-TRUST PRIVACY", rx + 32, moat_y + 46, 19, color=C_MINT, alpha=p_moat * a)
     draw_text(ctx, "Spots late-night impulse windows & weekend spikes locally.", rx + 32, moat_y + 92, 28, color=C_TEXT, alpha=p_moat * a)
-    draw_text(ctx, "Pair a MindSpend Duo partner  •  Export passphrase-encrypted MSBK1 backups.", rx + 32, moat_y + 136, 23, color=C_MUTED, alpha=p_moat * a, bold=False)
+    draw_text(ctx, "Pair a Furlo Duo partner  •  Export passphrase-encrypted FLBK1 backups.", rx + 32, moat_y + 136, 23, color=C_MUTED, alpha=p_moat * a, bold=False)
     draw_text(ctx, "Annual Savings Found: $348/yr -> 23% of Kyoto Trip Funded", rx + 32, moat_y + 180, 24, color=C_GOLD, alpha=p_moat * a)
 
 
@@ -1009,7 +1011,8 @@ def render_scene_8(ctx: cairo.Context, lt: float):
 
     # Brand mark + Eyebrow
     draw_brand_mark(ctx, cx + 88, cy + 82, 54, alpha=a)
-    draw_text(ctx, "MindSpend", cx + 132, cy + 95, 36, color=C_TEXT, alpha=a)
+    draw_text(ctx, "Furlo", cx + 132, cy + 86, 36, color=C_TEXT, alpha=a)
+    draw_text(ctx, "by Enclined", cx + 234, cy + 86, 22, color=C_MUTED, alpha=a, bold=False)
 
     draw_pill(
         ctx, cx + cw - 52, cy + 54,
@@ -1052,7 +1055,7 @@ def render_scene_8(ctx: cairo.Context, lt: float):
     # Pulsing Primary Sign-Up CTA Pill
     p_cta = ease_out_back(seg(lt, 1.85, 0.7))
     pulse = 1.0 + 0.025 * math.sin(lt * 5.0)
-    cta_w, cta_h = 640 * pulse * clamp01(p_cta), 92 * pulse * clamp01(p_cta)
+    cta_w, cta_h = 720 * pulse * clamp01(p_cta), 92 * pulse * clamp01(p_cta)
     if cta_w > 10:
         cta_x = W / 2 - cta_w / 2
         cta_y = cy + 568 - (cta_h - 92) / 2
@@ -1061,7 +1064,7 @@ def render_scene_8(ctx: cairo.Context, lt: float):
         ctx.fill()
         draw_text(
             ctx,
-            "Start Free at mindspend.app  ->",
+            "Start Free at enclined.com/furlo  ->",
             W / 2, cta_y + cta_h / 2 + 12, 34 * pulse, color=(0.02, 0.12, 0.08), alpha=a, align="center",
         )
 
@@ -1161,7 +1164,7 @@ def synthesize_audio(wav_path: str):
         amp = 0.085 if bar >= 3 else 0.06
         add_pad_chord(buf, st, 4.4, chords[bar % 4], amp=amp)
 
-    # Soft marimba/kalimba rhythmic pulse starting at MindSpend Reveal (t=12s)
+    # Soft marimba/kalimba rhythmic pulse starting at Furlo Reveal (t=12s)
     arp_notes = [311.13, 392.00, 466.16, 587.33, 466.16, 392.00, 523.25, 466.16]
     t_cur = 12.0
     step_idx = 0
@@ -1177,7 +1180,7 @@ def synthesize_audio(wav_path: str):
     for idx in range(3):
         add_note(buf, 6.3 + idx * 0.32, 0.15, 240.0 - idx * 25, amp=0.07, bright=0.1)  # Pain ticks
     add_note(buf, 9.3, 0.9, 523.25, amp=0.09, bright=0.4)            # Calm reframe chime
-    add_note(buf, 12.2, 0.9, 587.33, amp=0.11, bright=0.55)          # MindSpend reveal
+    add_note(buf, 12.2, 0.9, 587.33, amp=0.11, bright=0.55)          # Furlo reveal
     add_note(buf, 19.6, 0.8, 523.25, amp=0.10, bright=0.45)          # Vault park chime
     add_note(buf, 23.0, 0.45, 783.99, amp=0.11, pan=0.2, bright=0.5) # Vault Buddy vote pop
     # Skip & Save celebratory ascending major-9th arpeggio (t=26.2s)

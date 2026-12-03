@@ -1,4 +1,4 @@
-# MindSpend v2.5 — Low-Friction Acquisition, Activation & Retention Playbook
+# Furlo v2.5 — Low-Friction Acquisition, Activation & Retention Playbook
 
 **Objective:** Lower top-of-funnel barrier to entry (Blended CPI `$3.20 → $2.40–$2.80`), compress **Time-to-First-Win under 90 seconds** (D0 Activation `≥ 75%`), and engineer multi-horizon habit armor (**D1 62% / D7 38% / D30 26% / D90 16%** — 3x the consumer finance category average).
 
@@ -6,7 +6,7 @@
 
 ## 1. Diagnosing the 3 Hidden Leaks in Standard Fintech Growth
 
-| Stage | Classic App Bottleneck | MindSpend v2.5 Fix | Target Lift |
+| Stage | Classic App Bottleneck | Furlo v2.5 Fix | Target Lift |
 | :--- | :--- | :--- | :--- |
 | **Top of Funnel** | Ad → App Store → Download → Account wall drops **65–75%** of curious users before they experience value | **Zero-Install Web Micro-Tools** + **iOS App Clip / Instant Web Buddy Voting** + **Zero-Account Guest Mode** | **-25% Blended CPI**, **3x Viral Invite Conversion** |
 | **First 5 Minutes (Activation)** | Asking for income, rent, bills, or fake simulations feels like homework; users bounce before hitting an "Aha!" moment | **3 Smart Daily Presets** + **Park 1 *Real* Temptation** (guarantees a 24h return hook!) + **Deferred Notification Priming** | **Onboarding 78%+**, **Notif Opt-in 42% → 72%** |
@@ -19,9 +19,9 @@
 ### Pillar A — Zero-Install Micro-Tools ("Engineering-as-Marketing")
 Remove the App Store download wall completely. Deliver a 15-second dopamine hit on mobile web, then offer a 1-tap deep-link handoff into the Flutter app with their data pre-loaded:
 
-1. **The "Life-Hours" Impulse Calculator (`mindspend.app/worth-it`):** User types `$140` + hourly wage → *"Those sneakers cost **5.4 hours of your Tuesday** — or 18% of your Japan flight."* CTA: `[⏳ Park in 24h Vault]`.
+1. **The "Life-Hours" Impulse Calculator (`enclined.com/furlo/worth-it`):** User types `$140` + hourly wage → *"Those sneakers cost **5.4 hours of your Tuesday** — or 18% of your Japan flight."* CTA: `[⏳ Park in 24h Vault]`.
 2. **TikTok / Amazon "Should I Buy It?" 30-Second Verdict:** Paste a price/item + mood (*Bored / Stressed / Sale FOMO*) → instant behavioral score + SMS/web 24-hour reminder → converts into app install when the timer expires.
-3. **Interactive 7-Day No-Spend Bingo Card:** Shareable mobile web card for IG Stories/TikTok. Users check off squares (*"Cooked instead of DoorDash"*, *"Slept on a cart item"*) and unlock live tracking inside MindSpend.
+3. **Interactive 7-Day No-Spend Bingo Card:** Shareable mobile web card for IG Stories/TikTok. Users check off squares (*"Cooked instead of DoorDash"*, *"Slept on a cart item"*) and unlock live tracking inside Furlo.
 
 ### Pillar B — Zero-Install App Clips / Instant Web for Vault Buddy (3x K-Factor)
 - **The Old Problem:** Sending a friend a link that forces an App Store download kills 85–90% of viral referrals.
@@ -34,7 +34,7 @@ Remove the App Store download wall completely. Deliver a 15-second dopamine hit 
 
 ### Pillar C — Zero-Risk Nano-Creator Seeding (500 Creators, $0 Fixed Burn)
 - Complement the 25–50 mid-tier UGC creators with **500 nano-creators (2K–15K followers)** in `#underconsumptioncore`, `#deinfluencing`, `#loudbudgeting`, `#collegebudget`, and `#ADHDlife`.
-- **Offer:** Free Founding Lifetime Pro + custom deep link (`mindspend.app/name`) + **$15 bounty per paid annual conversion** (or 35% recurring rev-share via RevenueCat/Stripe).
+- **Offer:** Free Founding Lifetime Pro + custom deep link (`enclined.com/furlo/name`) + **$15 bounty per paid annual conversion** (or 35% recurring rev-share via RevenueCat/Stripe).
 - **Zero downside:** You only pay when net-positive revenue clears. Top 5% organic posts get whitelisted into Paid Spark Ads.
 
 ### Pillar D — Synchronized Monthly Cohort Challenges (Organic Urgency)
@@ -44,7 +44,7 @@ Remove the App Store download wall completely. Deliver a 15-second dopamine hit 
 - Shared start dates create social proof, peer accountability, and recurring PR/TikTok spikes without paying auction CPM premiums.
 
 ### Pillar E — Web-to-App Quiz Funnel (High-Margin Paid Scale)
-- Paid TikTok/Meta/YouTube Shorts traffic → `mindspend.app/audit` (60-sec 1-tap quiz) → personalized Annual Leak Forecast → Stripe/Apple Pay Web checkout (**2.9% fee vs. 30% App Store tax**).
+- Paid TikTok/Meta/YouTube Shorts traffic → `enclined.com/furlo/audit` (60-sec 1-tap quiz) → personalized Annual Leak Forecast → Stripe/Apple Pay Web checkout (**2.9% fee vs. 30% App Store tax**).
 - **Lowered Friction Upgrade:** Add a **"Save My Leak Report & Try Free"** exit path for non-buyers so paid clicks aren't wasted — captures email/SMS or triggers an instant free app install with a 3-day *First $100 Saved* onboarding quest.
 
 ### Pillar F — High-Intent ASO, Apple Search Ads & Niche Communities
@@ -81,7 +81,7 @@ flowchart LR
 ## 4. Multi-Horizon Retention Engine (D1 → D7 → D30 → D90)
 
 ### Target Retention Curve (vs. Category)
-| Horizon | Finance App Avg | MindSpend v1 | MindSpend v2.0 | **MindSpend v2.5 Growth OS** | Primary Retention Driver |
+| Horizon | Finance App Avg | Furlo v1 | Furlo v2.0 | **Furlo v2.5 Growth OS** | Primary Retention Driver |
 | :--- | :---: | :---: | :---: | :---: | :--- |
 | **Day 1** | 28% | 32% | 58% | **62–65%** | Real Hour-24 Vault expiry push + 8:30 PM 1-tap No-Spend Check-In |
 | **Day 7** | 12% | 14% | 34% | **38–42%** | Home Screen Widget + 3-Day Quest + First Sunday Rescue Receipt |
@@ -105,7 +105,7 @@ flowchart LR
 - **Weekly Variable Reward (Sunday 6:00 PM):** Personalized **Sunday Impulse Rescue Receipt** + **Behavioral Archetype Badge** (*"Late-Night Ninja"*, *"Weekend Shield"*, *"Zero-Delivery Streak"*).
 
 #### Horizon 3: Days 31–90+ (Identity, Social & Goal Lock-In)
-- **Dream Goal Progress Tank (Constructive Sunk Cost):** Every skipped impulse physically fills their personal Dream Goal (e.g., *Kyoto Trip: $460 / $1,500*). Leaving MindSpend feels like throwing away their tangible progress.
+- **Dream Goal Progress Tank (Constructive Sunk Cost):** Every skipped impulse physically fills their personal Dream Goal (e.g., *Kyoto Trip: $460 / $1,500*). Leaving Furlo feels like throwing away their tangible progress.
 - **Monthly Cohort Challenges:** A fresh 7-day sprint launches on the 1st of every month so habits never feel stale.
 - **Payday Reset Ritual (1st & 15th):** 30-second guided refresh of Safe-to-Spend + **Subscription Vampire Radar** check that uncovers another `$15–$40/mo` in recurring leaks.
 - **Vault Buddy & Duo Mode:** Mutual voting loops create positive social lock-in.

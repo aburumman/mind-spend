@@ -1,6 +1,6 @@
-# MindSpend v2.0 — Technical Implementation Plan (Flutter)
+# Furlo v2.0 — Technical Implementation Plan (Flutter)
 
-We will build **MindSpend v2.0** as a cross-platform **Flutter** mobile application in `/home/mustapha/Documents/Antigravity/finance_app`, engineered from Day 1 for **high retention, sub-5-second capture friction, local-first privacy, and App Store subscription readiness**.
+We will build **Furlo v2.0** as a cross-platform **Flutter** mobile application in `/home/mustapha/Documents/Antigravity/finance_app`, engineered from Day 1 for **high retention, sub-5-second capture friction, local-first privacy, and App Store subscription readiness**.
 
 ---
 

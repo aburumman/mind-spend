@@ -16,7 +16,7 @@ In v1, we explored three standalone prototypes (*Behavioral Guardrail*, *Gamifie
 
 ---
 
-## 2. The Winning Unified Product ("MindSpend v2")
+## 2. The Winning Unified Product ("Furlo v2")
 
 ```mermaid
 flowchart TB

@@ -1,7 +1,7 @@
-# MindSpend — 60-Second Motion Graphics Explainer Video & Conversion Storyboard
+# Furlo — 60-Second Motion Graphics Explainer Video & Conversion Storyboard
 
-> **Asset Output:** [`docs/marketing/media/mindspend_explainer_60s.mp4`](media/mindspend_explainer_60s.mp4) (`1920×1080` Full HD, `30 fps`, `60.0s`, H.264 + synthesized ambient fintech audio & UI SFX)
-> **Conversion Goal:** Maximize **Visitor → Free Guest Start / Wave 1 Trial Sign-Up** on `mindspend.app`, Product Hunt, YouTube, LinkedIn, X, and App Store previews.
+> **Asset Output:** [`docs/marketing/media/furlo_explainer_60s.mp4`](media/furlo_explainer_60s.mp4) (`1920×1080` Full HD, `30 fps`, `60.0s`, H.264 + synthesized ambient fintech audio & UI SFX)
+> **Conversion Goal:** Maximize **Visitor → Free Guest Start / Wave 1 Trial Sign-Up** on `enclined.com/furlo`, Product Hunt, YouTube, LinkedIn, X, and App Store previews.
 
 ---
 
@@ -51,12 +51,12 @@ Every 5–10 second beat is engineered to remove a specific psychological blocke
 
 ---
 
-### Scene 3 — `0:12 – 0:19` | Meet MindSpend (< 90s Guest Setup)
+### Scene 3 — `0:12 – 0:19` | Meet Furlo (< 90s Guest Setup)
 - **On-Screen Motion Graphics:**
-  - **MindSpend** emerald-violet emblem springs in with clean tagline: **"Stop impulse spending in 24 hours."**
+  - **Furlo** emerald-violet emblem springs in with clean tagline: **"Stop impulse spending in 24 hours."**
   - Sleek dark smartphone glides up on the right showing **`$50.00 Safe to Spend Today`** with a live circular emerald gauge animating smoothly from `0% → 78%`.
   - Three trust badges pop in on the left: **`✓ Zero Signup Wall`** · **`✓ Zero Bank Logins`** · **`✓ 100% On-Device Privacy`**.
-- **Voiceover (VO):** *"Meet MindSpend — the calm, 100% private spending shield you set up in under 90 seconds. Zero bank logins. Zero signup wall."*
+- **Voiceover (VO):** *"Meet Furlo — the calm, 100% private spending shield you set up in under 90 seconds. Zero bank logins. Zero signup wall."*
 - **Audio / SFX:** Warm uplifting marimba arpeggio + subtle pop ticks for each trust badge.
 
 ---
@@ -74,7 +74,7 @@ Every 5–10 second beat is engineered to remove a specific psychological blocke
 
 ### Scene 5 — `0:30 – 0:39` | Built for Real Humans (Smart Weekend Buffer & Anti-Shame)
 - **On-Screen Motion Graphics:**
-  - Clean 7-day bar chart morphs smoothly from a flat rigid line into MindSpend's **Smart Weekend Buffer**:
+  - Clean 7-day bar chart morphs smoothly from a flat rigid line into Furlo's **Smart Weekend Buffer**:
     - **Mon – Thu:** `$42.50/day (0.85x)` in calm slate-emerald
     - **Fri – Sun:** `$60.00/day (1.20x)` rising smoothly in vibrant emerald
     - Badge locks in: **`Exact $350/wk Total — Zero Friday Guilt`**
@@ -88,7 +88,7 @@ Every 5–10 second beat is engineered to remove a specific psychological blocke
 - **On-Screen Motion Graphics:**
   - Animated glowing **Subscription Vampire Radar** circular sweep rotates across the left panel, pinging 3 recurring charges (`Streaming Pro $20/mo`, `Mystery Box $29/mo`, `Unused App $15/mo` = **`$768/yr`**).
   - At `0:43`, an animated **`Slay`** tap strikes through `Mystery Box` → Emerald savings badge illuminates: **`+$348/yr Slayed & Saved!`**.
-  - Bottom privacy bar: **`🧠 On-Device Spending Pattern Coach`** · **`🔒 Encrypted MSBK1 Backups`**.
+  - Bottom privacy bar: **`🧠 On-Device Spending Pattern Coach`** · **`🔒 Encrypted FLBK1 Backups`**.
 - **Voiceover (VO):** *"Spot late-night triggers with your On-Device Pattern Coach, and slay forgotten recurring drains with Subscription Vampire Radar—all 100% locally on your device."*
 - **Audio / SFX:** Soft sonar radar ping → clean crisp swipe-slay tone at `0:43`.
 
@@ -97,7 +97,7 @@ Every 5–10 second beat is engineered to remove a specific psychological blocke
 ### Scene 7 — `0:47 – 0:53` | Sunday Impulse Rescue Receipt & 4 Themes
 - **On-Screen Motion Graphics:**
   - Crisp thermal-style **Sunday Impulse Rescue Receipt** rises center-left (`Items Resisted: 4`, `Total Rescued: $284.00`, `🔥 12-Day Streak`, `Archetype: Vault Guardian`).
-  - Right panel displays MindSpend's **4 WCAG-AA Themes** lighting up in sequence: **Emerald Mint**, **Warm Oatmeal**, **Nordic Frost**, **Neon Cyber**.
+  - Right panel displays Furlo's **4 WCAG-AA Themes** lighting up in sequence: **Emerald Mint**, **Warm Oatmeal**, **Nordic Frost**, **Neon Cyber**.
 - **Voiceover (VO):** *"Every Sunday, celebrate your wins with a shareable Impulse Rescue Receipt—styled in four calm themes."*
 - **Audio / SFX:** Soft paper-receipt glide + warm chord lift.
 
@@ -109,9 +109,9 @@ Every 5–10 second beat is engineered to remove a specific psychological blocke
     - Live scarcity meter fills to **`74 / 100 Spots Claimed • Only 26 Left`**
     - Hero typography: **`60 DAYS FREE`** → **`$2/mo Locked Forever`** *(or `$19/yr`)*
     - ROI anchor sub-line: **`Resisting ONE $25 impulse pays for an entire year.`**
-    - Gently pulsing emerald CTA pill: **`Start Free at mindspend.app →`**
+    - Gently pulsing emerald CTA pill: **`Start Free at enclined.com/furlo →`**
     - Footer strip: `Free Core Forever • 3 Golden Ticket Invites • Cancel in 1 Tap`
-- **Voiceover (VO):** *"Claim one of our first 100 Wave 1 Founder spots: 60 days free, then just $2 a month locked forever. Start free in 90 seconds at mindspend.app."*
+- **Voiceover (VO):** *"Claim one of our first 100 Wave 1 Founder spots: 60 days free, then just $2 a month locked forever. Start free in 90 seconds at enclined.com/furlo."*
 - **Audio / SFX:** Warm resolving Emerald-Gold chord + clean fade out at `0:59.5`.
 
 ---

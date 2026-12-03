@@ -1,4 +1,4 @@
-# MindSpend v2.0: High-Converting Onboarding, Retention Choreography & User Guides
+# Furlo v2.0: High-Converting Onboarding, Retention Choreography & User Guides
 
 **Design Philosophy:** The best consumer apps don't explain features—they **diagnose a painful problem**, **quantify the hidden cost**, **let the user feel an instant win**, and **lock in a daily habit anchor**—all within 90 seconds and with zero bank logins.
 
@@ -40,7 +40,7 @@ flowchart LR
 
 ## 2. Retention Notification Choreography (First 7 Days)
 
-Notifications are the #1 retention lever—and the #1 reason people uninstall if spammed. MindSpend sends **high-signal, emotionally warm nudges** tailored to the Danger Zone chosen in Step 2:
+Notifications are the #1 retention lever—and the #1 reason people uninstall if spammed. Furlo sends **high-signal, emotionally warm nudges** tailored to the Danger Zone chosen in Step 2:
 
 | Timing | Trigger | Copy Example | Action Buttons (OS Rich Notification) |
 | :--- | :--- | :--- | :--- |
@@ -58,12 +58,12 @@ Notifications are the #1 retention lever—and the #1 reason people uninstall if
 ### Guide 1: The 3-Second Daily Ritual
 You do **not** need to track every penny like an accountant.
 - **Morning (2 seconds):** Glance at your Home Screen Widget to see your calm **Safe-to-Spend** number.
-- **Tempted Online (3 seconds):** Tap `Share → Park in MindSpend Vault`. Close the shopping app. Let the 24-hour timer fight the impulse for you.
+- **Tempted Online (3 seconds):** Tap `Share → Park in Furlo Vault`. Close the shopping app. Let the 24-hour timer fight the impulse for you.
 - **Evening 8:30 PM (10 seconds):** Tap **No-Spend Day** or tap 1–2 quick chips (`$15 Dining • Want`). Done!
 
 ### Guide 2: What Happens If I Overspend? (Zero Shame)
 - Your **Check-In Streak does NOT break** as long as you log honestly!
-- MindSpend gently **auto-smooths** any overspend over the remaining days of the month (e.g., `$20` over today = just `-$2/day` for the next 10 days).
+- Furlo gently **auto-smooths** any overspend over the remaining days of the month (e.g., `$20` over today = just `-$2/day` for the next 10 days).
 - Planning a birthday dinner or concert? Activate one of your **2 Monthly Splurge Passes** to enjoy the night guilt-free.
 
 ### Guide 3: How Vault Buddy Works

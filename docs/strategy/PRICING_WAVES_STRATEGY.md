@@ -1,4 +1,4 @@
-# MindSpend — Founding Wave Pricing Strategy (Milestone Rollout)
+# Furlo — Founding Wave Pricing Strategy (Milestone Rollout)
 
 **Core Philosophy:** Reward our earliest believers with unbeatable **locked-in-for-life pricing** and generous trials while we validate retention, collect 4.8★ reviews, and ignite word-of-mouth—then step prices up transparently as each user milestone fills.
 
@@ -33,7 +33,7 @@
 
 ### Improvement 3: "Golden Ticket" Founding Invites (Turns Pricing Into Viral Acquisition)
 - Give every Wave 1–3 user **3 Golden Tickets** to gift their exact locked-in rate (`$2/mo + 60 days free`) to friends or their Vault Buddy *even after their wave closes*.
-- Creates an organic reason to share MindSpend in group chats, Reddit, and TikTok comments (`"I still have 2 Founding $2/mo invites left"`).
+- Creates an organic reason to share Furlo in group chats, Reddit, and TikTok comments (`"I still have 2 Founding $2/mo invites left"`).
 
 ### Improvement 4: Prevent 60-Day / 40-Day Trial Amnesia (Savings Proof Checkpoints)
 - Long trials (`40–60 days`) can convert *worse* than shorter trials if users forget the value they received before billing kicks in.

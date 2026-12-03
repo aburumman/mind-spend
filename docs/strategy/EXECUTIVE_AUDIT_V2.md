@@ -11,11 +11,11 @@
 If we want a category-defining mobile app—not a cute indie side project—we must ruthlessly fix the structural traps in v1:
 
 ### Flaw 1: The "Manual Logging Cliff" (Guaranteed Day-4 Churn)
-- **What v1 assumes:** Users will voluntarily open MindSpend 3–5 times a day to manually type `$3.30 — Morning Latte — Want — Social`.
+- **What v1 assumes:** Users will voluntarily open Furlo 3–5 times a day to manually type `$3.30 — Morning Latte — Want — Social`.
 - **The 200M-user reality:** Manual expense entry has a **<9% Day-30 retention rate** across the entire App Store. Even disciplined people forget on Day 3, feel guilty on Day 4, see a stale "Safe-to-Spend" balance on Day 5, and uninstall on Day 6.
 - **v2 Fix — Zero-Friction Capture Architecture:**
   1. **iOS / Android Home Screen & Lock Screen Widgets:** Glanceable Safe-to-Spend ring + 1-tap quick-add amounts (`+$5`, `+$15`, `+$25`) without even opening the app.
-  2. **OS Share Sheet ("Share to Vault"):** When tempted on Amazon, TikTok Shop, or Safari/Chrome, tap `Share → Park in MindSpend Vault`. It auto-scrapes product title, image, and price in 1 tap.
+  2. **OS Share Sheet ("Share to Vault"):** When tempted on Amazon, TikTok Shop, or Safari/Chrome, tap `Share → Park in Furlo Vault`. It auto-scrapes product title, image, and price in 1 tap.
   3. **Apple Pay / Google Wallet Automation (iOS Shortcuts & Android Notification Listener):** Automatic local capture of tap-to-pay receipts (zero bank credentials required, 100% on-device privacy!) followed by a 1-tap lock-screen rich notification: *"Spent $14.20 at Sweetgreen — [🥖 Need] [⭐ Want]"*.
   4. **2-Minute Evening Wind-Down Ritual (Instead of 5x/day logging):** One warm 8:30 PM check-in ("Did you have a No-Spend Day or log 2 quick taps?") builds a genuine daily habit anchor.
 
@@ -60,7 +60,7 @@ If we want a category-defining mobile app—not a cute indie side project—we m
 ### Flaw 6: Under-Engineered Viral & Paid Growth Engine
 - **What v1 proposed:** "Post on TikTok and Reddit." That's a wish, not a growth engine.
 - **v2 Fix — 4 Engineered Growth Loops:**
-  1. **The "Impulse Receipt" Viral Card (Organic Loop):** Every Sunday night, MindSpend generates a Spotify-Wrapped-style thermal paper receipt: *"MY IMPULSE RESCUE RECEIPT — 3 Items Resisted — $184.50 Saved — Top Weakness: 11 PM Scroll"*. Built for TikTok/IG Stories with a subtle `mindspend.app` watermark.
+  1. **The "Impulse Receipt" Viral Card (Organic Loop):** Every Sunday night, Furlo generates a Spotify-Wrapped-style thermal paper receipt: *"MY IMPULSE RESCUE RECEIPT — 3 Items Resisted — $184.50 Saved — Top Weakness: 11 PM Scroll"*. Built for TikTok/IG Stories with a subtle `enclined.com/furlo` watermark.
   2. **The "Impulse Accountability Buddy" Loop (K-Factor Driver):** Invite a partner or best friend as your *Vault Buddy*. When you park a $120 item in the Vault, your buddy gets a playful push notification: *"Maya wants to buy $120 sneakers at 11:30 PM. Vote: [🔥 Talk Her Out of It] [✅ Worth It]"*. (Built-in viral invite loop!)
   3. **UGC Creator Affiliate Program ("De-Influencing Creators"):** Pay micro-creators ($100 base + $2/1K views CPM or 30% rev-share) to film 15-second POV videos using the Share-to-Vault feature on viral TikTok Shop items.
   4. **Web-to-App Quiz Funnel (Bypassing App Store Tax + Better Attribution):** Run Meta/TikTok ads to a web quiz (*"Take the 60-Second Impulse Spending Audit"*) → collect email + Stripe checkout (only 2.9% fee vs. Apple's 30%!) → deep-link straight into the Flutter app.
@@ -90,7 +90,7 @@ If we want a category-defining mobile app—not a cute indie side project—we m
 1. **[EXECUTIVE_AUDIT_V2.md](file:///home/mustapha/Documents/Antigravity/finance_app/EXECUTIVE_AUDIT_V2.md)** *(New)* — This brutal teardown and v1→v2 transformation blueprint.
 2. **[PRD_AND_STRATEGY.md](file:///home/mustapha/Documents/Antigravity/finance_app/PRD_AND_STRATEGY.md)** *(Overhauled to v2.0)* — Upgraded positioning, zero-friction capture system, forgiving habit psychology, Vault Buddy social loop, $59.99/yr + Web-to-App monetization architecture, full GTM playbook, analytics event taxonomy, and 90-day experiment backlog.
 3. **[ONBOARDING_AND_GUIDES.md](file:///home/mustapha/Documents/Antigravity/finance_app/ONBOARDING_AND_GUIDES.md)** *(Overhauled to v2.0)* — 9-step high-converting Quiz-to-Personalization funnel, Annual Impulse Leak calculator, Dream Goal conversion, Press-and-Hold Commitment Pledge, Transparent 7-Day Trial Paywall, and retention push-notification choreography.
-4. **[PROTOTYPE_OFFERS_COMPARISON.md](file:///home/mustapha/Documents/Antigravity/finance_app/PROTOTYPE_OFFERS_COMPARISON.md)** *(Overhauled to v2.0)* — Synthesizes the 3 prototypes into a single **Winning Unified Product Architecture** ("MindSpend v2") with phased V1 → V2 → V3 roadmap and unit economics breakdown.
+4. **[PROTOTYPE_OFFERS_COMPARISON.md](file:///home/mustapha/Documents/Antigravity/finance_app/PROTOTYPE_OFFERS_COMPARISON.md)** *(Overhauled to v2.0)* — Synthesizes the 3 prototypes into a single **Winning Unified Product Architecture** ("Furlo v2") with phased V1 → V2 → V3 roadmap and unit economics breakdown.
 5. **[IMPLEMENTATION_PLAN.md](file:///home/mustapha/Documents/Antigravity/finance_app/IMPLEMENTATION_PLAN.md)** *(Overhauled to v2.0)* — Updated Flutter architecture incorporating Home Widgets, Share-to-Vault intent handling, local scheduled notifications (8 PM check-in & 24h Vault expiry), RevenueCat paywall readiness, and analytics hooks.
 6. **[onboarding_prototype.html](file:///home/mustapha/Documents/Antigravity/finance_app/onboarding_prototype.html)** *(Overhauled to v2.0)* — Interactive high-converting onboarding flow featuring the **Annual Impulse Leak Calculator**, **Dream Goal Visualizer**, **Press-and-Hold Commitment Pledge**, and **Transparent 7-Day Trial Timeline Paywall** (with automatic downsell demo).
 7. **[prototype.html](file:///home/mustapha/Documents/Antigravity/finance_app/prototype.html)** *(Overhauled to v2.0)* — Upgraded main app prototype featuring **Forgiving Check-In Streaks + Splurge Passes**, **1-Tap Quick-Log Chips**, **Vault Buddy Voting**, **Auto-Smoothed Safe-to-Spend**, and a **Shareable Impulse Rescue Receipt** generator!
