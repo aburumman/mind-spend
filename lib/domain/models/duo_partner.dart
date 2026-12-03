@@ -1,4 +1,4 @@
-/// Paired partner/accountability buddy for MindSpend Duo shared goals & votes.
+/// Paired partner/accountability buddy for Furlo Duo shared goals & votes.
 class DuoPartnerProfile {
   const DuoPartnerProfile({
     required this.id,

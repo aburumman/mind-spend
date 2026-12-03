@@ -17,9 +17,9 @@ class FlutterLocalNotificationService implements NotificationService {
   static const int _eveningWindDownId = 1001;
   static const int _trialTrustReminderId = 1002;
 
-  static const String _vaultChannelId = 'mindspend_vault_expiry';
-  static const String _habitChannelId = 'mindspend_wind_down';
-  static const String _trialChannelId = 'mindspend_trial_trust';
+  static const String _vaultChannelId = 'furlo_vault_expiry';
+  static const String _habitChannelId = 'furlo_wind_down';
+  static const String _trialChannelId = 'furlo_trial_trust';
 
   final FlutterLocalNotificationsPlugin _plugin;
   bool _initialized = false;
@@ -40,7 +40,7 @@ class FlutterLocalNotificationService implements NotificationService {
           requestBadgePermission: false,
           requestSoundPermission: false,
         ),
-        linux: LinuxInitializationSettings(defaultActionName: 'Open MindSpend'),
+        linux: LinuxInitializationSettings(defaultActionName: 'Open Furlo'),
       );
       await _plugin.initialize(settings: settings);
       _initialized = true;

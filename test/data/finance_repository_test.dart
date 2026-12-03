@@ -1,14 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mindspend/data/repositories/finance_repository.dart';
-import 'package:mindspend/data/services/analytics_service.dart';
-import 'package:mindspend/data/services/local_storage_service.dart';
-import 'package:mindspend/data/services/notification_service.dart';
-import 'package:mindspend/data/services/subscription_service.dart';
-import 'package:mindspend/domain/models/budget_settings.dart';
-import 'package:mindspend/domain/models/founding_wave.dart';
-import 'package:mindspend/domain/models/impulse_item.dart';
-import 'package:mindspend/domain/models/transaction_item.dart';
-import 'package:mindspend/ui/core/theme/app_theme.dart';
+import 'package:furlo/data/repositories/finance_repository.dart';
+import 'package:furlo/data/services/analytics_service.dart';
+import 'package:furlo/data/services/local_storage_service.dart';
+import 'package:furlo/data/services/notification_service.dart';
+import 'package:furlo/data/services/subscription_service.dart';
+import 'package:furlo/domain/models/budget_settings.dart';
+import 'package:furlo/domain/models/founding_wave.dart';
+import 'package:furlo/domain/models/impulse_item.dart';
+import 'package:furlo/domain/models/transaction_item.dart';
+import 'package:furlo/ui/core/theme/app_theme.dart';
 
 void main() {
   group('FinanceRepository', () {

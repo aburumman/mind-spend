@@ -1,16 +1,16 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mindspend/main.dart';
+import 'package:furlo/main.dart';
 
 void main() {
-  testWidgets('MindSpendApp renders 4-tab shell and switches themes live', (
+  testWidgets('FurloApp renders 4-tab shell and switches themes live', (
     WidgetTester tester,
   ) async {
     tester.view.physicalSize = const Size(430, 932);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(MindSpendApp.inMemory(skipOnboarding: true));
+    await tester.pumpWidget(FurloApp.inMemory(skipOnboarding: true));
 
     expect(find.text("Today's Guardrail"), findsOneWidget);
     expect(find.textContaining('DAILY SAFE-TO-SPEND'), findsOneWidget);

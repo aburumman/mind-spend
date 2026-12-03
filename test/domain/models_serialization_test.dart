@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mindspend/domain/models/budget_settings.dart';
-import 'package:mindspend/domain/models/impulse_item.dart';
-import 'package:mindspend/domain/models/transaction_item.dart';
-import 'package:mindspend/domain/models/user_habit_state.dart';
+import 'package:furlo/domain/models/budget_settings.dart';
+import 'package:furlo/domain/models/impulse_item.dart';
+import 'package:furlo/domain/models/transaction_item.dart';
+import 'package:furlo/domain/models/user_habit_state.dart';
 
 void main() {
   group('Domain model JSON serialization', () {

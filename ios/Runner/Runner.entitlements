@@ -4,12 +4,12 @@
 <dict>
 	<key>com.apple.security.application-groups</key>
 	<array>
-		<string>group.app.mindspend.widgets</string>
+		<string>group.com.enclined.furlo.widgets</string>
 	</array>
 	<key>com.apple.developer.associated-domains</key>
 	<array>
-		<string>applinks:mindspend.app</string>
-		<string>appclips:mindspend.app</string>
+		<string>applinks:enclined.com</string>
+		<string>appclips:enclined.com</string>
 	</array>
 </dict>
 </plist>

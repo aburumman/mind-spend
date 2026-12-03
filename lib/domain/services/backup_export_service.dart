@@ -3,13 +3,13 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 
-/// Authenticated, passphrase-encrypted portable backup service (`MSBK1:<b64>`).
+/// Authenticated, passphrase-encrypted portable backup service (`FLBK1:<b64>`).
 /// Enables zero-trust encrypted local export & cloud backup without requiring
 /// a central server or exposing raw financial JSON.
 class BackupExportService {
   const BackupExportService();
 
-  static const String _prefix = 'MSBK1:';
+  static const String _prefix = 'FLBK1:';
 
   /// Encrypts [payload] JSON using a random 16-byte salt, SHA-256 CTR-style
   /// keystream derived from [passphrase], and a SHA-256 HMAC authentication tag.
@@ -37,7 +37,7 @@ class BackupExportService {
     return '$_prefix${base64UrlEncode(envelope)}';
   }
 
-  /// Verifies the HMAC tag and decrypts an `MSBK1:` backup string.
+  /// Verifies the HMAC tag and decrypts an `FLBK1:` backup string.
   /// Throws [FormatException] if the passphrase is wrong or data is tampered.
   Map<String, Object?> importEncrypted({
     required String encoded,
@@ -45,7 +45,7 @@ class BackupExportService {
   }) {
     final trimmed = encoded.trim();
     if (!trimmed.startsWith(_prefix)) {
-      throw const FormatException('Invalid MindSpend backup prefix.');
+      throw const FormatException('Invalid Furlo backup prefix.');
     }
 
     final raw = base64Url.decode(trimmed.substring(_prefix.length));

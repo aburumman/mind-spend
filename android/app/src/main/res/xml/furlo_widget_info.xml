@@ -5,6 +5,6 @@
     android:targetCellWidth="3"
     android:targetCellHeight="2"
     android:updatePeriodMillis="1800000"
-    android:initialLayout="@layout/mindspend_widget_layout"
+    android:initialLayout="@layout/furlo_widget_layout"
     android:resizeMode="horizontal|vertical"
     android:widgetCategory="home_screen" />

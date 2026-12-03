@@ -592,7 +592,7 @@ class _ReceiptRow extends StatelessWidget {
 
   final String label;
   final String value;
-  final MindSpendPalette palette;
+  final FurloPalette palette;
   final bool highlight;
 
   @override

@@ -27,7 +27,9 @@ abstract interface class BillingBridgeService {
 
 /// Production [BillingBridgeService] powered by `package:url_launcher`.
 class UrlLauncherBillingBridge implements BillingBridgeService {
-  const UrlLauncherBillingBridge({this.baseOrigin = 'https://mindspend.app'});
+  const UrlLauncherBillingBridge({
+    this.baseOrigin = 'https://enclined.com/furlo',
+  });
 
   final String baseOrigin;
 

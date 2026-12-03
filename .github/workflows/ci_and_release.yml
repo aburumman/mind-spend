@@ -1,4 +1,4 @@
-name: MindSpend CI & Mobile Release Builds
+name: Furlo CI & Mobile Release Builds
 
 on:
   push:
@@ -23,7 +23,7 @@ jobs:
       - run: flutter build web --release
       - uses: actions/upload-artifact@v4
         with:
-          name: mindspend-web-release
+          name: furlo-web-release
           path: build/web
 
   android_build:
@@ -45,7 +45,7 @@ jobs:
       - run: flutter build appbundle --release
       - uses: actions/upload-artifact@v4
         with:
-          name: mindspend-android-binaries
+          name: furlo-android-binaries
           path: |
             build/app/outputs/flutter-apk/app-release.apk
             build/app/outputs/bundle/release/app-release.aab

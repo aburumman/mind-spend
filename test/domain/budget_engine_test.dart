@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mindspend/domain/models/budget_settings.dart';
-import 'package:mindspend/domain/models/transaction_item.dart';
-import 'package:mindspend/domain/services/budget_engine.dart';
+import 'package:furlo/domain/models/budget_settings.dart';
+import 'package:furlo/domain/models/transaction_item.dart';
+import 'package:furlo/domain/services/budget_engine.dart';
 
 void main() {
   group('BudgetEngine', () {

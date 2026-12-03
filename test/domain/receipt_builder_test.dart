@@ -1,15 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mindspend/domain/models/budget_settings.dart';
-import 'package:mindspend/domain/models/impulse_item.dart';
-import 'package:mindspend/domain/models/transaction_item.dart';
-import 'package:mindspend/domain/models/user_habit_state.dart';
-import 'package:mindspend/domain/services/receipt_builder.dart';
+import 'package:furlo/domain/models/budget_settings.dart';
+import 'package:furlo/domain/models/impulse_item.dart';
+import 'package:furlo/domain/models/transaction_item.dart';
+import 'package:furlo/domain/models/user_habit_state.dart';
+import 'package:furlo/domain/services/receipt_builder.dart';
 
 void main() {
   group('ReceiptBuilder', () {
     const builder = ReceiptBuilder();
 
-    test('generates archetype, totals, and shareable text with mindspend.app watermark', () {
+    test('generates archetype, totals, and shareable text with enclined.com/furlo watermark', () {
       final now = DateTime(2026, 11, 22, 18, 0);
       final items = <ImpulseItem>[
         ImpulseItem(
@@ -53,9 +53,9 @@ void main() {
       expect(receipt.spendingArchetype, equals('Late-Night Scroll Ninja'));
 
       final text = receipt.toShareableText();
-      expect(text, contains('MINDSPEND IMPULSE RECEIPT'));
+      expect(text, contains('FURLO IMPULSE RECEIPT'));
       expect(text, contains(r'$130.00'));
-      expect(text, contains('mindspend.app'));
+      expect(text, contains('enclined.com/furlo'));
     });
   });
 }

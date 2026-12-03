@@ -4,7 +4,7 @@
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
 
     <application
-        android:label="MindSpend"
+        android:label="Furlo"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
@@ -25,42 +25,42 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
 
-            <!-- Phase 2: OS Share Sheet ("Share to MindSpend Vault" from Amazon/TikTok/Chrome) -->
+            <!-- Phase 2: OS Share Sheet ("Share to Furlo Vault" from Amazon/TikTok/Chrome) -->
             <intent-filter>
                 <action android:name="android.intent.action.SEND"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <data android:mimeType="text/plain"/>
             </intent-filter>
 
-            <!-- Phase 2: Custom Deep Links (mindspend://vault, mindspend://buddy-vote, mindspend://founder-invite) -->
+            <!-- Phase 2: Custom Deep Links (furlo://vault, furlo://buddy-vote, furlo://founder-invite) -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="mindspend"/>
+                <data android:scheme="furlo"/>
             </intent-filter>
 
-            <!-- Phase 2: Android App Links for mindspend.app -->
+            <!-- Phase 2: Android App Links for enclined.com/furlo -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
-                <data android:scheme="https" android:host="mindspend.app" android:pathPrefix="/vault"/>
-                <data android:scheme="https" android:host="mindspend.app" android:pathPrefix="/vote"/>
-                <data android:scheme="https" android:host="mindspend.app" android:pathPrefix="/founder-invite"/>
+                <data android:scheme="https" android:host="enclined.com" android:pathPrefix="/furlo/vault"/>
+                <data android:scheme="https" android:host="enclined.com" android:pathPrefix="/furlo/vote"/>
+                <data android:scheme="https" android:host="enclined.com" android:pathPrefix="/furlo/founder-invite"/>
             </intent-filter>
         </activity>
 
         <!-- Phase 2: Android Home Screen Safe-to-Spend Widget -->
         <receiver
-            android:name=".MindSpendWidgetProvider"
+            android:name=".FurloWidgetProvider"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/mindspend_widget_info"/>
+                android:resource="@xml/furlo_widget_info"/>
         </receiver>
 
         <!-- Don't delete the meta-data below.

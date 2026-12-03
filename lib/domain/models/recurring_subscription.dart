@@ -8,7 +8,7 @@ enum RecurringCadence {
   final String displayLabel;
 }
 
-/// Immutable recurring charge tracked by MindSpend's Subscription Vampire Radar.
+/// Immutable recurring charge tracked by Furlo's Subscription Vampire Radar.
 class RecurringSubscription {
   const RecurringSubscription({
     required this.id,

@@ -25,7 +25,7 @@ class ParsedBuddyVoteLink {
 }
 
 /// Pure-Dart parser extracting product titles, dollar prices, and URLs from
-/// Amazon, TikTok Shop, Safari/Chrome shares, and `mindspend://` deep links.
+/// Amazon, TikTok Shop, Safari/Chrome shares, and `furlo://` deep links.
 class ShareIntentParser {
   const ShareIntentParser();
 
@@ -89,7 +89,7 @@ class ShareIntentParser {
     );
   }
 
-  /// Parses `mindspend://vault?title=...&price=...&url=...` deep links.
+  /// Parses `furlo://vault?title=...&price=...&url=...` deep links.
   ParsedShareTemptation? parseVaultDeepLink(Uri uri) {
     final isVault = uri.host == 'vault' || uri.pathSegments.contains('vault');
     if (!isVault) return null;
@@ -116,7 +116,7 @@ class ShareIntentParser {
     );
   }
 
-  /// Parses `mindspend://buddy-vote?itemId=...&vote=talkOutOfIt|worthIt`.
+  /// Parses `furlo://buddy-vote?itemId=...&vote=talkOutOfIt|worthIt`.
   ParsedBuddyVoteLink? parseBuddyVoteDeepLink(Uri uri) {
     final isVote =
         uri.host == 'buddy-vote' || uri.pathSegments.contains('buddy-vote');

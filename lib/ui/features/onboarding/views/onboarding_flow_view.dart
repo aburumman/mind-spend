@@ -168,7 +168,7 @@ class _OnboardingFlowViewState extends State<OnboardingFlowView> {
     );
   }
 
-  Widget _buildProgressHeader(MindSpendPalette p) {
+  Widget _buildProgressHeader(FurloPalette p) {
     final progress = _vm.step / OnboardingViewModel.totalProgressSteps;
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 10, 22, 4),
@@ -218,7 +218,7 @@ class _OnboardingFlowViewState extends State<OnboardingFlowView> {
     );
   }
 
-  Widget _buildCurrentStep(BuildContext context, MindSpendPalette p) {
+  Widget _buildCurrentStep(BuildContext context, FurloPalette p) {
     return switch (_vm.step) {
       0 => _buildGuestWelcomeStep(p),
       1 => _buildDiagnosisStep(p),
@@ -231,7 +231,7 @@ class _OnboardingFlowViewState extends State<OnboardingFlowView> {
     };
   }
 
-  Widget _buildGuestWelcomeStep(MindSpendPalette p) {
+  Widget _buildGuestWelcomeStep(FurloPalette p) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -311,7 +311,7 @@ class _OnboardingFlowViewState extends State<OnboardingFlowView> {
     );
   }
 
-  Widget _buildDiagnosisStep(MindSpendPalette p) {
+  Widget _buildDiagnosisStep(FurloPalette p) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -389,7 +389,7 @@ class _OnboardingFlowViewState extends State<OnboardingFlowView> {
     );
   }
 
-  Widget _buildLeakAndGoalStep(MindSpendPalette p) {
+  Widget _buildLeakAndGoalStep(FurloPalette p) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -518,7 +518,7 @@ class _OnboardingFlowViewState extends State<OnboardingFlowView> {
     );
   }
 
-  Widget _buildSmartPresetsStep(MindSpendPalette p) {
+  Widget _buildSmartPresetsStep(FurloPalette p) {
     const presets = <(String, String, int, bool)>[
       (
         '🌿 Chill Saver',
@@ -631,7 +631,7 @@ class _OnboardingFlowViewState extends State<OnboardingFlowView> {
     );
   }
 
-  Widget _buildParkRealTemptationStep(MindSpendPalette p) {
+  Widget _buildParkRealTemptationStep(FurloPalette p) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
@@ -768,7 +768,7 @@ class _OnboardingFlowViewState extends State<OnboardingFlowView> {
     );
   }
 
-  Widget _buildNotificationPrimingStep(MindSpendPalette p) {
+  Widget _buildNotificationPrimingStep(FurloPalette p) {
     final dollars = _formatDollars(_vm.firstItemPriceCents);
     const times = <(String, int, int)>[
       ('8:00 PM', 20, 0),
@@ -797,7 +797,7 @@ class _OnboardingFlowViewState extends State<OnboardingFlowView> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: <Widget>[
               Text(
-                '🛡️ MINDSPEND • IN 24 HOURS',
+                '🛡️ FURLO • IN 24 HOURS',
                 style: TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w800,
@@ -861,13 +861,13 @@ class _OnboardingFlowViewState extends State<OnboardingFlowView> {
     );
   }
 
-  Widget _buildCommitmentPledgeStep(MindSpendPalette p) {
+  Widget _buildCommitmentPledgeStep(FurloPalette p) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: <Widget>[
         _StepHeading(
           eyebrow: 'BEHAVIORAL LOCK-IN • +22% D7 RETENTION',
-          title: 'Sign your MindSpend Pledge',
+          title: 'Sign your Furlo Pledge',
           palette: p,
         ),
         const SizedBox(height: 16),
@@ -905,10 +905,7 @@ class _OnboardingFlowViewState extends State<OnboardingFlowView> {
     );
   }
 
-  Widget _buildFoundingWavePaywallStep(
-    BuildContext context,
-    MindSpendPalette p,
-  ) {
+  Widget _buildFoundingWavePaywallStep(BuildContext context, FurloPalette p) {
     final FoundingWavePlan wave = _vm.activeWave;
     final spotsLeft = wave.spotsRemaining(_vm.currentUserNumber);
     final annualDollars = _formatDollars(wave.annualPriceCents);
@@ -1105,7 +1102,7 @@ class _StepHeading extends StatelessWidget {
   final String eyebrow;
   final String title;
   final String? subtitle;
-  final MindSpendPalette palette;
+  final FurloPalette palette;
 
   @override
   Widget build(BuildContext context) {
@@ -1157,7 +1154,7 @@ class _InfoRowCard extends StatelessWidget {
   final String emoji;
   final String title;
   final String subtitle;
-  final MindSpendPalette palette;
+  final FurloPalette palette;
 
   @override
   Widget build(BuildContext context) {
@@ -1210,7 +1207,7 @@ class _SelectableCard extends StatelessWidget {
   });
 
   final bool selected;
-  final MindSpendPalette palette;
+  final FurloPalette palette;
   final VoidCallback onTap;
   final Widget child;
 
@@ -1272,7 +1269,7 @@ class _TimelinePoint extends StatelessWidget {
   final String emoji;
   final String title;
   final String detail;
-  final MindSpendPalette palette;
+  final FurloPalette palette;
 
   @override
   Widget build(BuildContext context) {
@@ -1313,7 +1310,7 @@ class _CommitmentPledgeButton extends StatefulWidget {
     required this.onSigned,
   });
 
-  final MindSpendPalette palette;
+  final FurloPalette palette;
   final VoidCallback onSigned;
 
   @override
@@ -1350,7 +1347,7 @@ class _CommitmentPledgeButtonState extends State<_CommitmentPledgeButton>
     final p = widget.palette;
     return Semantics(
       button: true,
-      label: 'Sign MindSpend commitment pledge',
+      label: 'Sign Furlo commitment pledge',
       hint: 'Press and hold, or tap to sign',
       onTap: widget.onSigned,
       onLongPress: widget.onSigned,

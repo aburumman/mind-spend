@@ -20,7 +20,7 @@ class VaultResolutionResult {
   final TransactionItem? createdTransaction;
 }
 
-/// Pure-Dart domain engine enforcing MindSpend's forgiving habit psychology:
+/// Pure-Dart domain engine enforcing Furlo's forgiving habit psychology:
 /// - Check-In Streaks reward honesty (not perfection)
 /// - Monthly Splurge Passes reset cleanly each calendar month
 /// - 72-Hour Silence Detector offers a zero-shame Fresh Slate while

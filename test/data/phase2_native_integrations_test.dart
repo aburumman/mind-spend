@@ -1,17 +1,17 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mindspend/data/repositories/finance_repository.dart';
-import 'package:mindspend/data/services/analytics_service.dart';
-import 'package:mindspend/data/services/billing_bridge_service.dart';
-import 'package:mindspend/data/services/flutter_local_notification_service.dart';
-import 'package:mindspend/data/services/home_widget_sync_service.dart';
-import 'package:mindspend/data/services/local_storage_service.dart';
-import 'package:mindspend/data/services/notification_service.dart';
-import 'package:mindspend/data/services/subscription_service.dart';
-import 'package:mindspend/domain/models/founding_wave.dart';
-import 'package:mindspend/domain/models/impulse_item.dart';
-import 'package:mindspend/domain/models/transaction_item.dart';
-import 'package:mindspend/domain/services/share_intent_parser.dart';
-import 'package:mindspend/ui/core/theme/app_theme.dart';
+import 'package:furlo/data/repositories/finance_repository.dart';
+import 'package:furlo/data/services/analytics_service.dart';
+import 'package:furlo/data/services/billing_bridge_service.dart';
+import 'package:furlo/data/services/flutter_local_notification_service.dart';
+import 'package:furlo/data/services/home_widget_sync_service.dart';
+import 'package:furlo/data/services/local_storage_service.dart';
+import 'package:furlo/data/services/notification_service.dart';
+import 'package:furlo/data/services/subscription_service.dart';
+import 'package:furlo/domain/models/founding_wave.dart';
+import 'package:furlo/domain/models/impulse_item.dart';
+import 'package:furlo/domain/models/transaction_item.dart';
+import 'package:furlo/domain/services/share_intent_parser.dart';
+import 'package:furlo/ui/core/theme/app_theme.dart';
 
 void main() {
   group('ShareIntentParser', () {
@@ -44,9 +44,9 @@ void main() {
       },
     );
 
-    test('parses mindspend://vault and mindspend://buddy-vote deep links', () {
+    test('parses furlo://vault and furlo://buddy-vote deep links', () {
       final vaultUri = Uri.parse(
-        'mindspend://vault?title=Espresso+Machine&price=189.50&url=https://amazon.com/dp/1',
+        'furlo://vault?title=Espresso+Machine&price=189.50&url=https://amazon.com/dp/1',
       );
       final vaultParsed = parser.parseVaultDeepLink(vaultUri);
       expect(vaultParsed, isNotNull);
@@ -55,7 +55,7 @@ void main() {
       expect(vaultParsed.sourceUrl, equals('https://amazon.com/dp/1'));
 
       final voteUri = Uri.parse(
-        'mindspend://buddy-vote?itemId=imp_42&vote=talkOutOfIt',
+        'furlo://buddy-vote?itemId=imp_42&vote=talkOutOfIt',
       );
       final voteParsed = parser.parseBuddyVoteDeepLink(voteUri);
       expect(voteParsed, isNotNull);
@@ -119,8 +119,8 @@ void main() {
           wave: FoundingWavePricing.wave1,
           cycle: BillingCycle.annual,
         );
-        expect(checkout.host, equals('mindspend.app'));
-        expect(checkout.path, equals('/checkout'));
+        expect(checkout.host, equals('enclined.com'));
+        expect(checkout.path, equals('/furlo/checkout'));
         expect(checkout.queryParameters['wave'], equals('1'));
         expect(checkout.queryParameters['trial_days'], equals('60'));
         expect(checkout.queryParameters['price_cents'], equals('1900'));
@@ -136,7 +136,7 @@ void main() {
           createdAt: DateTime(2026, 11, 20),
         );
         final voteUri = bridge.buildBuddyVoteShareUri(item);
-        expect(voteUri.path, equals('/vote'));
+        expect(voteUri.path, equals('/furlo/vote'));
         expect(voteUri.queryParameters['itemId'], equals('imp_9'));
         expect(voteUri.queryParameters['price'], equals('499.00'));
 
@@ -144,7 +144,7 @@ void main() {
           waveNumber: 1,
           referralCode: 'FOUNDER-W1',
         );
-        expect(ticketUri.path, equals('/founder-invite'));
+        expect(ticketUri.path, equals('/furlo/founder-invite'));
         expect(ticketUri.queryParameters['wave'], equals('1'));
       },
     );

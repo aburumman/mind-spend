@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mindspend/domain/models/founding_wave.dart';
+import 'package:furlo/domain/models/founding_wave.dart';
 
 void main() {
   group('FoundingWavePricing', () {

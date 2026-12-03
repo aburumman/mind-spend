@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mindspend/main.dart';
+import 'package:furlo/main.dart';
 
 void main() {
   Future<void> tapSafe(WidgetTester tester, Finder finder) async {
@@ -17,7 +17,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
 
-      await tester.pumpWidget(MindSpendApp.inMemory(skipOnboarding: true));
+      await tester.pumpWidget(FurloApp.inMemory(skipOnboarding: true));
 
       // 1. Dashboard: initial Safe-to-Spend is $50.00; tap +$5 Coffee -> $45.00
       expect(find.byKey(const Key('dashboard_safe_to_spend')), findsOneWidget);

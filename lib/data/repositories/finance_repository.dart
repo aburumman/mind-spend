@@ -17,8 +17,8 @@ import '../services/notification_service.dart';
 import '../services/subscription_service.dart';
 
 /// Immutable snapshot of all persisted user state loaded by [FinanceRepository].
-class MindSpendStateSnapshot {
-  const MindSpendStateSnapshot({
+class FurloStateSnapshot {
+  const FurloStateSnapshot({
     required this.settings,
     required this.transactions,
     required this.impulseItems,
@@ -41,7 +41,7 @@ class MindSpendStateSnapshot {
   final DuoPartnerProfile? duoPartner;
 }
 
-/// Single source of truth for MindSpend's local-first state, bridging domain
+/// Single source of truth for Furlo's local-first state, bridging domain
 /// engines, local persistence, reminders, subscriptions, and zero-PII telemetry.
 class FinanceRepository {
   FinanceRepository({
@@ -56,14 +56,14 @@ class FinanceRepository {
     this._backupService = const BackupExportService(),
   }) : _homeWidgetSync = homeWidgetSync ?? InMemoryHomeWidgetSyncService();
 
-  static const String _kSettings = 'mindspend_settings_v1';
-  static const String _kTransactions = 'mindspend_transactions_v1';
-  static const String _kImpulses = 'mindspend_impulses_v1';
-  static const String _kHabit = 'mindspend_habit_v1';
-  static const String _kTheme = 'mindspend_theme_v1';
-  static const String _kOnboardingDone = 'mindspend_onboarding_done_v1';
-  static const String _kRecurringSubs = 'mindspend_recurring_subs_v1';
-  static const String _kDuoPartner = 'mindspend_duo_partner_v1';
+  static const String _kSettings = 'furlo_settings_v1';
+  static const String _kTransactions = 'furlo_transactions_v1';
+  static const String _kImpulses = 'furlo_impulses_v1';
+  static const String _kHabit = 'furlo_habit_v1';
+  static const String _kTheme = 'furlo_theme_v1';
+  static const String _kOnboardingDone = 'furlo_onboarding_done_v1';
+  static const String _kRecurringSubs = 'furlo_recurring_subs_v1';
+  static const String _kDuoPartner = 'furlo_duo_partner_v1';
 
   final LocalStorageService _storage;
   final NotificationService _notifications;
@@ -86,7 +86,7 @@ class FinanceRepository {
   bool _hasCompletedOnboarding = false;
 
   /// Loads all persisted local state into memory and returns an immutable snapshot.
-  Future<MindSpendStateSnapshot> loadAll() async {
+  Future<FurloStateSnapshot> loadAll() async {
     final settingsMap = await _storage.readJsonMap(_kSettings);
     _settings = settingsMap != null
         ? BudgetSettings.fromJson(settingsMap)
@@ -122,7 +122,7 @@ class FinanceRepository {
     return currentSnapshot();
   }
 
-  MindSpendStateSnapshot currentSnapshot() => MindSpendStateSnapshot(
+  FurloStateSnapshot currentSnapshot() => FurloStateSnapshot(
     settings: _settings,
     transactions: List<TransactionItem>.unmodifiable(_transactions),
     impulseItems: List<ImpulseItem>.unmodifiable(_impulses),
@@ -162,7 +162,7 @@ class FinanceRepository {
 
   /// Logs an expense. When [useSplurgePass] is true, consumes a Monthly
   /// Splurge Pass and marks the transaction exempt from Safe-to-Spend.
-  Future<MindSpendStateSnapshot> logExpense(
+  Future<FurloStateSnapshot> logExpense(
     TransactionItem item, {
     bool useSplurgePass = false,
   }) async {
@@ -196,7 +196,7 @@ class FinanceRepository {
 
   /// Parks a temptation in the Cooling-Off Vault, schedules its expiry alert,
   /// and marks Step 1 of the 3-Day "$100 Rescue" Quest complete.
-  Future<MindSpendStateSnapshot> parkImpulse(ImpulseItem item) async {
+  Future<FurloStateSnapshot> parkImpulse(ImpulseItem item) async {
     _impulses = <ImpulseItem>[item, ..._impulses];
     _habit = _streakEngine.markVaultParked(_habit);
 
@@ -297,7 +297,7 @@ class FinanceRepository {
 
   /// Records a Vault Buddy vote on an existing impulse item and marks Step 3
   /// of the 3-Day Rescue Quest complete.
-  Future<MindSpendStateSnapshot> recordBuddyVote(
+  Future<FurloStateSnapshot> recordBuddyVote(
     String itemId,
     BuddyVote vote,
   ) async {
@@ -324,7 +324,7 @@ class FinanceRepository {
     return currentSnapshot();
   }
 
-  Future<MindSpendStateSnapshot> recordEveningCheckIn({
+  Future<FurloStateSnapshot> recordEveningCheckIn({
     required bool isNoSpendDay,
     required DateTime now,
   }) async {
@@ -342,9 +342,7 @@ class FinanceRepository {
     return currentSnapshot();
   }
 
-  Future<MindSpendStateSnapshot> applyFreshSlate({
-    required DateTime now,
-  }) async {
+  Future<FurloStateSnapshot> applyFreshSlate({required DateTime now}) async {
     _habit = _streakEngine.applyFreshSlate(_habit, now: now);
     await _storage.writeJsonMap(_kHabit, _habit.toJson());
     _analytics.track('fresh_slate_applied');
@@ -427,10 +425,10 @@ class FinanceRepository {
     return granted;
   }
 
-  // --- Phase 3: Subscription Vampire Radar, MindSpend Duo & Encrypted Backup ---
+  // --- Phase 3: Subscription Vampire Radar, Furlo Duo & Encrypted Backup ---
 
   /// Tracks a new recurring subscription in Vampire Radar.
-  Future<MindSpendStateSnapshot> addRecurringSubscription(
+  Future<FurloStateSnapshot> addRecurringSubscription(
     RecurringSubscription subscription,
   ) async {
     _recurringSubs = <RecurringSubscription>[subscription, ..._recurringSubs];
@@ -446,7 +444,7 @@ class FinanceRepository {
 
   /// Toggles a tracked subscription between active and slayed (cancelled).
   /// When slayed, adds the monthly equivalent to the Dream Goal progress!
-  Future<MindSpendStateSnapshot> toggleSubscriptionActive(
+  Future<FurloStateSnapshot> toggleSubscriptionActive(
     String id, {
     required DateTime now,
   }) async {
@@ -477,7 +475,7 @@ class FinanceRepository {
     return currentSnapshot();
   }
 
-  /// Pairs a local MindSpend Duo accountability partner with a shareable code.
+  /// Pairs a local Furlo Duo accountability partner with a shareable code.
   Future<DuoPartnerProfile> pairDuoPartner(
     String name, {
     required DateTime now,
@@ -496,15 +494,15 @@ class FinanceRepository {
     return profile;
   }
 
-  /// Unpairs the currently linked MindSpend Duo partner.
+  /// Unpairs the currently linked Furlo Duo partner.
   Future<void> unpairDuoPartner() async {
     _duoPartner = null;
     await _storage.remove(_kDuoPartner);
     _analytics.track('duo_partner_unpaired');
   }
 
-  /// Exports all local MindSpend data as an authenticated, passphrase-encrypted
-  /// `MSBK1:` string ready for iCloud/Google Drive/local file backup.
+  /// Exports all local Furlo data as an authenticated, passphrase-encrypted
+  /// `FLBK1:` string ready for iCloud/Google Drive/local file backup.
   String exportEncryptedBackup(
     String passphrase, {
     List<int>? deterministicSaltForTests,
@@ -531,8 +529,8 @@ class FinanceRepository {
     );
   }
 
-  /// Decrypts, verifies, and restores a passphrase-encrypted `MSBK1:` backup.
-  Future<MindSpendStateSnapshot> importEncryptedBackup(
+  /// Decrypts, verifies, and restores a passphrase-encrypted `FLBK1:` backup.
+  Future<FurloStateSnapshot> importEncryptedBackup(
     String encoded,
     String passphrase,
   ) async {

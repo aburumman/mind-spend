@@ -68,7 +68,7 @@ class StarterTemptation {
   final int priceCents;
 }
 
-/// ViewModel orchestrating MindSpend's v2.5 Sub-90s Guest Onboarding flow,
+/// ViewModel orchestrating Furlo's v2.5 Sub-90s Guest Onboarding flow,
 /// real temptation parking, deferred push priming, pledge, and Founding Wave
 /// Paywall.
 class OnboardingViewModel extends ChangeNotifier {

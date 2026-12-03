@@ -1,20 +1,20 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mindspend/data/repositories/finance_repository.dart';
-import 'package:mindspend/data/services/analytics_service.dart';
-import 'package:mindspend/data/services/local_storage_service.dart';
-import 'package:mindspend/data/services/notification_service.dart';
-import 'package:mindspend/data/services/subscription_service.dart';
-import 'package:mindspend/domain/models/budget_settings.dart';
-import 'package:mindspend/domain/models/impulse_item.dart';
-import 'package:mindspend/domain/models/recurring_subscription.dart';
-import 'package:mindspend/domain/models/transaction_item.dart';
-import 'package:mindspend/domain/models/user_habit_state.dart';
-import 'package:mindspend/domain/services/backup_export_service.dart';
-import 'package:mindspend/domain/services/spending_pattern_coach.dart';
-import 'package:mindspend/domain/services/vampire_radar_engine.dart';
-import 'package:mindspend/main.dart';
-import 'package:mindspend/ui/core/theme/app_theme.dart';
+import 'package:furlo/data/repositories/finance_repository.dart';
+import 'package:furlo/data/services/analytics_service.dart';
+import 'package:furlo/data/services/local_storage_service.dart';
+import 'package:furlo/data/services/notification_service.dart';
+import 'package:furlo/data/services/subscription_service.dart';
+import 'package:furlo/domain/models/budget_settings.dart';
+import 'package:furlo/domain/models/impulse_item.dart';
+import 'package:furlo/domain/models/recurring_subscription.dart';
+import 'package:furlo/domain/models/transaction_item.dart';
+import 'package:furlo/domain/models/user_habit_state.dart';
+import 'package:furlo/domain/services/backup_export_service.dart';
+import 'package:furlo/domain/services/spending_pattern_coach.dart';
+import 'package:furlo/domain/services/vampire_radar_engine.dart';
+import 'package:furlo/main.dart';
+import 'package:furlo/ui/core/theme/app_theme.dart';
 
 void main() {
   group('VampireRadarEngine', () {
@@ -156,7 +156,7 @@ void main() {
         payload: payload,
         passphrase: 'calm-vault-pass',
       );
-      expect(encoded.startsWith('MSBK1:'), isTrue);
+      expect(encoded.startsWith('FLBK1:'), isTrue);
 
       final restored = backup.importEncrypted(
         encoded: encoded,
@@ -252,7 +252,7 @@ void main() {
     testWidgets(
       'Insights Vampire Radar + Settings Duo & Encrypted Backup flow',
       (WidgetTester tester) async {
-        await tester.pumpWidget(MindSpendApp.inMemory(skipOnboarding: true));
+        await tester.pumpWidget(FurloApp.inMemory(skipOnboarding: true));
         await tester.pumpAndSettle();
 
         // 1. Navigate to Insights tab
@@ -304,7 +304,7 @@ void main() {
 
         expect(find.text('🤝 Paired with Jordan'), findsOneWidget);
 
-        // Open Encrypted Backup sheet & generate MSBK1 backup
+        // Open Encrypted Backup sheet & generate FLBK1 backup
         final backupBtn = find.byKey(const Key('settings_open_backup_btn'));
         await tester.scrollUntilVisible(backupBtn, 250);
         await tester.tap(backupBtn);
@@ -319,7 +319,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(
-          find.text('Encrypted MSBK1 backup generated & copied!'),
+          find.text('Encrypted FLBK1 backup generated & copied!'),
           findsOneWidget,
         );
 
@@ -328,10 +328,7 @@ void main() {
         await tester.tap(find.byKey(const Key('backup_import_btn')));
         await tester.pumpAndSettle();
 
-        expect(
-          find.text('Encrypted MindSpend backup restored!'),
-          findsOneWidget,
-        );
+        expect(find.text('Encrypted Furlo backup restored!'), findsOneWidget);
       },
     );
   });

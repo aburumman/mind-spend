@@ -247,7 +247,7 @@ class _ActiveVaultCard extends StatelessWidget {
   final ImpulseItem item;
   final DateTime now;
   final String currencySymbol;
-  final MindSpendPalette palette;
+  final FurloPalette palette;
   final ValueChanged<BuddyVote> onBuddyVote;
   final VoidCallback onCopyBuddyLink;
   final VoidCallback onSkipAndSave;

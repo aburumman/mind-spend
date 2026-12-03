@@ -1,4 +1,4 @@
-package app.mindspend.mindspend
+package com.enclined.furlo
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -1,11 +1,11 @@
 {
-    "name": "mindspend",
-    "short_name": "mindspend",
+    "name": "Furlo by Enclined",
+    "short_name": "Furlo",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "MindSpend — Stop impulse spending in 24 hours. Keep what actually makes you happy.",
+    "background_color": "#0B1120",
+    "theme_color": "#10B981",
+    "description": "Furlo — Stop impulse spending in 24 hours. Keep what actually makes you happy.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

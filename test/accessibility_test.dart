@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mindspend/main.dart';
-import 'package:mindspend/ui/core/theme/app_theme.dart';
+import 'package:furlo/main.dart';
+import 'package:furlo/ui/core/theme/app_theme.dart';
 
 void main() {
   for (final themeId in AppThemeId.values) {
@@ -14,7 +14,7 @@ void main() {
 
       final handle = tester.ensureSemantics();
       try {
-        final app = MindSpendApp.inMemory(skipOnboarding: true);
+        final app = FurloApp.inMemory(skipOnboarding: true);
         await app.themeController.selectTheme(themeId);
         await tester.pumpWidget(app);
         await tester.pumpAndSettle();
@@ -48,7 +48,7 @@ void main() {
 
     final handle = tester.ensureSemantics();
     try {
-      await tester.pumpWidget(MindSpendApp.inMemory(initialUserNumber: 74));
+      await tester.pumpWidget(FurloApp.inMemory(initialUserNumber: 74));
       await tester.pumpAndSettle();
 
       await expectLater(tester, meetsGuideline(androidTapTargetGuideline));

@@ -44,7 +44,7 @@ class SettingsView extends StatelessWidget {
           Semantics(
             header: true,
             child: Text(
-              'Personalize MindSpend',
+              'Personalize Furlo',
               style: TextStyle(
                 fontSize: 22,
                 fontWeight: FontWeight.w800,
@@ -302,7 +302,7 @@ class SettingsView extends StatelessWidget {
 
           const SizedBox(height: 14),
 
-          // MindSpend Duo Accountability Partner Card
+          // Furlo Duo Accountability Partner Card
           Container(
             key: const Key('settings_duo_card'),
             padding: const EdgeInsets.all(16),
@@ -315,7 +315,7 @@ class SettingsView extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: <Widget>[
                 Text(
-                  'MINDSPEND DUO • SHARED ACCOUNTABILITY',
+                  'FURLO DUO • SHARED ACCOUNTABILITY',
                   style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w800,
@@ -408,7 +408,7 @@ class SettingsView extends StatelessWidget {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Export a passphrase-encrypted MSBK1 backup for iCloud, Google Drive, or offline safekeeping — your data stays 100% yours.',
+                  'Export a passphrase-encrypted FLBK1 backup for iCloud, Google Drive, or offline safekeeping — your data stays 100% yours.',
                   style: TextStyle(fontSize: 13, color: p.textMuted),
                 ),
                 const SizedBox(height: 10),
@@ -484,7 +484,7 @@ class _PairDuoPartnerSheetState extends State<_PairDuoPartnerSheet> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           Text(
-            'Pair MindSpend Duo Partner',
+            'Pair Furlo Duo Partner',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
@@ -545,7 +545,7 @@ class _EncryptedBackupSheetState extends State<_EncryptedBackupSheet> {
       setState(() {
         _payloadController.text = exported;
         _isError = false;
-        _statusMessage = 'Encrypted MSBK1 backup generated & copied!';
+        _statusMessage = 'Encrypted FLBK1 backup generated & copied!';
       });
       await Clipboard.setData(ClipboardData(text: exported));
     } on ArgumentError catch (e) {
@@ -566,7 +566,7 @@ class _EncryptedBackupSheetState extends State<_EncryptedBackupSheet> {
       if (mounted) {
         Navigator.of(context).pop();
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Encrypted MindSpend backup restored!')),
+          const SnackBar(content: Text('Encrypted Furlo backup restored!')),
         );
       }
     } on FormatException catch (e) {
@@ -616,7 +616,7 @@ class _EncryptedBackupSheetState extends State<_EncryptedBackupSheet> {
               controller: _payloadController,
               maxLines: 3,
               decoration: const InputDecoration(
-                labelText: 'Encrypted MSBK1 Payload',
+                labelText: 'Encrypted FLBK1 Payload',
                 hintText:
                     'Generated automatically on Export, or paste to Restore',
                 border: OutlineInputBorder(),

@@ -115,7 +115,7 @@ abstract interface class SubscriptionService {
 class LocalSubscriptionService implements SubscriptionService {
   LocalSubscriptionService(this._storage);
 
-  static const String _storageKey = 'mindspend_subscription_v1';
+  static const String _storageKey = 'furlo_subscription_v1';
 
   final LocalStorageService _storage;
   SubscriptionSnapshot _cached = const SubscriptionSnapshot();

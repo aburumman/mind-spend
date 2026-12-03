@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mindspend/main.dart';
+import 'package:furlo/main.dart';
 
 void main() {
   Future<void> tapButton(WidgetTester tester, Finder finder) async {
@@ -31,7 +31,7 @@ void main() {
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 
-    await tester.pumpWidget(MindSpendApp.inMemory(initialUserNumber: 74));
+    await tester.pumpWidget(FurloApp.inMemory(initialUserNumber: 74));
 
     await walkToPaywall(tester);
 
@@ -56,7 +56,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
 
-      await tester.pumpWidget(MindSpendApp.inMemory(initialUserNumber: 74));
+      await tester.pumpWidget(FurloApp.inMemory(initialUserNumber: 74));
 
       await walkToPaywall(tester);
 

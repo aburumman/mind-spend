@@ -28,15 +28,13 @@ Future<void> main() async {
     initialTheme: snapshot.themeId,
     onPersist: repository.setTheme,
   );
-  runApp(
-    MindSpendApp(repository: repository, themeController: themeController),
-  );
+  runApp(FurloApp(repository: repository, themeController: themeController));
 }
 
-/// Root MindSpend application wired to [ThemeController], [FinanceRepository],
+/// Root Furlo application wired to [ThemeController], [FinanceRepository],
 /// v2.5 Sub-90s Guest Onboarding, and the 4-tab [AppShellView].
-class MindSpendApp extends StatefulWidget {
-  const MindSpendApp({
+class FurloApp extends StatefulWidget {
+  const FurloApp({
     super.key,
     required this.repository,
     required this.themeController,
@@ -45,7 +43,7 @@ class MindSpendApp extends StatefulWidget {
   });
 
   /// Convenience factory for tests and isolated previews using in-memory storage.
-  factory MindSpendApp.inMemory({
+  factory FurloApp.inMemory({
     Key? key,
     int initialUserNumber = 74,
     bool skipOnboarding = false,
@@ -58,7 +56,7 @@ class MindSpendApp extends StatefulWidget {
       subscriptions: LocalSubscriptionService(storage),
     );
     final themeController = ThemeController(onPersist: repository.setTheme);
-    return MindSpendApp(
+    return FurloApp(
       key: key,
       repository: repository,
       themeController: themeController,
@@ -73,10 +71,10 @@ class MindSpendApp extends StatefulWidget {
   final bool skipOnboarding;
 
   @override
-  State<MindSpendApp> createState() => _MindSpendAppState();
+  State<FurloApp> createState() => _FurloAppState();
 }
 
-class _MindSpendAppState extends State<MindSpendApp> {
+class _FurloAppState extends State<FurloApp> {
   late bool _showOnboarding;
   late final OnboardingViewModel _onboardingViewModel;
   late final HomeViewModel _homeViewModel;
@@ -107,7 +105,7 @@ class _MindSpendAppState extends State<MindSpendApp> {
       listenable: widget.themeController,
       builder: (BuildContext context, _) {
         return MaterialApp(
-          title: 'MindSpend',
+          title: 'Furlo',
           debugShowCheckedModeBanner: false,
           theme: widget.themeController.themeData,
           home: _showOnboarding

@@ -69,9 +69,9 @@ class InMemoryHomeWidgetSyncService implements HomeWidgetSyncService {
 /// Production [HomeWidgetSyncService] backed by `package:home_widget`.
 class NativeHomeWidgetSyncService implements HomeWidgetSyncService {
   const NativeHomeWidgetSyncService({
-    this.appGroupId = 'group.app.mindspend.widgets',
-    this.androidProviderName = 'MindSpendWidgetProvider',
-    this.iosWidgetKind = 'MindSpendSafeToSpendWidget',
+    this.appGroupId = 'group.com.enclined.furlo.widgets',
+    this.androidProviderName = 'FurloWidgetProvider',
+    this.iosWidgetKind = 'FurloSafeToSpendWidget',
   });
 
   final String appGroupId;

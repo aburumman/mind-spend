@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "app.mindspend.mindspend"
+    namespace = "com.enclined.furlo"
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
@@ -18,7 +18,7 @@ android {
     defaultConfig {
         multiDexEnabled = true
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "app.mindspend.mindspend"
+        applicationId = "com.enclined.furlo"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

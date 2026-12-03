@@ -79,7 +79,7 @@ class DashboardView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: <Widget>[
                     Text(
-                      'MINDSPEND',
+                      'FURLO',
                       style: TextStyle(
                         fontSize: 11,
                         fontWeight: FontWeight.w800,

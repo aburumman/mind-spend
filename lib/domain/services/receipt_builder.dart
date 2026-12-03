@@ -33,7 +33,7 @@ class ImpulseRescueReceipt {
     final goalPct = (dreamGoal.progress * 100).round();
     final buffer = StringBuffer()
       ..writeln('==============================')
-      ..writeln('  MINDSPEND IMPULSE RECEIPT   ')
+      ..writeln('  FURLO IMPULSE RECEIPT   ')
       ..writeln('==============================')
       ..writeln('Archetype : $spendingArchetype')
       ..writeln('Resisted  : $itemsResistedCount item(s)')
@@ -45,7 +45,7 @@ class ImpulseRescueReceipt {
         'Goal      : ${dreamGoal.emoji} ${dreamGoal.title} ($goalPct% funded)',
       )
       ..writeln('------------------------------')
-      ..writeln('mindspend.app');
+      ..writeln('enclined.com/furlo');
     return buffer.toString();
   }
 }

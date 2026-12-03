@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = mindspend
+PRODUCT_NAME = furlo
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = app.mindspend.mindspend
+PRODUCT_BUNDLE_IDENTIFIER = com.enclined.furlo
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright © 2026 app.mindspend. All rights reserved.
+PRODUCT_COPYRIGHT = Copyright © 2026 com.enclined.furlo. All rights reserved.

@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mindspend/data/repositories/finance_repository.dart';
-import 'package:mindspend/data/services/analytics_service.dart';
-import 'package:mindspend/data/services/local_storage_service.dart';
-import 'package:mindspend/data/services/notification_service.dart';
-import 'package:mindspend/data/services/subscription_service.dart';
-import 'package:mindspend/domain/models/founding_wave.dart';
-import 'package:mindspend/ui/features/onboarding/view_models/onboarding_view_model.dart';
+import 'package:furlo/data/repositories/finance_repository.dart';
+import 'package:furlo/data/services/analytics_service.dart';
+import 'package:furlo/data/services/local_storage_service.dart';
+import 'package:furlo/data/services/notification_service.dart';
+import 'package:furlo/data/services/subscription_service.dart';
+import 'package:furlo/domain/models/founding_wave.dart';
+import 'package:furlo/ui/features/onboarding/view_models/onboarding_view_model.dart';
 
 void main() {
   group('OnboardingViewModel', () {

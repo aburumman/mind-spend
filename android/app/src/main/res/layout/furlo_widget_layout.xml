@@ -10,7 +10,7 @@
         android:id="@+id/widget_eyebrow"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="MINDSPEND • SAFE TO SPEND"
+        android:text="FURLO • SAFE TO SPEND"
         android:textColor="#34D399"
         android:textSize="10sp"
         android:textStyle="bold" />

@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Identifiers for MindSpend's 4 switchable design systems.
+/// Identifiers for Furlo's 4 switchable design systems.
 enum AppThemeId { emeraldMint, warmOatmeal, nordicFrost, neonCyber }
 
-/// Extension carrying MindSpend-specific semantic tokens for hero cards,
+/// Extension carrying Furlo-specific semantic tokens for hero cards,
 /// Vault accents, pill badges, and soft surfaces across all 4 themes.
 @immutable
-class MindSpendPalette extends ThemeExtension<MindSpendPalette> {
-  const MindSpendPalette({
+class FurloPalette extends ThemeExtension<FurloPalette> {
+  const FurloPalette({
     required this.canvas,
     required this.surfaceCard,
     required this.surfaceElevated,
@@ -42,7 +42,7 @@ class MindSpendPalette extends ThemeExtension<MindSpendPalette> {
   final Color textMuted;
 
   @override
-  MindSpendPalette copyWith({
+  FurloPalette copyWith({
     Color? canvas,
     Color? surfaceCard,
     Color? surfaceElevated,
@@ -59,7 +59,7 @@ class MindSpendPalette extends ThemeExtension<MindSpendPalette> {
     Color? textPrimary,
     Color? textMuted,
   }) {
-    return MindSpendPalette(
+    return FurloPalette(
       canvas: canvas ?? this.canvas,
       surfaceCard: surfaceCard ?? this.surfaceCard,
       surfaceElevated: surfaceElevated ?? this.surfaceElevated,
@@ -79,9 +79,9 @@ class MindSpendPalette extends ThemeExtension<MindSpendPalette> {
   }
 
   @override
-  MindSpendPalette lerp(ThemeExtension<MindSpendPalette>? other, double t) {
-    if (other is! MindSpendPalette) return this;
-    return MindSpendPalette(
+  FurloPalette lerp(ThemeExtension<FurloPalette>? other, double t) {
+    if (other is! FurloPalette) return this;
+    return FurloPalette(
       canvas: Color.lerp(canvas, other.canvas, t) ?? canvas,
       surfaceCard: Color.lerp(surfaceCard, other.surfaceCard, t) ?? surfaceCard,
       surfaceElevated:
@@ -109,7 +109,7 @@ class MindSpendPalette extends ThemeExtension<MindSpendPalette> {
   }
 }
 
-/// Metadata & builder for MindSpend's 4 switchable themes.
+/// Metadata & builder for Furlo's 4 switchable themes.
 class AppThemeSpec {
   const AppThemeSpec({
     required this.id,
@@ -127,7 +127,7 @@ class AppThemeSpec {
   final String tagline;
   final bool isProOnly;
   final Brightness brightness;
-  final MindSpendPalette palette;
+  final FurloPalette palette;
 }
 
 /// Builds complete Material 3 [ThemeData] instances for all 4 design systems.
@@ -139,7 +139,7 @@ abstract final class AppThemeEngine {
     tagline: 'Calm dark fintech clarity',
     isProOnly: false,
     brightness: Brightness.dark,
-    palette: MindSpendPalette(
+    palette: FurloPalette(
       canvas: Color(0xFF090E15),
       surfaceCard: Color(0xFF0F172A),
       surfaceElevated: Color(0xFF162236),
@@ -165,7 +165,7 @@ abstract final class AppThemeEngine {
     tagline: 'Organic editorial calm',
     isProOnly: false,
     brightness: Brightness.light,
-    palette: MindSpendPalette(
+    palette: FurloPalette(
       canvas: Color(0xFFF4F1EA),
       surfaceCard: Color(0xFFFFFFFF),
       surfaceElevated: Color(0xFFF3EDE2),
@@ -191,7 +191,7 @@ abstract final class AppThemeEngine {
     tagline: 'Swiss titanium minimalist',
     isProOnly: true,
     brightness: Brightness.dark,
-    palette: MindSpendPalette(
+    palette: FurloPalette(
       canvas: Color(0xFF0E131F),
       surfaceCard: Color(0xFF182234),
       surfaceElevated: Color(0xFF1F2D45),
@@ -217,7 +217,7 @@ abstract final class AppThemeEngine {
     tagline: 'Midnight violet & electric cyan',
     isProOnly: true,
     brightness: Brightness.dark,
-    palette: MindSpendPalette(
+    palette: FurloPalette(
       canvas: Color(0xFF05050B),
       surfaceCard: Color(0xFF110E24),
       surfaceElevated: Color(0xFF1A1538),
@@ -352,13 +352,13 @@ abstract final class AppThemeEngine {
 }
 
 /// Helper extension for concise theme palette access in widgets.
-extension MindSpendThemeContext on BuildContext {
-  MindSpendPalette get palette =>
-      Theme.of(this).extension<MindSpendPalette>() ??
+extension FurloThemeContext on BuildContext {
+  FurloPalette get palette =>
+      Theme.of(this).extension<FurloPalette>() ??
       AppThemeEngine.emeraldMint.palette;
 }
 
-/// ChangeNotifier controlling live switching across MindSpend's 4 themes.
+/// ChangeNotifier controlling live switching across Furlo's 4 themes.
 class ThemeController extends ChangeNotifier {
   ThemeController({
     AppThemeId initialTheme = AppThemeId.emeraldMint,

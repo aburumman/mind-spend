@@ -35,7 +35,7 @@ class HomeViewModel extends ChangeNotifier {
 
   DateTime get now => _clock();
 
-  MindSpendStateSnapshot get snapshot => _repository.currentSnapshot();
+  FurloStateSnapshot get snapshot => _repository.currentSnapshot();
 
   DailySafeToSpendSnapshot get dailyBudget => _repository.evaluateToday(now);
 

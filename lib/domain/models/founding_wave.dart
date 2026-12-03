@@ -54,7 +54,7 @@ class FoundingWavePlan {
   }
 }
 
-/// Pure domain catalog implementing MindSpend's 5-Wave Founding Pricing ladder.
+/// Pure domain catalog implementing Furlo's 5-Wave Founding Pricing ladder.
 abstract final class FoundingWavePricing {
   static const FoundingWavePlan wave1 = FoundingWavePlan(
     id: FoundingWaveId.genesisFounders,
